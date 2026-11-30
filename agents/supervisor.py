@@ -238,15 +238,19 @@ class SupervisorAgent(BaseAgent):
     async def process(self, tick: float) -> None:
         """매 틱마다 전체 방의 우선순위를 계산하고 랭킹 및 비상 상황을 발행합니다.
 
-        우선순위 산출 규칙 (계층 분리 + 분 단위 지속시간 상한):
-        1. 계층(Tier) 절대 보장: RED(기본 100점) > YELLOW(기본 20점) > 센서점검(5점) > GREEN(0점)
+        우선순위 산출 (계층 분리 + 분 단위 지속시간 상한). 아래 번호는 코드 안 주석 번호와 같다.
+        1. 단계 기본 점수 — 계층(Tier) 절대 보장: RED(100점) > YELLOW(20점) > 센서점검(5점) > GREEN(0점)
            → YELLOW가 오래 지속되어도 방금 발생한 RED를 절대 역전하지 못함.
-        2. 지표 위급도 + 지속시간 보너스: 방에서 가장 급한 지표 하나 기준.
+        2. 추세: 직전 틱보다 단계가 오르면 악화(+5), 내려가면 호전(-5), 같으면 0.
+        3. 지표 위급도 + 지속시간 보너스: 방에서 가장 급한 지표 하나 기준.
            위급도 SpO2·MAP(8) > EtCO2·BIS(5) > HR(4) > BT(1) (config.PRIORITY_PARAM_WEIGHTS),
            지속시간은 분 단위 × 2점(상한 15점)에 '위급도/8' 비율을 곱함 → 덜 급한 지표가
            오래 지속돼도 급한 지표의 신규 경보를 역전하지 못함. 같은 지표의 RED↔YELLOW 교체 중에는
-           지속시간이 이어짐.
-        4. 추세 보너스: 악화(+5), 유지(0), 호전(-5).
+           지속시간이 이어짐. 센서 점검 상태면 +5.
+        4. 최종 점수 = 1 + 2 + 3 (GREEN이고 센서 문제도 없으면 0).
+        5. 응급 처리: RED 진입 시 대기 중인 투약 제안을 취소하고 EMERGENCY, 해제 시 EMERGENCY_CLEARED 발행.
+        6. 정렬: (계층, 센서 점검 여부, 점수) 내림차순.
+        7. PRIORITY_UPDATE 발행.
         """
         for room_id, status in self.room_statuses.items():
             # 1. 심각도 기본 점수 (계층 분리)
@@ -260,7 +264,7 @@ class SupervisorAgent(BaseAgent):
                 severity_value = 0.0
                 base_score = 0.0
 
-            # 3. 추세 판별
+            # 2. 추세 판별
             prev_sev = self._prev_severity.get(room_id, 0.0)
             if severity_value > prev_sev:
                 trend = 1.0  # 악화
@@ -270,12 +274,11 @@ class SupervisorAgent(BaseAgent):
                 trend = 0.0  # 유지
             self._prev_severity[room_id] = severity_value
 
-            # 4. 지표별 위급도 가중치 및 센서 점검 보너스
-            # 지표 위급도 + (위급도 비례) 지속시간 보너스
+            # 3. 지표 위급도 + (위급도 비례) 지속시간 보너스, 센서 점검 보너스
             param_bonus = self._alert_score_bonus(room_id, status.active_alerts, tick)
             sensor_bonus = 5.0 if status.sensor_problem else 0.0
 
-            # 5. 최종 우선순위 점수 계산
+            # 4. 최종 우선순위 점수 계산
             if status.alert_level == AlertLevel.GREEN and not status.sensor_problem:
                 score = 0.0
             else:
@@ -288,7 +291,7 @@ class SupervisorAgent(BaseAgent):
             status.priority_score = max(0.0, round(score, 2))
             status.timestamp = tick
 
-            # 6. 응급 상태(EMERGENCY) 처리
+            # 5. 응급 상태(EMERGENCY) 처리
             was_emergency = status.is_emergency
             is_emergency = (status.alert_level == AlertLevel.RED)
             status.is_emergency = is_emergency
@@ -333,7 +336,7 @@ class SupervisorAgent(BaseAgent):
                     tick,
                 )
 
-        # 7. 계층(RED > YELLOW > 센서점검 > GREEN) 우선, 동일 계층 내에서는 점수 내림차순 정렬
+        # 6. 계층(RED > YELLOW > 센서점검 > GREEN) 우선, 동일 계층 내에서는 점수 내림차순 정렬
         tier_order = {AlertLevel.RED: 3, AlertLevel.YELLOW: 2, AlertLevel.GREEN: 1}
         ranked_rooms = sorted(
             self.room_statuses.values(),
