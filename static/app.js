@@ -814,7 +814,7 @@
     setTxt('sup-tab-count-transient', c.transient);
     if (DOM.btnSuppressionToggle) {
       DOM.btnSuppressionToggle.title =
-        `에이전트가 경보를 내지 않고 걸러낸 내역 보기\n· 센서 잡음(장비·측정 문제): ${c.sensor}건\n· 일시 이탈(60초 안에 회복): ${c.transient}건`;
+        `에이전트가 경보를 내지 않고 걸러낸 내역 보기\n· 센서 잡음(장비·측정 문제): ${c.sensor}건\n· 일시 이탈(지속시간 기준 전 회복): ${c.transient}건`;
     }
   }
 

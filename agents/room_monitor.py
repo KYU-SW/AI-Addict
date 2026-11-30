@@ -75,6 +75,12 @@ class RoomMonitorAgent(BaseAgent):
         self._flush_suspect: bool = False                    # MAP 상승 빨강 지연(동맥관 세척 의심) 발동 여부
         self._sensor_record_ids: Dict[str, str] = {}         # 진행 중인 센서 이상 기록 id
         self._recovering_from_red: set = set()    # RED→YELLOW 호전 중인 파라미터 (일시 이탈 집계 제외)
+        # 문헌 기준 지속시간 판정용 상태
+        self._red_pending_since: Dict[str, float] = {}   # 빨강 지속시간이 필요한 지표(SpO2)의 빨강 조건 시작 시각
+        self._bis_out_since: Optional[float] = None       # BIS 목표 범위(40~60) 이탈 시작 시각
+        self._map_low55_total: float = 0.0                # MAP 55 미만 누적 시간(초)
+        self._map_last_ts: Optional[float] = None
+        self._map_cum_flagged: bool = False
         self._high_map_since: Optional[float] = None  # MAP 상승(>110) 시작 시각. 동맥관 플러싱(20~50초) 오경보 방지용
 
     async def process(self, vitals: VitalSigns) -> None:
@@ -99,6 +105,7 @@ class RoomMonitorAgent(BaseAgent):
             # 2-A. BIS 전용 SQI(신호품질지수) 사전 게이트 (Step 1: bis가 None이어도 SQI 불량이면 즉시 감지)
             if param_name == "bis" and vitals.sqi is not None and vitals.sqi < config.SQI_THRESHOLD:
                 self._yellow_start_times.pop("bis", None)
+                self._bis_out_since = None  # 센서 문제 구간은 실제 BIS 이탈 시간에 넣지 않음
                 if "bis" in self.active_alerts:
                     await self._handle_alert_state("bis", 0.0, AlertLevel.GREEN, 0.0, "", timestamp)
                 await self._set_sensor_issue(
@@ -162,6 +169,7 @@ class RoomMonitorAgent(BaseAgent):
             # BIS==0에서 센서 불량으로 판정된 경우 (threshold < 0 표기): 기존 생리 경보 정리 후 센서 알림 발행
             if param_name == "bis" and threshold < 0.0:
                 self._yellow_start_times.pop("bis", None)
+                self._bis_out_since = None  # 센서 문제 구간은 실제 BIS 이탈 시간에 넣지 않음
                 if "bis" in self.active_alerts:
                     await self._handle_alert_state("bis", 0.0, AlertLevel.GREEN, 0.0, "", timestamp)
                 await self._set_sensor_issue("bis", msg, timestamp, value=raw_val)
@@ -324,8 +332,8 @@ class RoomMonitorAgent(BaseAgent):
 
         # ── SpO2 (산소포화도) ──
         elif param_name == "spo2":
-            if val < config.SPO2_CRITICAL:
-                return AlertLevel.RED, config.SPO2_CRITICAL, f"SpO₂ 위험 저하 (저산소증): {val:.1f}% (< {config.SPO2_CRITICAL}%)"
+            if val <= config.SPO2_CRITICAL:
+                return AlertLevel.RED, config.SPO2_CRITICAL, f"SpO₂ 위험 저하 (심한 저산소증): {val:.1f}% (≤ {config.SPO2_CRITICAL:.0f}%)"
             if val < config.SPO2_WARNING:
                 return AlertLevel.YELLOW, config.SPO2_WARNING, f"SpO₂ 주의 저하: {val:.1f}% (< {config.SPO2_WARNING}%)"
 
@@ -427,6 +435,51 @@ class RoomMonitorAgent(BaseAgent):
         - YELLOW: 60초 이상 연속 지속 시에만 ALERT 발행
         - RED: 즉시 ALERT 발행
         """
+        # 0-A. 문헌 기준 지속시간 (D-09)
+        #  - SpO2 빨강: ≤85%가 2분 이상 이어져야 빨강 (그 전까지는 노랑 조건으로 처리)
+        req_red = getattr(config, "RED_PERSISTENCE_SEC", {}).get(param_name)
+        if req_red:
+            if condition_level == AlertLevel.RED:
+                since = self._red_pending_since.setdefault(param_name, timestamp)
+                if timestamp - since < req_red:
+                    condition_level = AlertLevel.YELLOW
+                    msg = f"{msg} — 빨강 기준 {req_red // 60}분 지속 대기 중"
+            else:
+                self._red_pending_since.pop(param_name, None)
+        #  - BIS: 목표 범위(40~60) 이탈이 5분 이상 이어지면 노랑 → 빨강
+        if param_name == "bis":
+            if condition_level in (AlertLevel.YELLOW, AlertLevel.RED):
+                if self._bis_out_since is None:
+                    self._bis_out_since = timestamp
+                sustain = getattr(config, "BIS_RED_SUSTAIN_SEC", 300)
+                if condition_level == AlertLevel.YELLOW and timestamp - self._bis_out_since >= sustain:
+                    condition_level = AlertLevel.RED
+                    msg = f"{msg} — 목표 범위 이탈 {sustain // 60}분 이상 지속"
+            else:
+                self._bis_out_since = None
+        #  - MAP: 55 미만 누적 10분 → 회복 후에도 남는 빨강 경고 (AlertWatch OR)
+        if param_name == "map":
+            dt = 0.0 if self._map_last_ts is None else min(5.0, max(0.0, timestamp - self._map_last_ts))
+            self._map_last_ts = timestamp
+            if val < config.MAP_CRITICAL_LOW:
+                self._map_low55_total += dt
+            cum_req = getattr(config, "MAP_CUMULATIVE_RED_SEC", 600)
+            if not self._map_cum_flagged and self._map_low55_total >= cum_req:
+                self._map_cum_flagged = True
+                cum_alert = Alert(
+                    room_id=self.room_id,
+                    level=AlertLevel.RED,
+                    parameter="map_cum",
+                    value=round(self._map_low55_total / 60.0, 1),
+                    threshold=cum_req / 60.0,
+                    message=(f"MAP {config.MAP_CRITICAL_LOW:.0f} mmHg 미만 누적 {cum_req // 60}분 초과 "
+                             f"— 혈압이 회복돼도 유지되는 위험 경고 (장기 손상 위험)"),
+                    timestamp=timestamp,
+                )
+                self.active_alerts["map_cum"] = cum_alert
+                self.logger.warning("[Room %d] MAP 55 미만 누적 %d분 초과 → 지속 빨강 경고", self.room_id, cum_req // 60)
+                await self.emit(EventType.ALERT, cum_alert.model_dump(), timestamp)
+
         # 0. MAP '상승' 쪽 빨강은 즉시 발령하지 않음 (D-09에는 저혈압 55 미만만 즉시 빨강).
         #    실제 VitalDB 시연 데이터(OR-1, OR-3)에서 동맥관 플러싱으로 MAP 140~237이 20~50초 이어져
         #    즉시 빨강이면 가짜 RED가 나고 1위가 계속 뒤바뀜 → 상승이 MAP_HIGH_RED_DELAY_SEC 이상 지속될 때만 빨강
@@ -479,7 +532,7 @@ class RoomMonitorAgent(BaseAgent):
                         start=yellow_started, end=timestamp, threshold=th,
                         direction="low" if is_low else "high",
                         reason=(f"기준 {th:g} {'미만으로' if is_low else '초과로'} {dur:.0f}초 벗어났다가 회복 "
-                                f"→ {config.ALERT_PERSISTENCE_SEC}초 지속 기준 미달로 경보 보류"),
+                                f"→ {self._yellow_persistence(param_name)}초 지속 기준 미달로 경보 보류"),
                     )
             if param_name in self.active_alerts:
                 cleared_alert = self.active_alerts.pop(param_name)
@@ -561,8 +614,8 @@ class RoomMonitorAgent(BaseAgent):
             y["high"] = max(y["high"], val)
 
             elapsed = timestamp - self._yellow_start_times[param_name]
-            if elapsed >= config.ALERT_PERSISTENCE_SEC:
-                # 60초 이상 지속됨 -> 경보 발령
+            if elapsed >= self._yellow_persistence(param_name):
+                # 지표별 지속시간(기본 60초, SpO2 120초) 충족 -> 경보 발령
                 alert = Alert(
                     room_id=self.room_id,
                     level=AlertLevel.YELLOW,
@@ -574,8 +627,14 @@ class RoomMonitorAgent(BaseAgent):
                 )
                 self.active_alerts[param_name] = alert
                 self._recovering_from_red.discard(param_name)
-                self.logger.info("[Room %d] YELLOW 경보 발령 (60초 지속 충족): %s", self.room_id, msg)
+                self.logger.info("[Room %d] YELLOW 경보 발령 (%d초 지속 충족): %s",
+                                 self.room_id, self._yellow_persistence(param_name), msg)
                 await self.emit(EventType.ALERT, alert.model_dump(), timestamp)
+
+    @staticmethod
+    def _yellow_persistence(param_name: str) -> int:
+        """지표별 주의(노랑) 지속시간 (D-09: SpO2 2분, 그 외 1분)."""
+        return int(getattr(config, "YELLOW_PERSISTENCE_SEC", {}).get(param_name, config.ALERT_PERSISTENCE_SEC))
 
     async def _record_suppression(
         self,
@@ -638,6 +697,11 @@ class RoomMonitorAgent(BaseAgent):
         self._noise_episode.clear()
         self._recovering_from_red.clear()
         self._high_map_since = None
+        self._red_pending_since.clear()
+        self._bis_out_since = None
+        self._map_low55_total = 0.0
+        self._map_last_ts = None
+        self._map_cum_flagged = False
         self.suppression_log.clear()
         self._noise_info.clear()
         self._yellow_info.clear()

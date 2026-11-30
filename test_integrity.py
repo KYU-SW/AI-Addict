@@ -62,6 +62,9 @@ async def test_1_priority_non_inversion() -> None:
         await sup.process(float(t))
 
     # 600초 시점에 Room 2에서 RED(SpO2=82%) 방금 발생, Room 3에서는 센서 이상(BIS=0, SQI=0) 발생
+    #   D-09/Ehrenfeld 2010: SpO2 ≤ 85%는 2분 이상 지속돼야 빨강 → Room 2는 480초부터 82%를 유지해 600초에 빨강 성립
+    for t in range(480, 600):
+        await rm2.process(VitalSigns(room_id=2, timestamp=float(t), spo2=82.0))
     await rm1.process(VitalSigns(room_id=1, timestamp=600.0, map=60.0))
     await rm2.process(VitalSigns(room_id=2, timestamp=600.0, spo2=82.0))
     await rm3.process(VitalSigns(room_id=3, timestamp=600.0, bis=0.0, sqi=0.0))
@@ -190,9 +193,10 @@ async def test_4_medication_literature_and_safety() -> None:
     check(len(suggs) == 1, "MAP=62 (<65) 30초 지속 시 레미펜타닐 감량 제안 발생")
     check(suggs[0].suggested_value == 2.0 and "수액·승압제" in suggs[0].reason, f"제안 농도={suggs[0].suggested_value} (하한 2.0), 사유: {suggs[0].reason}")
 
-    # 4. 미결 제안이 있는 상태에서 RED(SpO2=80) 응급 발생 -> 제안 자동 취소 및 승인 거부
+    # 4. 미결 제안이 있는 상태에서 RED 응급 발생 -> 제안 자동 취소 및 승인 거부
+    #    (D-09: SpO2는 ≤85%가 2분 지속돼야 빨강이므로, 즉시 빨강인 MAP < 55 저혈압으로 응급을 재현)
     sugg_id = suggs[0].id
-    v_red = VitalSigns(room_id=1, timestamp=85.0, map=62.0, spo2=80.0, bis=48.0, sqi=90.0)
+    v_red = VitalSigns(room_id=1, timestamp=85.0, map=50.0, spo2=98.0, bis=48.0, sqi=90.0)
     await rm.process(v_red)
     await med.process(v_red, sup.get_room_status(1))
     await sup.process(85.0)

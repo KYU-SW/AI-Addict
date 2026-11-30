@@ -60,11 +60,23 @@ ETCO2_WARNING_HIGH: float = 45.0
 ETCO2_CRITICAL_HIGH: float = 50.0
 
 # ── 체온 (°C) ──────────────────────────────────────────────────
-BT_WARNING_LOW: float = 35.5
+BT_WARNING_LOW: float = 36.0   # NICE CG65: 심부체온 36.0°C 미만 = 수술 중 저체온
 BT_WARNING_HIGH: float = 38.0
 
 # ── 경보 타이밍 ────────────────────────────────────────────────
-ALERT_PERSISTENCE_SEC: int = 60     # 주의 상태 지속 → 경보 (초)
+ALERT_PERSISTENCE_SEC: int = 60     # 주의 상태 지속 → 경보 (초, 기본값)
+
+# ── 문헌 기준 지속시간 (docs/DECISIONS.md D-09) ──
+# 지표별 '주의(노랑)' 지속시간. 없는 지표는 ALERT_PERSISTENCE_SEC(60초)
+#   SpO2: Ehrenfeld JM et al. Can J Anesth 2010 — 저산소증 = SpO2 < 90% 2분 이상
+YELLOW_PERSISTENCE_SEC: dict = {"spo2": 120}
+# 지표별 '위험(빨강)' 지속시간. 없는 지표는 즉시 빨강
+#   SpO2: Ehrenfeld 2010 — 심한 저산소증 = SpO2 ≤ 85% 2분 이상
+RED_PERSISTENCE_SEC: dict = {"spo2": 120}
+# BIS 목표 범위(40~60) 이탈이 이 시간 이상 이어지면 빨강 (D-09 팀 결정)
+BIS_RED_SUSTAIN_SEC: int = 300
+# MAP 55 미만 누적 시간이 이 값 이상이면 회복 후에도 남는 빨강 경고 (AlertWatch OR, Tremper 2018)
+MAP_CUMULATIVE_RED_SEC: int = 600
 NOISE_SPIKE_RATIO: float = 0.3     # 30 % 급변 = 잡음 의심
 NOISE_RECOVERY_SEC: int = 5        # 잡음 복귀 판정 시간 (초)
 TRANSIENT_SUPPRESS_MIN_SEC: int = 5  # 이 시간 이상 이탈 후 60초 전 회복 시 '일시 이탈 억제' 1건으로 집계 (초)
@@ -93,6 +105,7 @@ PRIORITY_PARAM_WEIGHTS: dict = {
     "bis": 5.0,    # 마취 깊이(각성 위험)
     "hr": 4.0,     # 서맥/빈맥
     "bt": 1.0,     # 체온 (진행이 느려 즉시 대응 우선순위 낮음)
+    "map_cum": 8.0,  # MAP 55 미만 누적 10분 (저혈압 누적 부담)
 }
 PRIORITY_W_TREND: float = 5.0            # 추세 가중치 (악화 +5, 호전 -5)
 
