@@ -83,6 +83,11 @@ NOISE_SPIKE_RATIO: float = 0.3     # 30 % 급변 = 잡음 의심
 NOISE_RECOVERY_SEC: int = 5        # 잡음 복귀 판정 시간 (초)
 TRANSIENT_SUPPRESS_MIN_SEC: int = 5  # 이 시간 이상 이탈 후 60초 전 회복 시 '일시 이탈 억제' 1건으로 집계 (초)
 
+# ── 메모리 상한 ────────────────────────────────────────────────
+# 이벤트 버스 히스토리(core/event_bus.py)에 보관할 최근 이벤트 수. 판정에는 쓰이지 않고 조회용.
+# 1틱에 약 6건(방 4개 생체신호 + 우선순위 + 시스템) → 5000건 ≈ 최근 약 14분
+EVENT_HISTORY_MAXLEN: int = 5000
+
 # ── 투약 제안 ──────────────────────────────────────────────────
 DRUG_UNIT: float = 0.5             # PROPOFOL_STEP·REMIFENTANIL_STEP이 없을 때의 기본 증감 단위 (agents/medication.py getattr 기본값으로 참조)
 PROPOFOL_STEP: float = 0.5         # 프로포폴 증감 단위 (0.3~0.5 mcg/mL)
