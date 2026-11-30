@@ -1,17 +1,19 @@
 """
 AI-Addict 마취 안전감시 플랫폼 설정.
 
-임계값은 PPT 문헌 근거 기반:
+임계값 근거는 docs/DECISIONS.md D-09에 기록되어 있다:
 - MAP 65/55 (주의/위험)
 - BIS 40~60 (목표 범위)
 - SpO₂ 90/85 (주의/위험)
+근거 문헌이 없는 값은 주석에 "팀 설정"으로 표시한다.
 """
 
 # ── VitalDB 케이스 ──────────────────────────────────────────
-# 시연용 4개 방 (ASA 2~3, 일반 전신마취, 1.5~5시간)
-# 실제 VitalDB 케이스 ID로 교체 가능
+# 가상 시나리오(data/replayer.py)용 자리표시 ID. 실제 시연 케이스는 data/selected_cases.csv(SELECTED_CASES_CSV)에서 정한다.
+# - 실제 케이스 재생기(data/real_replayer.py)는 이 값을 쓰지 않는다.
+# - USE_VITALDB_REMOTE = True일 때만 가상 시나리오 재생기가 이 ID로 VitalDB 원격 다운로드를 시도한다.
 VITALDB_CASE_IDS: list[int] = [2, 19, 36, 81]
-USE_VITALDB_REMOTE: bool = False    # True 설정 시 외부 VitalDB API 다운로드 시도 (오프라인 시연 시 False 권장)
+USE_VITALDB_REMOTE: bool = False    # True 설정 시 외부 VitalDB API 다운로드 시도 (data/replayer.py에서 참조, 오프라인 시연 시 False 권장)
 
 # ── 실제 케이스 재생 (1번 주자 재생기 연동) ─────────────────
 USE_REAL_CASES: bool = True                    # False면 data/replayer.py 가상 시나리오 사용
@@ -82,18 +84,17 @@ NOISE_RECOVERY_SEC: int = 5        # 잡음 복귀 판정 시간 (초)
 TRANSIENT_SUPPRESS_MIN_SEC: int = 5  # 이 시간 이상 이탈 후 60초 전 회복 시 '일시 이탈 억제' 1건으로 집계 (초)
 
 # ── 투약 제안 ──────────────────────────────────────────────────
-DRUG_UNIT: float = 0.5             # 기본 0.5 단위 증감 (호환용)
+DRUG_UNIT: float = 0.5             # PROPOFOL_STEP·REMIFENTANIL_STEP이 없을 때의 기본 증감 단위 (agents/medication.py getattr 기본값으로 참조)
 PROPOFOL_STEP: float = 0.5         # 프로포폴 증감 단위 (0.3~0.5 mcg/mL)
 REMIFENTANIL_STEP: float = 0.5     # 레미펜타닐 증감 단위 (0.5 ng/mL)
 PROPOFOL_CE_MIN: float = 1.0       # 프로포폴 Ce 하한 (mcg/mL)
 PROPOFOL_CE_MAX: float = 6.0       # 프로포폴 Ce 상한
-REMIFENTANIL_CE_MIN: float = 2.0   # 레미펜타닐 Ce 하한 (ng/mL, 문헌 기준 각성 예방 하한 반영)
+REMIFENTANIL_CE_MIN: float = 2.0   # 레미펜타닐 Ce 하한 (ng/mL, 팀 설정 — DECISIONS에 문헌 출처 없음)
 REMIFENTANIL_CE_MAX: float = 8.0   # 레미펜타닐 Ce 상한
 
 # ── 우선순위 가중치 (계층 분리 + 분 단위 상한) ─────────────────
 PRIORITY_BASE_RED: float = 100.0         # RED 기본 점수 (YELLOW가 절대 역전 불가)
 PRIORITY_BASE_YELLOW: float = 20.0       # YELLOW 기본 점수
-PRIORITY_W_SEVERITY: float = 3.0         # 하위 호환용 가중치
 PRIORITY_W_DURATION: float = 2.0         # 분(minute)당 지속시간 가중치
 PRIORITY_DURATION_MAX_BONUS: float = 15.0  # 지속시간 보너스 상한 (최대 15점)
 # 지표별 생명 위급도 가중치 (같은 단계 안에서 순위 결정, 지속시간 보너스도 이 비율로 축소)
