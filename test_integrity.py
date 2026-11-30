@@ -1,4 +1,4 @@
-"""에이전트 버그 및 무결성 정밀 검증 스크립트 (test_integrity.py).
+"""에이전트 핵심 규칙 무결성 검증 스크립트 (test_integrity.py).
 
 검증 항목:
 1. 우선순위 역전 방지 (10분 지속 YELLOW vs 방금 발생한 RED)
@@ -80,8 +80,8 @@ async def test_1_priority_non_inversion() -> None:
 
     check(s1.alert_level == AlertLevel.YELLOW, f"Room 1은 10분 지속 YELLOW (점수: {s1.priority_score})")
     check(s2.alert_level == AlertLevel.RED, f"Room 2는 방금 발생한 RED (점수: {s2.priority_score})")
-    check(s2.priority_score > s1.priority_score, f"신규 RED({s2.priority_score}) > 10분 YELLOW({s1.priority_score}) 점수 우위 보장")
-    check(ranking[0] == 2 and ranking[1] == 1, f"랭킹 순서 RED(2번방) -> YELLOW(1번방) 보장: {ranking}")
+    check(s2.priority_score > s1.priority_score, f"신규 RED({s2.priority_score}) > 10분 YELLOW({s1.priority_score}) 점수")
+    check(ranking[0] == 2 and ranking[1] == 1, f"랭킹 순서 RED(2번방) -> YELLOW(1번방): {ranking}")
     check(ranking[2] == 3 and ranking[3] == 4, f"센서 확인 필요(3번방, 점수 {s3.priority_score}) > 일반 GREEN(4번방, 점수 {s4.priority_score}): {ranking}")
 
 
@@ -114,7 +114,7 @@ async def test_2_noise_filter_and_rapid_drop() -> None:
         if rm.current_alert_level == AlertLevel.RED and red_tick is None:
             red_tick = t
 
-    check(red_tick == 25, f"MAP 90->54 실제 급락 시 30초 지연 없이 정확히 6초째(t={red_tick})에 RED 경보 즉시 발령")
+    check(red_tick == 25, f"MAP 90->54 실제 급락 시 잡음 보류 5초 뒤 6초째(t={red_tick})에 RED 경보 발령")
     # 26초 이후에도 중앙값이 동기화되어 계속 수용되는지 확인
     check(rm._spike_counts["map"] == 0 and len(rm._history["map"]) >= 6, "급변 수용 후 기준선 히스토리 즉시 동기화 완료")
 
@@ -204,7 +204,7 @@ async def test_4_medication_literature_and_safety() -> None:
     cancelled_evts = [e for e in bus._history if e.type == EventType.SUGGESTION_CANCELLED]
     check(len(cancelled_evts) == 1 and cancelled_evts[0].data["suggestion_id"] == sugg_id, "응급(RED) 진입 시 대기 제안 자동 취소 이벤트(SUGGESTION_CANCELLED) 발행")
     res = await sup.handle_approval(sugg_id, True)
-    check(res is None, "응급(RED)으로 취소된 제안에 대한 뒤늦은 승인 요청 완벽 차단")
+    check(res is None, "응급(RED)으로 취소된 제안에 대한 뒤늦은 승인 요청 차단 (handle_approval → None)")
 
 
 async def test_5_replayer_frame_adapter_and_nan_safety() -> None:
@@ -242,20 +242,20 @@ async def test_5_replayer_frame_adapter_and_nan_safety() -> None:
     check(vitals.eeg_delta is not None and vitals.eeg_delta > 70.0, f"원시 128Hz 파형(eeg1)에서 FFT로 δ파 비율 자동 산출: δ={vitals.eeg_delta}%, β={vitals.eeg_beta}%")
     check(
         all(not (isinstance(v, float) and (math.isnan(v) or math.isinf(v))) for v in dumped.values()),
-        "직렬화 딕셔너리 내 NaN/Inf 0건 보장",
+        "직렬화 딕셔너리 내 NaN/Inf 0건",
     )
 
 
 async def run_all() -> None:
     print("=" * 65)
-    print("AI-Addict 에이전트 정밀 버그 및 무결성 검사 (Opus급 검증)")
+    print("AI-Addict 에이전트 핵심 규칙 무결성 검사")
     print("=" * 65)
     await test_1_priority_non_inversion()
     await test_2_noise_filter_and_rapid_drop()
     await test_3_bis_sqi_sr_eeg_judgment()
     await test_4_medication_literature_and_safety()
     await test_5_replayer_frame_adapter_and_nan_safety()
-    print("\n=== 정밀 버그 및 무결성 검사 전 항목(5개 스위트) 100% 통과! ===")
+    print("\n=== 무결성 검사 5개 묶음의 모든 확인 항목 통과 ===")
 
 
 if __name__ == "__main__":
