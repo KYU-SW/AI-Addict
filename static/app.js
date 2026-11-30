@@ -962,7 +962,7 @@
     playAlarmSound('info');
     const drugName = suggestion.drug_type === 'propofol' ? '프로포폴' : '레미펜타닐';
     const actionName = suggestion.action === 'increase' ? '증량' : '감량';
-    showToast(`[OR ${suggestion.room_id}] AI ${drugName} ${actionName} 제안 도착`, 'info');
+    showToast(`[OR ${suggestion.room_id}] ${drugName} ${actionName} 제안 도착 (규칙 기반, 승인 필요)`, 'info');
   }
 
   /**
