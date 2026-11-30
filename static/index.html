@@ -299,20 +299,32 @@
           </div>
         </div>
 
-        <!-- 현재 TCI 투약 목표치 & 활성 경보 목록 -->
+        <!-- TCI 농도(기록 / 승인된 목표) & 활성 경보 목록 -->
         <div class="room-bottom-grid">
           <div class="drug-targets-panel">
-            <div class="panel-subhead">현재 TCI 목표 농도</div>
+            <div class="panel-subhead">TCI 농도 (기록 / 승인된 목표)</div>
             <div class="drug-badges">
               <div class="drug-badge propofol">
-                <span class="drug-tag">프로포폴 Ce</span>
-                <span class="drug-val" id="val-1-propofol">3.0</span>
-                <span class="drug-unit">mcg/mL</span>
+                <span class="drug-tag">프로포폴 <span class="drug-unit">mcg/mL</span></span>
+                <div class="drug-row" title="VitalDB 수술 기록의 주입 펌프 값 (목표 농도 CT, 없으면 효과처 농도 CE). 매초 기록대로 바뀜">
+                  <span class="drug-row-label">기록 농도(VitalDB)</span>
+                  <span class="drug-val drug-val-rec" id="rec-1-propofol">--</span>
+                </div>
+                <div class="drug-row" title="투약 제안 에이전트가 기준으로 삼는 목표 농도. 전문의가 제안을 승인할 때만 바뀜">
+                  <span class="drug-row-label">승인된 목표(에이전트)</span>
+                  <span class="drug-val" id="val-1-propofol">3.0</span>
+                </div>
               </div>
               <div class="drug-badge remifentanil">
-                <span class="drug-tag">레미펜타닐 Ce</span>
-                <span class="drug-val" id="val-1-remifentanil">3.0</span>
-                <span class="drug-unit">ng/mL</span>
+                <span class="drug-tag">레미펜타닐 <span class="drug-unit">ng/mL</span></span>
+                <div class="drug-row" title="VitalDB 수술 기록의 주입 펌프 값 (목표 농도 CT, 없으면 효과처 농도 CE). 매초 기록대로 바뀜">
+                  <span class="drug-row-label">기록 농도(VitalDB)</span>
+                  <span class="drug-val drug-val-rec" id="rec-1-remifentanil">--</span>
+                </div>
+                <div class="drug-row" title="투약 제안 에이전트가 기준으로 삼는 목표 농도. 전문의가 제안을 승인할 때만 바뀜">
+                  <span class="drug-row-label">승인된 목표(에이전트)</span>
+                  <span class="drug-val" id="val-1-remifentanil">3.0</span>
+                </div>
               </div>
             </div>
           </div>
@@ -446,17 +458,29 @@
 
         <div class="room-bottom-grid">
           <div class="drug-targets-panel">
-            <div class="panel-subhead">현재 TCI 목표 농도</div>
+            <div class="panel-subhead">TCI 농도 (기록 / 승인된 목표)</div>
             <div class="drug-badges">
               <div class="drug-badge propofol">
-                <span class="drug-tag">프로포폴 Ce</span>
-                <span class="drug-val" id="val-2-propofol">3.0</span>
-                <span class="drug-unit">mcg/mL</span>
+                <span class="drug-tag">프로포폴 <span class="drug-unit">mcg/mL</span></span>
+                <div class="drug-row" title="VitalDB 수술 기록의 주입 펌프 값 (목표 농도 CT, 없으면 효과처 농도 CE). 매초 기록대로 바뀜">
+                  <span class="drug-row-label">기록 농도(VitalDB)</span>
+                  <span class="drug-val drug-val-rec" id="rec-2-propofol">--</span>
+                </div>
+                <div class="drug-row" title="투약 제안 에이전트가 기준으로 삼는 목표 농도. 전문의가 제안을 승인할 때만 바뀜">
+                  <span class="drug-row-label">승인된 목표(에이전트)</span>
+                  <span class="drug-val" id="val-2-propofol">3.0</span>
+                </div>
               </div>
               <div class="drug-badge remifentanil">
-                <span class="drug-tag">레미펜타닐 Ce</span>
-                <span class="drug-val" id="val-2-remifentanil">3.0</span>
-                <span class="drug-unit">ng/mL</span>
+                <span class="drug-tag">레미펜타닐 <span class="drug-unit">ng/mL</span></span>
+                <div class="drug-row" title="VitalDB 수술 기록의 주입 펌프 값 (목표 농도 CT, 없으면 효과처 농도 CE). 매초 기록대로 바뀜">
+                  <span class="drug-row-label">기록 농도(VitalDB)</span>
+                  <span class="drug-val drug-val-rec" id="rec-2-remifentanil">--</span>
+                </div>
+                <div class="drug-row" title="투약 제안 에이전트가 기준으로 삼는 목표 농도. 전문의가 제안을 승인할 때만 바뀜">
+                  <span class="drug-row-label">승인된 목표(에이전트)</span>
+                  <span class="drug-val" id="val-2-remifentanil">3.0</span>
+                </div>
               </div>
             </div>
           </div>
@@ -590,17 +614,29 @@
 
         <div class="room-bottom-grid">
           <div class="drug-targets-panel">
-            <div class="panel-subhead">현재 TCI 목표 농도</div>
+            <div class="panel-subhead">TCI 농도 (기록 / 승인된 목표)</div>
             <div class="drug-badges">
               <div class="drug-badge propofol">
-                <span class="drug-tag">프로포폴 Ce</span>
-                <span class="drug-val" id="val-3-propofol">3.0</span>
-                <span class="drug-unit">mcg/mL</span>
+                <span class="drug-tag">프로포폴 <span class="drug-unit">mcg/mL</span></span>
+                <div class="drug-row" title="VitalDB 수술 기록의 주입 펌프 값 (목표 농도 CT, 없으면 효과처 농도 CE). 매초 기록대로 바뀜">
+                  <span class="drug-row-label">기록 농도(VitalDB)</span>
+                  <span class="drug-val drug-val-rec" id="rec-3-propofol">--</span>
+                </div>
+                <div class="drug-row" title="투약 제안 에이전트가 기준으로 삼는 목표 농도. 전문의가 제안을 승인할 때만 바뀜">
+                  <span class="drug-row-label">승인된 목표(에이전트)</span>
+                  <span class="drug-val" id="val-3-propofol">3.0</span>
+                </div>
               </div>
               <div class="drug-badge remifentanil">
-                <span class="drug-tag">레미펜타닐 Ce</span>
-                <span class="drug-val" id="val-3-remifentanil">3.0</span>
-                <span class="drug-unit">ng/mL</span>
+                <span class="drug-tag">레미펜타닐 <span class="drug-unit">ng/mL</span></span>
+                <div class="drug-row" title="VitalDB 수술 기록의 주입 펌프 값 (목표 농도 CT, 없으면 효과처 농도 CE). 매초 기록대로 바뀜">
+                  <span class="drug-row-label">기록 농도(VitalDB)</span>
+                  <span class="drug-val drug-val-rec" id="rec-3-remifentanil">--</span>
+                </div>
+                <div class="drug-row" title="투약 제안 에이전트가 기준으로 삼는 목표 농도. 전문의가 제안을 승인할 때만 바뀜">
+                  <span class="drug-row-label">승인된 목표(에이전트)</span>
+                  <span class="drug-val" id="val-3-remifentanil">3.0</span>
+                </div>
               </div>
             </div>
           </div>
@@ -734,17 +770,29 @@
 
         <div class="room-bottom-grid">
           <div class="drug-targets-panel">
-            <div class="panel-subhead">현재 TCI 목표 농도</div>
+            <div class="panel-subhead">TCI 농도 (기록 / 승인된 목표)</div>
             <div class="drug-badges">
               <div class="drug-badge propofol">
-                <span class="drug-tag">프로포폴 Ce</span>
-                <span class="drug-val" id="val-4-propofol">3.0</span>
-                <span class="drug-unit">mcg/mL</span>
+                <span class="drug-tag">프로포폴 <span class="drug-unit">mcg/mL</span></span>
+                <div class="drug-row" title="VitalDB 수술 기록의 주입 펌프 값 (목표 농도 CT, 없으면 효과처 농도 CE). 매초 기록대로 바뀜">
+                  <span class="drug-row-label">기록 농도(VitalDB)</span>
+                  <span class="drug-val drug-val-rec" id="rec-4-propofol">--</span>
+                </div>
+                <div class="drug-row" title="투약 제안 에이전트가 기준으로 삼는 목표 농도. 전문의가 제안을 승인할 때만 바뀜">
+                  <span class="drug-row-label">승인된 목표(에이전트)</span>
+                  <span class="drug-val" id="val-4-propofol">3.0</span>
+                </div>
               </div>
               <div class="drug-badge remifentanil">
-                <span class="drug-tag">레미펜타닐 Ce</span>
-                <span class="drug-val" id="val-4-remifentanil">3.0</span>
-                <span class="drug-unit">ng/mL</span>
+                <span class="drug-tag">레미펜타닐 <span class="drug-unit">ng/mL</span></span>
+                <div class="drug-row" title="VitalDB 수술 기록의 주입 펌프 값 (목표 농도 CT, 없으면 효과처 농도 CE). 매초 기록대로 바뀜">
+                  <span class="drug-row-label">기록 농도(VitalDB)</span>
+                  <span class="drug-val drug-val-rec" id="rec-4-remifentanil">--</span>
+                </div>
+                <div class="drug-row" title="투약 제안 에이전트가 기준으로 삼는 목표 농도. 전문의가 제안을 승인할 때만 바뀜">
+                  <span class="drug-row-label">승인된 목표(에이전트)</span>
+                  <span class="drug-val" id="val-4-remifentanil">3.0</span>
+                </div>
               </div>
             </div>
           </div>
@@ -982,7 +1030,7 @@
                   <th>SpO₂</th>
                   <th>BIS</th>
                   <th>총 경보</th>
-                  <th>투약 제안</th>
+                  <th>승인된 목표 농도</th>
                   <th>최근 우선순위</th>
                 </tr>
               </thead>

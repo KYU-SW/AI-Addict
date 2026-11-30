@@ -946,6 +946,33 @@ button:focus-visible {
   color: var(--text-muted);
 }
 
+/* 한 약물 안에서 '기록 농도(VitalDB)'와 '승인된 목표(에이전트)'를 두 줄로 구분 */
+.drug-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  line-height: 1.15;
+}
+
+.drug-row-label {
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.drug-row .drug-val {
+  font-size: 0.85rem;
+}
+
+.drug-row .drug-val-rec {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
 /* 활성 경보 컨테이너 */
 .alerts-container {
   min-height: 32px;
