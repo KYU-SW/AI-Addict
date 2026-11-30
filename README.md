@@ -193,12 +193,15 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 
 | 방 | 케이스 성격 | 시연에서 보여줄 것 |
 |----|------------|------------------|
-| OR-1 | 혈역학 안정, 경도 저체온(35.3°C) | 동맥관 세척으로 MAP가 튀어도 위험 경보 없음. 체온 주의만 있고 1위로 올라가지 않음 |
+| OR-1 | 혈역학 안정, 경도 저체온(35.3°C) | 동맥관 세척으로 MAP가 튀어도 위험 경보 없음. 체온 주의만 있고, 급한 경보(MAP·BIS·HR)가 있는 방보다 앞서지 않음 |
 | OR-2 | 안정, BIS 순간 0 | 센서 문제로 판정해 의료 경보 억제. 원시 뇌파는 정상임을 상세 화면에서 확인 |
 | OR-3 | 수술 중 저혈압 | MAP 65 미만 1분 → 주의, 55 미만 → 위험·응급, 우선순위 1위 |
 | OR-4 | BIS 목표 범위 이탈(각성 위험) | OR-3 회복 후 1위로 교체되는 장면 |
 
-상단 **시연 구간 바로가기** 버튼으로 각 장면 10초 전으로 이동할 수 있습니다. 상세 타임라인은 `docs/DECISIONS.md` D-07 참고.
+- OR-1은 다른 방에도 체온 주의만 있을 때(약 3:26\~4:46, 5:12\~5:26) 점수가 같아 방 번호 순으로 1위에 표시됩니다. 이때도 급한 경보가 있는 방보다 앞서지는 않습니다.
+- 시각은 `python test_demo_clips.py` 실행 결과(2026-11-30 코드 기준)입니다. OR-3 회복 후 OR-4가 1위로 바뀌는 시각은 12:05이고, OR-4는 BIS 목표 범위 이탈이 5분을 넘는 15:56에 빨강이 됩니다.
+
+상단 **시연 구간 바로가기** 버튼으로 각 장면 10초 전으로 이동할 수 있습니다. 상세 타임라인은 `docs/DECISIONS.md` D-07(변경 표) 참고.
 
 ---
 
@@ -213,7 +216,10 @@ python main.py                            # → http://localhost:8000
 - `demo/`와 `cases/`가 모두 없거나 `config.USE_REAL_CASES = False`이면 가상 시나리오로 자동 대체됩니다.
 
 ### 테스트
+> 테스트 전체 실행에는 `requirements.txt`가 필요합니다. `requirements-server.txt`만 설치하면 `test_real_replayer.py`가 pandas·pyarrow가 없어 실패합니다.
+
 ```bash
+pip install -r requirements.txt   # 테스트·데이터 준비까지 포함한 전체 패키지
 python test_integrity.py      # 에이전트 핵심 규칙 무결성
 python test_boot.py           # 가상 시나리오 16분 통합 검증
 python test_timeline.py       # 시연 타임라인
@@ -267,6 +273,7 @@ AI-Addict/
 ├── docs/DECISIONS.md       # 설계 결정 기록 (기준·근거·시연 구성)
 ├── Deliverable/            # 단계별 산출물 문서 (제안서 ~ 구현서)
 ├── test_*.py               # 테스트 5종
+├── LICENSE                 # MIT (코드에만 적용)
 ├── render.yaml             # 배포 설정
 ├── requirements.txt        # 전체 (데이터 준비 포함)
 └── requirements-server.txt # 서버 구동용 최소
@@ -290,5 +297,6 @@ AI-Addict/
 12. 서울아산병원 저혈압 예측 AI. *IEEE Transactions on Neural Networks and Learning Systems*, 2023.
 13. 국내 인력 현황: 보건복지부 (2024.8), 중앙일보 (2024.8), 메디게이트뉴스 (2023) — 확인 기록은 `docs/DECISIONS.md` D-13
 
-## 📊 데이터 출처
+## 📊 데이터 출처 및 라이선스
 - VitalDB — 서울대학교병원 공개 수술 중 생체신호 데이터셋 (https://vitaldb.net). 데이터 이용 시 VitalDB 이용 약관을 따릅니다.
+- 라이선스: **코드는 MIT**([`LICENSE`](LICENSE)), **VitalDB 데이터(`demo/` 시연 구간 포함)는 VitalDB 이용 약관**을 따릅니다.
