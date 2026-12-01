@@ -180,12 +180,15 @@ def prepare_clip(ev: dict, cache_root: Path, case_table: Optional[Dict[int, Tupl
         return {**ev, "reason": f"다운로드 실패: {type(e).__name__}: {str(e)[:80]}"}
     if num is None or len(num) == 0:
         return {**ev, "reason": "다운로드 결과 없음"}
-    screen = {k: num[:, cols.index(k)].astype(np.float64) for k in SCREEN_TRACKS if k in cols}
-    onset_abs, length, note = screen_onset(ev["type"], screen, opstart, opend, ev["at_min"], runs_mod)
-    if eeg1 is None:
-        note += " / EEG1 없음"
-    _, start, n = save_clip(d, ev["caseid"], onset_abs, num, cols, eeg1,
-                            {"event_type": ev["type"], "onset_note": note, "event_len_s": length or ev["len_s"]})
+    try:
+        screen = {k: num[:, cols.index(k)].astype(np.float64) for k in SCREEN_TRACKS if k in cols}
+        onset_abs, length, note = screen_onset(ev["type"], screen, opstart, opend, ev["at_min"], runs_mod)
+        if eeg1 is None:
+            note += " / EEG1 없음"
+        _, start, n = save_clip(d, ev["caseid"], onset_abs, num, cols, eeg1,
+                                {"event_type": ev["type"], "onset_note": note, "event_len_s": length or ev["len_s"]})
+    except Exception as e:  # 한 케이스 오류로 전체 평가가 멈추지 않게 사유로 남김
+        return {**ev, "reason": f"준비 오류: {type(e).__name__}: {str(e)[:80]}"}
     return {**ev, "clip_dir": str(d), "clip_start_s": start, "onset_abs_s": onset_abs, "onset_note": note,
             "event_len_s": length or ev["len_s"]}
 

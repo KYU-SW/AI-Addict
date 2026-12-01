@@ -104,3 +104,19 @@ def test_aggregate_and_report(tmp_path, scripts):
     report = {"run": {"measured_at": "test", "python": "3"}, "summary": summary, "cases": rows}
     md = ho.render_markdown(report)
     assert "제외" in md and "다운로드 실패: 테스트" in md
+
+
+def test_preparation_errors_become_excluded_rows(tmp_path, scripts):
+    runs_mod, num_tracks = scripts
+    ev = {"caseid": 99998, "type": "hypo", "at_min": 25.0, "len_s": 0, "category": "test"}
+
+    def broken_fetch(cid, tracks):
+        raise ConnectionError("테스트용 네트워크 오류")
+
+    r1 = ho.prepare_clip(ev, tmp_path, {99998: (OPSTART, OPEND)}, broken_fetch, num_tracks, runs_mod, offline=False)
+    assert r1["reason"].startswith("다운로드 실패")
+    r2 = ho.prepare_clip(ev, tmp_path, {99998: (float("nan"), OPEND)},
+                         lambda cid, tr: (*synthetic_case(num_tracks, 100), None), num_tracks, runs_mod, offline=False)
+    assert r2["reason"].startswith("준비 오류")
+    r3 = ho.prepare_clip(ev, tmp_path, {}, broken_fetch, num_tracks, runs_mod, offline=False)
+    assert "opstart" in r3["reason"]
