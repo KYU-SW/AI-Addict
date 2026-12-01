@@ -13,6 +13,7 @@
 - 화면 캡처 4장과 1위 교체 GIF (`docs/images/`)
 - 산출물 10종 요약본 (`docs/deliverables/`), 요구사항 추적표 (`docs/TRACEABILITY.md`)
 - 평가: 같은 경보 사건 안의 노랑↔빨강 단계 교체 수, 노랑 지속시간 타이머 초기화 측정, OR-2 BIS 0 구간 δ 비율 (`evaluation/`, `results/benchmark.*`)
+- 홀드아웃 재실행: 단계 교체 165회(HR 83), BIS 이탈 지연 3분대 2건의 원인이 사건 뒤 노랑 타이머 초기화임을 확인 (`results/holdout.*`)
 - 협업 문서: `CONTRIBUTING.md`, PR·이슈 양식, `CODEOWNERS`, 회의록 양식, 이 변경 기록
 - 테스트: 측정 정의(`tests/test_eval_counting.py`), 화면 표지(`tests/test_ui_labels.py`)
 #### 변경
