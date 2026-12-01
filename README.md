@@ -240,7 +240,7 @@ python test_demo_clips.py     # 실제 VitalDB 16분 구간 → 경보 시각·1
 ```
 
 - GitHub Actions가 push·PR마다 `ruff` → `pytest`(커버리지) → 시연 벤치마크 재현 확인을 실행합니다 ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)).
-- 커버리지 실측: **agents/·core/ 90%** (문장+분기, 테스트 71개, 2026-12-01 `pytest --cov` 측정. 파일별 77\~100%).
+- 커버리지 실측: **agents/·core/ 90%** (문장+분기, 테스트 72개, 2026-12-01 `pytest --cov` 측정. 파일별 77\~100%).
 - 단위 테스트가 확인하는 것: 경보 상태 전이, SpO₂ 2분·BIS 5분·MAP 55 미만 누적 10분 규칙, 동맥관 세척 지연, 잡음·센서 감별, 우선순위 단계 비역전, 응급 시 제안 자동 취소·뒤늦은 승인 차단, 보기 전용 모드(403), 정적 파일 경로 조작 차단.
 
 ### 정량 평가
