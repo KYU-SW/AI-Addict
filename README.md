@@ -1,5 +1,10 @@
 # 💉 AI-Addict: 다중 수술방 마취 안전감시 플랫폼
 
+[![tests](https://github.com/KYU-SW/AI-Addict/actions/workflows/tests.yml/badge.svg)](https://github.com/KYU-SW/AI-Addict/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](.python-version)
+[![시연 사이트](https://img.shields.io/badge/demo-ai--addict--xdso.onrender.com-46E3B7.svg)](https://ai-addict-xdso.onrender.com)
+
 <sub>Multi-Operating-Room Anesthesia Safety Monitoring Platform (Multi-Agent System)</sub>
 
 > ⚠️ 본 프로젝트는 공개 데이터셋 기반의 **연구·교육용 시뮬레이션**입니다. 실제 임상 환경에서 사용할 수 없으며, 의료진의 판단이나 마취 행위를 대신하지 않습니다.
@@ -219,13 +224,33 @@ python main.py                            # → http://localhost:8000
 > 테스트 전체 실행에는 `requirements.txt`가 필요합니다. `requirements-server.txt`만 설치하면 `test_real_replayer.py`가 pandas·pyarrow가 없어 실패합니다.
 
 ```bash
-pip install -r requirements.txt   # 테스트·데이터 준비까지 포함한 전체 패키지
+pip install -r requirements.txt -r requirements-dev.txt   # 전체 패키지 + pytest·ruff
+pytest                        # 전체 테스트 (아래 스크립트 5개 + 단위 테스트, tests/)
+pytest --cov                  # agents/·core/ 커버리지 측정
+ruff check .                  # 린트
+```
+
+기존 검증 스크립트는 하나씩 직접 실행할 수도 있습니다 (`pytest`는 이 5개를 별도 프로세스로 함께 실행합니다).
+```bash
 python test_integrity.py      # 에이전트 핵심 규칙 무결성
 python test_boot.py           # 가상 시나리오 16분 통합 검증
 python test_timeline.py       # 시연 타임라인
 python test_real_replayer.py  # 실제 데이터 재생기
 python test_demo_clips.py     # 실제 VitalDB 16분 구간 → 경보 시각·1위 변화·메모리 검증
 ```
+
+- GitHub Actions가 push·PR마다 `ruff` → `pytest`(커버리지) → 시연 벤치마크 재현 확인을 실행합니다 ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)).
+- 커버리지 실측: **agents/·core/ 90%** (문장+분기, 테스트 71개, 2026-12-01 `pytest --cov` 측정. 파일별 77\~100%).
+- 단위 테스트가 확인하는 것: 경보 상태 전이, SpO₂ 2분·BIS 5분·MAP 55 미만 누적 10분 규칙, 동맥관 세척 지연, 잡음·센서 감별, 우선순위 단계 비역전, 응급 시 제안 자동 취소·뒤늦은 승인 차단, 보기 전용 모드(403), 정적 파일 경로 조작 차단.
+
+### 정량 평가
+```bash
+python evaluation/run_demo_benchmark.py   # demo/ 4건 → results/benchmark.md (CI에서 재현 확인)
+python evaluation/run_holdout.py          # 시연에 안 쓴 사건 26건 → results/holdout.md (인터넷 필요, CI 제외)
+```
+- 시연 4건 실측 (16분, 6개 지표, 경보 = 지표별 경보 사건 수): **원시 기준 65회 → 지속시간 규칙만 17회 → 전체 시스템 11회 (83.1% 감소)**.
+  OR-2 BIS 센서 문제는 빨강 0회(센서 감별을 끄면 빨강), OR-3 저혈압은 사건 시작 26초 뒤 노랑·110초 뒤 빨강. 자세한 표는 [`results/benchmark.md`](results/benchmark.md).
+- 4건은 시연용으로 고른 사례라 일반화 근거가 아닙니다. 홀드아웃 결과는 `results/holdout.md`에 실측 그대로 기록합니다.
 
 ### 배포 (Render)
 - `render.yaml` 블루프린트로 배포합니다. `main`에 push하면 자동 재배포됩니다.
@@ -272,10 +297,16 @@ AI-Addict/
 ├── static/                 # 대시보드 (index.html, style.css, app.js)
 ├── docs/DECISIONS.md       # 설계 결정 기록 (기준·근거·시연 구성)
 ├── Deliverable/            # 단계별 산출물 문서 (제안서 ~ 구현서)
-├── test_*.py               # 테스트 5종
+├── test_*.py               # 기존 검증 스크립트 5종 (python test_xxx.py)
+├── tests/                  # pytest 테스트 (스크립트 5종 + 단위 테스트)
+├── evaluation/             # 정량 평가 (시연 벤치마크, 홀드아웃)
+├── results/                # 평가 결과 (자동 생성)
+├── .github/workflows/      # CI (tests.yml), 채점 기간 서버 깨우기 (keepalive.yml)
+├── pyproject.toml          # ruff·pytest·coverage 설정
 ├── LICENSE                 # MIT (코드에만 적용)
 ├── render.yaml             # 배포 설정
 ├── requirements.txt        # 전체 (데이터 준비 포함)
+├── requirements-dev.txt    # 테스트·린트 도구
 └── requirements-server.txt # 서버 구동용 최소
 ```
 
