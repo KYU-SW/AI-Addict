@@ -1,0 +1,50 @@
+# 테스트 자동화: push·PR마다 설치 → 린트(ruff) → 테스트(pytest + 커버리지) → 시연 벤치마크 재현 확인
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: 패키지 설치
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: 린트 (ruff)
+        run: ruff check .
+
+      - name: 테스트 (pytest + 커버리지, agents/·core/)
+        env:
+          PYTHONUTF8: "1"
+        run: pytest --cov --cov-report=term --cov-report=xml
+
+      - name: 시연 벤치마크 재현 확인 (results/benchmark.json과 비교)
+        env:
+          PYTHONUTF8: "1"
+        run: python evaluation/run_demo_benchmark.py --check
+
+      - name: 커버리지 보고서 보관
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          if-no-files-found: ignore
