@@ -5,14 +5,46 @@
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](.python-version)
 [![시연 사이트](https://img.shields.io/badge/demo-ai--addict--xdso.onrender.com-46E3B7.svg)](https://ai-addict-xdso.onrender.com)
 
+**마취 전문의 한 명이 여러 수술방을 맡을 때, 가짜 경보를 걸러내고 "지금 먼저 가야 할 방"을 근거와 함께 알려 주는 규칙 기반 멀티 에이전트 감시 시뮬레이터입니다.**
+
 <sub>Multi-Operating-Room Anesthesia Safety Monitoring Platform (Multi-Agent System)</sub>
 
 > ⚠️ 본 프로젝트는 공개 데이터셋 기반의 **연구·교육용 시뮬레이션**입니다. 실제 임상 환경에서 사용할 수 없으며, 의료진의 판단이나 마취 행위를 대신하지 않습니다.
 
 🌐 **시연 사이트:** https://ai-addict-xdso.onrender.com (보기 전용, 무료 서버라 첫 접속 시 30초\~1분 로딩)
 
+![중앙 화면: OR-3 저혈압 위험(빨강)이 1위, OR-2는 BIS 0을 센서 문제로 분류](docs/images/01-dashboard.png)
+<sub>중앙 화면 (시연 7:18). 왼쪽 '우선순위 감시'에서 OR-3 저혈압 위험(빨강)이 1위이고, BIS가 0으로 떨어진 OR-2는 의료 경보 대신 '센서 점검'으로 분류되어 맨 아래에 있습니다. 촬영 방법: [`docs/images/README.md`](docs/images/README.md)</sub>
+
+## ⏱ 30초 요약
+
+| | |
+|---|---|
+| **문제** | 전문의 한 명이 여러 방을 동시에 맡으면 모든 모니터를 볼 수 없고, 수술 중 경보의 대부분은 임상적으로 무관해(Schmid 2017: 71.84%) 진짜 경보를 놓치기 쉽습니다. |
+| **해결** | 방마다 둔 감시 에이전트가 지속시간 규칙·잡음 필터·BIS 센서 감별로 가짜 경보를 거르고, 중앙 감독 에이전트가 4개 방을 위험 단계가 역전되지 않는 점수로 정렬합니다. 걸러낸 이유는 사건마다 남깁니다. |
+| **결과 ①** | 시연 4건(16분)에서 경보 **65회 → 11회 (83.1% 감소)** — 같은 임계값만 쓴 원시 기준 대비 |
+| **결과 ②** | 시연에 쓰지 않은 사건 10건(저혈압 4·BIS 이탈 6)을 **모두 탐지**, 지연 중앙값 저혈압 21초·BIS 58초 |
+| **결과 ③** | BIS 센서 잡음 사건 16건 중 **15건을 빨강 경보 없이 '센서 점검'으로 분류** |
+
+수치 출처: [`results/benchmark.md`](results/benchmark.md), [`results/holdout.md`](results/holdout.md) (아래 [성능 평가 결과](#performance)).
+
+## 목차
+1. [이 프로젝트가 왜 필요한가](#why)
+2. [팀원 및 역할](#team)
+3. [주요 기능](#features) · [시연 시나리오](#scenario)
+4. [성능 평가 결과](#performance)
+5. [핵심 기여](#contributions)
+6. [설계](#design) · [왜 규칙 기반 에이전트인가](#why-rules)
+7. [판단 기준](#criteria)
+8. [기존 연구·유사 프로젝트와의 차이](#related)
+9. [안전·보안 설계](#safety) · [한계 및 향후 과제](#limitations)
+10. [실행 방법](#run) (테스트·정량 평가·배포)
+11. [단계별 산출물](#deliverables) · [협업 방식](#collaboration) · [AI 도구 활용](#ai-tools)
+12. [기술 스택](#stack) · [프로젝트 구조](#structure) · [참고문헌](#references) · [데이터 출처 및 라이선스](#license)
+
 ---
 
+<a id="why"></a>
 ## 📌 이 프로젝트가 왜 필요한가
 
 ### 1. 마취 전문의 한 명이 여러 수술방을 동시에 책임지는 현실
@@ -41,6 +73,7 @@
 
 ---
 
+<a id="team"></a>
 ## 👥 팀원 및 역할
 
 | 이름 | 역할 | 담당 |
@@ -50,10 +83,11 @@
 | [이준용](https://github.com/leejunyong06) | CM | 형상 관리(저장소·브랜치·산출물 버전), 단계별 산출물 문서 관리 |
 | [이민준](https://github.com/MANBI049) | ENG | 멀티 에이전트·경보 판단 로직 구현, 실시간 대시보드, 서버 배포 |
 
-> PM: Project Manager · QA: Quality Assurance · CM: Configuration Manager · ENG: Engineer / 이름을 누르면 GitHub로 이동합니다.
+> PM: Project Manager · QA: Quality Assurance · CM: Configuration Manager · ENG: Engineer / 이름을 누르면 GitHub로 이동합니다. 작업 절차는 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
+<a id="features"></a>
 ## ✨ 주요 기능
 
 - 🏥 **실제 수술 기록 재생** — VitalDB 수술 4건의 16분 시연 구간을 동시에 재생 (배속·구간 이동)
@@ -68,9 +102,99 @@
 - 🖥️ **2단계 화면** — 중앙 화면(4개 방 한눈에) + 방 클릭 시 상세 화면(뇌파 3대역, 60초 추세)
 - 👁 **보기 전용 모드** — 배포 사이트에서 관리자 키가 없는 방문자는 화면만 보고 조작 불가
 
+| 방 상세 (OR-2, BIS 0인데 뇌파는 살아 있음) | 경보 억제 내역 | 통계 요약 |
+|:---:|:---:|:---:|
+| ![방 상세](docs/images/02-room-detail.png) | ![경보 억제 내역](docs/images/03-suppression.png) | ![통계 요약](docs/images/04-summary.png) |
+| BIS 0·SQI 2%인데 δ·α·β 비율과 60초 추세는 이어지고 있음 → 센서 확인 필요 | OR-2 센서 불량, OR-1·OR-3 동맥관 세척을 근거와 함께 기록 | 경보 수, 투약 제안 처리, 방별 현재 상태 |
+
+<a id="scenario"></a>
+### 🎬 시연 시나리오 (실제 VitalDB 16분 구간)
+
+| 방 | 케이스 성격 | 시연에서 보여줄 것 |
+|----|------------|------------------|
+| OR-1 | 혈역학 안정, 경도 저체온(35.3°C) | 동맥관 세척으로 MAP가 튀어도 위험 경보 없음. 체온 주의만 있고, 급한 경보(MAP·BIS·HR)가 있는 방보다 앞서지 않음 |
+| OR-2 | 안정, BIS 순간 0 | 센서 문제로 판정해 의료 경보 억제. 원시 뇌파는 정상임을 상세 화면에서 확인 |
+| OR-3 | 수술 중 저혈압 | MAP 65 미만 1분 → 주의, 55 미만 → 위험·응급, 우선순위 1위 |
+| OR-4 | BIS 목표 범위 이탈(각성 위험) | OR-3 회복 후 1위로 교체되는 장면 |
+
+![OR-3 저혈압 회복 뒤 OR-4가 1위로 바뀌는 장면](docs/images/05-priority-switch.gif)
+<sub>OR-3 저혈압이 회복된 뒤 OR-4(BIS 목표 범위 이탈)가 '우선순위 감시' 1위로 올라가는 장면 (약 20초, 1배속).</sub>
+
+- OR-1은 다른 방에도 체온 주의만 있을 때(약 3:26\~4:46, 5:12\~5:26) 점수가 같아 방 번호 순으로 1위에 표시됩니다. 이때도 급한 경보가 있는 방보다 앞서지는 않습니다.
+- 시각은 `python test_demo_clips.py` 실행 결과(2026-11-30 코드 기준)입니다. OR-3 회복 후 OR-4가 1위로 바뀌는 시각은 12:05이고, OR-4는 BIS 목표 범위 이탈이 5분을 넘는 15:56에 빨강이 됩니다.
+- 상단 **시연 구간 바로가기** 버튼으로 각 장면 10초 전으로 이동할 수 있습니다. 구간 이동은 지속시간 타이머를 새로 시작하므로, 처음부터 재생한 시각과 몇 초 다를 수 있습니다. 상세 타임라인은 `docs/DECISIONS.md` D-07(변경 표) 참고.
+
 ---
 
-## 🧠 시스템 구조
+<a id="performance"></a>
+## 📊 성능 평가 결과
+
+두 가지로 측정했습니다. 모든 수치는 아래 명령의 실제 출력이며, 원본 코드는 그대로 두고 `config.py` 값만 잠시 바꿔 비교 조건을 만들었습니다 ([`evaluation/common.py`](evaluation/common.py)).
+
+```bash
+python evaluation/run_demo_benchmark.py          # 시연 4건 → results/benchmark.md (CI가 재현 여부를 매번 확인)
+python evaluation/run_holdout.py                 # 시연에 안 쓴 사건 26건 → results/holdout.md (VitalDB 다운로드 필요, CI 제외)
+python evaluation/run_holdout.py --offline       # 이미 받아 둔 eval_cache/로 다시 계산
+```
+
+### 1. 시연 4건 (16분 × 4개 방) — [`results/benchmark.md`](results/benchmark.md)
+
+| 조건 | 경보 수 | 빨강 경보 | 원시 기준 대비 |
+|---|---:|---:|---:|
+| ① 원시 기준 (같은 임계값, 지속시간·필터 없음) | 65 | 7 | 기준 |
+| ② 지속시간 규칙만 (잡음 필터·센서 감별·세척 지연 끔) | 17 | 8 | −73.8% |
+| ③ **전체 시스템** | **11** | **2** | **−83.1%** |
+| ④-b 센서 감별만 끔 | 12 | 3 | −81.5% |
+| ④-c 동맥관 세척 지연만 끔 | 15 | 6 | −76.9% |
+
+| 핵심 사건 (③ 전체 시스템) | 결과 |
+|---|---|
+| OR-3 저혈압 (사건 시작 5:00) | 26초 뒤 노랑, 6:50 빨강, 사건 진행 중 1위 비율 **96.3%** (② 지속시간만: 87.6%) |
+| OR-4 BIS 이탈 (9:00) | 46초 뒤 노랑, 5분 지속 후 15:56 빨강 |
+| OR-2 BIS 센서 문제 (7:00) | 6:48에 센서 점검으로 분류, **빨강 0회, 1위 0%** (센서 감별을 끄면 7:00 빨강, 1위 55.0%) |
+
+- 걸러낸 사건 31건: 일시 이탈 27, 동맥관 세척 3, 센서 문제 1. 투약 조정 제안 15건 중 11건은 응급 진입으로 자동 취소.
+- 4건은 시연용으로 **고른** 사례라 일반화 근거가 아닙니다.
+
+### 2. 홀드아웃 26건 — [`results/holdout.md`](results/holdout.md)
+`data/events_shortlist.csv`에서 시연·예비 케이스 6개를 뺀 사건입니다. 사건 정의는 케이스 선정 때 쓴 D-06 라벨이며, 결과가 나빠도 기준·라벨을 바꾸지 않았습니다.
+
+| 사건 유형 | 건수 | 결과 | 지연 중앙값 |
+|---|---:|---|---:|
+| 저혈압 (MAP 60 미만 5분 이상) | 4 | 탐지 4/4, 빨강까지 3건 | 0:21 |
+| BIS 이탈 (BIS 65 이상 3분 이상) | 6 | 탐지 6/6 | 0:58 |
+| 잡음 (SQI 50 미만 2분 이상) | 16 | 빨강 없이 센서 점검 분류 15/16 (case 2357은 BIS 빨강) | 0:00 |
+
+- 라벨 외 경보: 시간당 **7.21건** (같은 구간 원시 기준 64.04건). 라벨은 케이스마다 사건 1개만 표시하므로 라벨 외 경보가 모두 가짜 경보는 아닙니다.
+- BIS 이탈 6건 중 2건(case 4040 3:23, 6254 3:04)은 다른 4건(0:47\~0:59)보다 크게 늦었습니다. 원인 후보는 아래 '노랑 타이머 초기화'이며, 케이스별 측정은 홀드아웃을 다시 실행하면 `results/holdout.md`의 '단계 교체와 탐지 전 타이머 초기화' 절에 나옵니다.
+
+### 경보를 세는 기준
+| 용어 | 정의 | 시연 ③ 전체 시스템 |
+|---|---|---:|
+| **경보 (사건)** | 한 지표가 경보 없음 → 경보 상태가 될 때 1회. 이 README와 위 표의 기준 | 11 |
+| 단계 교체 | 같은 사건 안에서 노랑↔빨강이 바뀐 횟수 | 5 (OR-3 MAP 4, OR-4 BIS 1) |
+| ALERT 이벤트 | 감시 에이전트가 발행한 경보 메시지 수 = 사건 + 단계 교체 | 16 |
+| 노랑 타이머 초기화 | 노랑 조건이 지속시간(1분)을 채우기 전에 값이 정상 범위로 돌아와 타이머가 처음부터 다시 시작된 횟수 | 54 (그중 OR-4 BIS 11회, 7회는 정상 범위에 10초 이하 머묾) |
+
+PR #16에서 보고된 '전체 시스템 16회'는 위 ALERT 이벤트 수와 같은 값입니다. 정의: [`evaluation/common.py`](evaluation/common.py), 측정 테스트: [`tests/test_eval_counting.py`](tests/test_eval_counting.py).
+
+---
+
+<a id="contributions"></a>
+## 🏆 핵심 기여
+
+| 기여 | 무엇을 했나 | 구현 | 테스트 | 실측 |
+|---|---|---|---|---|
+| **1. BIS 센서 탈락 감별** | BIS 0을 바로 "뇌파 억제 응급"으로 보지 않고, SQI와 원시 뇌파 δ·α·β를 함께 봐서 센서 문제를 걸러냄 | [`agents/room_monitor.py`](agents/room_monitor.py) `process`(SQI 게이트), `_evaluate_threshold`(BIS 0 감별), [`core/models.py`](core/models.py) `_compute_eeg_bands_from_wave` | `tests/test_room_monitor_rules.py` `test_low_sqi_is_sensor_check_not_red`, `test_bis_zero_with_suppressed_eeg_is_real_red` | OR-2: BIS 0인 47초 동안 δ 중앙값 50.2%(21.9\~65.7%, 46/47초가 30% 이상) → 빨강 0회. 홀드아웃 잡음 15/16 |
+| **2. 설명 가능한 경보 억제** | 경보를 왜 안 냈는지(일시 이탈·동맥관 세척·순간 잡음·센서 불량)를 사건마다 값·지속시간·근거 문장으로 남기고 화면에서 보여 줌 | `agents/room_monitor.py` `_record_suppression`, [`main.py`](main.py) `/api/suppressions`, [`static/app.js`](static/app.js) `renderSuppressionList` | `test_short_excursion_is_suppressed_as_transient`, `test_short_high_map_is_classified_as_flush_without_red`, `test_impossible_map_value_is_rejected_as_artifact` | 시연 16분에 31건 기록. 세척 지연을 끄면 경보 11 → 15, 빨강 2 → 6 |
+| **3. 단계 비역전 다중 방 우선순위** | 빨강 100·노랑 20·센서 5 기본점수에 지표 위급도와 '위급도 비율을 곱한' 지속시간 보너스를 더해, 오래된 덜 급한 경보가 새 급한 경보를 앞지르지 못하게 함 | [`agents/supervisor.py`](agents/supervisor.py) `process`, `_alert_score_bonus`, [`config.py`](config.py) | `tests/test_supervisor_priority.py` `test_tier_scores_cannot_overlap`, `test_new_red_outranks_long_yellow`, `test_urgent_parameter_outranks_long_low_urgency_yellow` | OR-3 저혈압 중 1위 96.3%, OR-2 센서 문제 중 1위 0%, OR-3 회복 후 12:05 OR-4로 교체 (`test_demo_clips.py`) |
+
+---
+
+<a id="design"></a>
+## 🧠 설계
+
+### 시스템 구조
 
 ```mermaid
 flowchart TB
@@ -112,15 +236,104 @@ flowchart TB
 | 감독 (Supervisor) | `agents/supervisor.py` | 4개 방 위험도 점수화·순위, 응급 진입 시 대기 제안 자동 취소, 승인/반려 처리 |
 | 기록 (Recorder) | `agents/recorder.py` | 모든 이벤트 감사 기록, 제안 수용률 등 통계 보고서 |
 
-에이전트끼리는 `core/event_bus.py`의 이벤트 버스로 메시지를 주고받습니다.
+### 1틱(1초) 처리 순서
+`main.py`의 `simulation_loop` → `_process_single_tick` 기준입니다. 에이전트는 서로를 직접 부르지 않고 이벤트 버스(`core/event_bus.py`)로만 메시지를 주고받습니다.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as main.py 루프
+    participant R as 재생기
+    participant M as 감시 에이전트
+    participant D as 투약 제안 에이전트
+    participant B as 이벤트 버스
+    participant S as 감독 에이전트
+    participant W as 기록 에이전트·대시보드
+    loop 방 1~4
+        L->>R: get_vitals(방, 틱)
+        R-->>L: 1초 생체신호 (10초 넘게 값이 없으면 None)
+        L->>M: process(생체신호)
+        M->>B: VITAL_UPDATE · ALERT / ALERT_CLEARED · SENSOR_ALERT · SUPPRESSION
+        B->>S: 방 상태 갱신
+        L->>D: process(생체신호, 감독이 가진 방 상태)
+        D->>B: DRUG_SUGGESTION (조건 충족 시)
+        B->>S: 대기 제안 등록
+    end
+    L->>S: process(틱)
+    S->>B: PRIORITY_UPDATE · EMERGENCY · SUGGESTION_CANCELLED
+    L->>B: SYSTEM (틱 진행)
+    Note over B,W: 버스에 올라온 모든 이벤트는 기록 에이전트(전체 구독)와 접속 중인 대시보드(WebSocket)로 함께 전달
+```
+
+### 경보 상태 전이 (지표 하나 기준)
+`agents/room_monitor.py` `_handle_alert_state` 기준입니다.
+
+```mermaid
+stateDiagram-v2
+    state "정상" as G
+    state "대기 (노랑 조건, 타이머 진행)" as P
+    state "노랑 경보" as Y
+    state "빨강 경보" as R
+    [*] --> G
+    G --> P: 주의 범위 이탈
+    P --> G: 지속시간 전에 복귀
+    P --> Y: 1분 지속 (SpO₂ 2분)
+    G --> R: 위험 범위
+    P --> R: 위험 범위
+    Y --> R: 위험 범위 또는 BIS 이탈 5분
+    R --> Y: 호전, 주의 범위
+    Y --> G: 정상 복귀
+    R --> G: 정상 복귀
+```
+
+- 대기 중 정상으로 돌아온 이탈이 5초 이상이었으면 '일시 이탈'로 억제 내역에 남습니다. 빨강에서 호전하면 경보를 끊지 않고 노랑으로 낮추고, 정상 복귀 시 `ALERT_CLEARED`를 발행합니다.
+- 위험 범위인데 바로 빨강이 되지 않는 예외: SpO₂ 85% 이하는 2분 지속, MAP 130 초과는 60초 지속(그 전에 끝나면 '동맥관 세척'으로 기록).
+- 판정 전에 걸러지는 값: MAP 20 미만·200 초과는 기각, 직전 10초 중앙값 대비 30% 넘는 급변은 5초까지 보류(6초째부터 실제 변화로 인정).
+- BIS는 SQI 50 미만이거나 BIS 0인데 뇌파가 살아 있으면 위 상태 대신 **센서 점검**으로 빠지고(SENSOR_ALERT), 걸려 있던 BIS 경보는 해제됩니다.
+- MAP 55 미만이 누적 10분을 넘으면 회복 뒤에도 남는 별도 빨강 경보(`map_cum`)가 생깁니다.
+
+### 이벤트 종류와 발행·구독 (`core/enums.py` `EventType`)
+
+| 이벤트 | 발행 | 구독 |
+|---|---|---|
+| `VITAL_UPDATE` | 감시 (매 틱) | 감독 `_on_vital_update` |
+| `ALERT` / `ALERT_CLEARED` | 감시 | 감독 `_on_alert` / `_on_alert_cleared` |
+| `SENSOR_ALERT` / `SENSOR_CLEARED` | 감시 | 감독 `_on_sensor_alert` / `_on_sensor_cleared` |
+| `SUPPRESSION` | 감시 (걸러낸 사건 1건) | — (기록·화면만) |
+| `DRUG_SUGGESTION` | 투약 제안 | 감독 `_on_drug_suggestion` |
+| `SUGGESTION_CANCELLED` | 감독 (응급 진입 시) | — (기록·화면만) |
+| `APPROVAL_RESPONSE` | 감독 `handle_approval` (화면의 승인·반려 → `/api/approve`·`/api/reject`) | 투약 제안·감독 `_on_approval_response` |
+| `EMERGENCY` / `EMERGENCY_CLEARED` | 감독 | — (기록·화면만) |
+| `PRIORITY_UPDATE` | 감독 (매 틱) | — (기록·화면만) |
+| `SYSTEM` | `main.py` (틱 진행·배속·일시정지·구간 이동·리셋) | — (기록·화면만) |
+| `ROOM_STATUS` | `main.py` (WebSocket 접속 직후 초기 동기화, 버스를 거치지 않음) | 화면 |
+| `APPROVAL_REQUEST`, `RECORD` | 정의만 있고 현재 쓰지 않음 | — |
+
+모든 버스 이벤트는 기록 에이전트(`subscribe_all`)와 대시보드(WebSocket)에도 전달됩니다.
 
 ### 설계 원칙
 1. **경보 판정은 문헌 근거의 규칙 기반으로 고정합니다.** 판단 과정이 설명 가능해야 하기 때문입니다.
 2. **두 층 구조:** 각 수술방 모니터의 즉시 경보(1층)는 그대로 두고, 이 시스템은 그 위에서 여러 방의 순위를 매기는 **보조 계층(2층)** 입니다.
 3. **사람이 최종 결정:** 투약은 제안까지만, 승인·처치는 전문의가 합니다.
 
+<a id="why-rules"></a>
+### 🤔 왜 규칙 기반 에이전트인가
+이 프로젝트의 "에이전트"는 학습 모델이 아니라 **보고 → 판단하고 → 알리는 역할 단위의 파이썬 클래스**입니다 ([`docs/DECISIONS.md`](docs/DECISIONS.md) D-15).
+
+- **자기 상태를 가집니다.** 감시 에이전트는 지표별 지속시간 타이머·최근 10초 기록·센서 문제 상태를, 투약 제안 에이전트는 제안 대기시간과 대기 중 제안을, 감독 에이전트는 4개 방의 종합 상태를 각자 들고 있습니다.
+- **스스로 판단합니다.** 같은 1초 데이터를 받아도 각 에이전트가 자기 규칙과 상태로 경보·제안·순위를 정합니다.
+- **이벤트 버스로만 대화합니다.** 서로의 함수를 부르지 않고 메시지를 발행·구독하므로, 한 에이전트를 바꾸거나 빼도 나머지는 그대로 동작합니다.
+
+경보 판정에 머신러닝을 쓰지 않은 이유:
+1. **설명 가능성** — 모든 경보와 억제 기록에 "MAP 54 < 55" 같은 규칙 문장이 붙어, 의료진이 판단을 바로 검증할 수 있습니다.
+2. **재현성** — 같은 입력이면 항상 같은 결과가 나옵니다. CI가 매번 시연 벤치마크를 다시 계산해 저장된 결과와 비교합니다.
+3. **안전성** — 기준값이 `config.py` 한 곳에 있고 경계값 테스트로 확인되므로, 학습 데이터에 따라 동작이 바뀌지 않습니다. 사건 라벨도 시연 4건 + 홀드아웃 26건뿐이라 모델을 학습·검증하기에 부족합니다.
+
+AI가 들어갈 자리는 **보조 기능**뿐입니다: 저혈압 예측, 상황 요약 같은 확장 기능이며 경보 판정을 대신하지 않습니다 (D-10·D-15, [제안서](docs/deliverables/01-proposal.md)). 현재 구현에는 없습니다.
+
 ---
 
+<a id="criteria"></a>
 ## ⚖️ 판단 기준
 
 모든 기준값은 `config.py`에 모여 있고, 결정 과정은 [`docs/DECISIONS.md`](docs/DECISIONS.md) D-09에 기록되어 있습니다.
@@ -166,7 +379,7 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 | 지속시간 보너스 | 분당 2점, 최대 15점. 지표 위급도 비율(위급도/8)을 곱함. 덜 급한 지표가 오래 지속돼도 급한 지표의 새 경보를 앞지르지 못하게 하기 위함 |
 | 추세 | 악화 +5, 호전 −5 |
 
-실제 데이터 검증에서 "16분째 저체온 노랑인 방"이 "방금 저혈압이 시작된 방"보다 1위가 되는 문제를 발견해 위급도 비율 방식으로 보정했습니다.
+실제 데이터 검증에서 "16분째 저체온 노랑인 방"이 "방금 저혈압이 시작된 방"보다 1위가 되는 문제를 발견해 위급도 비율 방식으로 보정했습니다. 정렬은 단계 → 센서 점검 여부 → 점수 순이고, 모두 같으면 방 번호 순입니다.
 
 ### 4. 투약 제안 규칙 (제안만, 승인 필요)
 - BIS > 60이 30초 이상 → 프로포폴 +0.5 mcg/mL 제안 / BIS < 40 → −0.5 (센서 불량 시 보류)
@@ -175,8 +388,10 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 
 ---
 
-## 🔍 기존 연구·시스템과의 차별점
+<a id="related"></a>
+## 🔍 기존 연구·유사 프로젝트와의 차이
 
+### 기존 연구·상용 시스템
 | 기존 연구·시스템 | 내용 | AI-Addict와의 차이 |
 |------------------|------|-------------------|
 | **AlertWatch OR** (Tremper et al., *BMC Anesthesiol* 2018) | 여러 데이터를 모아 색·문자로 경보하는 FDA 승인 의사결정 지원 화면 | 환자 **한 명**의 화면 중심 → 우리는 **4개 방을 한 화면에서 위험도 순으로 정렬** |
@@ -185,31 +400,62 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 | **서울아산병원 저혈압 예측 AI** (*IEEE TNNLS* 2023) | 판단 근거를 함께 제시하는 저혈압 예측 모델 | 단일 지표 예측 연구 → 우리는 **여러 지표·여러 방을 묶는 감독 흐름** |
 | **적응형 경보 지연** (Schmid et al., *J Clin Monit Comput* 2017) | 기준 이탈 정도에 따라 경보를 지연해 무관한 경보를 줄임 | 단일 환자의 경보 수 감소 → 우리는 지연 규칙에 **센서 감별·우선순위**를 결합하고, **걸러낸 이유를 기록해 보여줌** |
 
-### AI-Addict만의 특징
-1. **BIS 센서 탈락 감별:** BIS=0을 그대로 "뇌파 억제 응급"으로 보지 않고, SQI와 원시 뇌파(δ·α·β)를 함께 봐서 센서 문제를 걸러냅니다. 실제 OR-2 사례에서 BIS 0인데 δ파 71.8%가 살아 있음을 확인했습니다.
-2. **설명 가능한 억제:** 경보를 왜 안 냈는지(센서 잡음 / 일시 이탈)를 사건마다 근거와 함께 남겨, 의료진이 시스템 판단을 검증할 수 있습니다.
-3. **다중 방 우선순위:** 위험 단계가 다르면 절대 역전되지 않는 점수 체계와 지표 위급도 가중치를 씁니다.
-4. **사람 중심 안전장치:** 투약은 제안만 하고, 응급 시 대기 중 제안을 자동 취소하며, 뒤늦은 승인도 차단합니다.
-5. **실제 데이터 검증:** 실제 VitalDB 수술 기록으로 경보 시각과 1위 변화를 자동 검사합니다(`test_demo_clips.py`).
+### 유사 공개 프로젝트 (GitHub)
+각 저장소의 README를 2026-12-01에 직접 읽고 적었습니다. 목적이 서로 달라 우열 비교가 아니라 **무엇이 다른지**만 정리했습니다.
+
+| 프로젝트 | 그 프로젝트가 하는 일 | AI-Addict가 하는 일 |
+|---|---|---|
+| [Capno-Labs/capno-core](https://github.com/Capno-Labs/capno-core) | 마취 시뮬레이션 교육용 웹앱. 교수자가 슬라이더로 가상 환자 한 명의 바이탈을 실시간으로 조작하고, 학생은 모니터 화면을 보며 시나리오를 진행한 뒤 디브리핑 | 사람이 값을 조작하지 않고 **실제 수술 기록(VitalDB)을 재생**하며, **여러 방을 에이전트가 자동 감시해 우선순위**를 매김 |
+| [fechachris4/Reinforcement_learning_for_Anesthesia](https://github.com/fechachris4/Reinforcement_learning_for_Anesthesia) | 강화학습(SAC)과 PID로 프로포폴을 **자동 투약하는 폐루프** 제어 비교. 지표는 BIS 하나, 환자는 약동학 모델(Eleveld 2018)로 만든 가상 환자 | **자동 투약은 하지 않고** 제안만 한 뒤 사람이 승인. 6개 지표를 보고, 데이터는 **실제 수술 기록** |
+| [aryan9-6-5/VitalWatch](https://github.com/aryan9-6-5/VitalWatch) | **퇴원 후** 원격 모니터링. LLM 에이전트가 환자 입력에서 바이탈을 추출·설명하고, ML(XGBoost·LightGBM) 위험 점수가 높으면 의사 이메일·가족 알림·**구급차 호출 티켓을 자동 생성** | **수술 중** 1초 단위 실시간 감시. 경보·억제마다 **규칙 근거를 기록**하고, 자동 조치 없이 **사람이 최종 결정** |
 
 ---
 
-## 🎬 시연 시나리오 (실제 VitalDB 16분 구간)
+<a id="safety"></a>
+## 🛡 안전·보안 설계
 
-| 방 | 케이스 성격 | 시연에서 보여줄 것 |
-|----|------------|------------------|
-| OR-1 | 혈역학 안정, 경도 저체온(35.3°C) | 동맥관 세척으로 MAP가 튀어도 위험 경보 없음. 체온 주의만 있고, 급한 경보(MAP·BIS·HR)가 있는 방보다 앞서지 않음 |
-| OR-2 | 안정, BIS 순간 0 | 센서 문제로 판정해 의료 경보 억제. 원시 뇌파는 정상임을 상세 화면에서 확인 |
-| OR-3 | 수술 중 저혈압 | MAP 65 미만 1분 → 주의, 55 미만 → 위험·응급, 우선순위 1위 |
-| OR-4 | BIS 목표 범위 이탈(각성 위험) | OR-3 회복 후 1위로 교체되는 장면 |
+**이 시스템은 의료기기가 아닙니다.** 공개 기록을 재생하는 연구·교육용 시뮬레이션이며, 실제 모니터·펌프 등 장비와 연결되는 출력이 없습니다. 화면 왼쪽 위와 방 상세 창에 '연구·교육용' 표지가 있습니다 (`tests/test_ui_labels.py`).
 
-- OR-1은 다른 방에도 체온 주의만 있을 때(약 3:26\~4:46, 5:12\~5:26) 점수가 같아 방 번호 순으로 1위에 표시됩니다. 이때도 급한 경보가 있는 방보다 앞서지는 않습니다.
-- 시각은 `python test_demo_clips.py` 실행 결과(2026-11-30 코드 기준)입니다. OR-3 회복 후 OR-4가 1위로 바뀌는 시각은 12:05이고, OR-4는 BIS 목표 범위 이탈이 5분을 넘는 15:56에 빨강이 됩니다.
+### 실패 시 안전한 쪽으로 (fail-safe)
+| 상황 | 시스템 동작 | 구현 · 테스트 |
+|---|---|---|
+| BIS 센서 문제 (SQI 50 미만, BIS 0인데 뇌파 정상) | 빨강 의료 경보 대신 **센서 점검** 표시, 걸려 있던 BIS 경보 해제. SQI가 낮으면 프로포폴 제안도 보류 | `agents/room_monitor.py`, `agents/medication.py` · `test_low_sqi_is_sensor_check_not_red`, `test_no_propofol_suggestion_while_sqi_is_low` |
+| 응급(빨강) 진입 | 그 방의 **대기 중 투약 제안 자동 취소** | `agents/supervisor.py` `process` · `test_emergency_cancels_pending_suggestion_and_blocks_late_approval` |
+| 취소된 제안을 뒤늦게 승인 | **승인 차단** (반영 안 됨) | `agents/supervisor.py` `handle_approval` · 같은 테스트 |
+| 승인 전 | 목표 농도 표시값이 바뀌지 않음 | `test_approval_applies_target_only_when_approved`, `test_rejection_keeps_target` |
+| 신호 끊김 | 10초까지는 마지막 값을 유지하고, 그보다 오래 새 값이 없으면 `None`으로 바꿔 판정을 건너뜀 (오래된 값으로 경보를 내지 않음) | `replay/replayer.py` `HOLD_S` · `test_missing_values_are_skipped_safely` |
+| 한 방 처리 중 오류 | 그 방만 건너뛰고 다른 방은 계속 | `main.py` `_process_single_tick` (방별 예외 격리) |
 
-상단 **시연 구간 바로가기** 버튼으로 각 장면 10초 전으로 이동할 수 있습니다. 상세 타임라인은 `docs/DECISIONS.md` D-07(변경 표) 참고.
+### 보안
+- **보기 전용 모드:** 환경변수 `ADMIN_KEY`가 있으면 리셋·구간 이동·배속·일시정지·승인/반려 API는 같은 키를 가진 요청만 허용하고 나머지는 403입니다. 키 비교는 타이밍 공격을 막는 `hmac.compare_digest`를 씁니다 (`main.py` `is_admin_key` · `tests/test_api_security.py`).
+- **정적 파일 경로 조작 방지:** 요청 경로를 실제 경로로 바꾼 뒤 `static/` 안의 파일만 돌려주고, `../`로 밖의 파일(`config.py` 등)을 요청하면 404입니다 (`test_path_traversal_is_blocked`).
+- **비밀값:** 관리자 키는 Render 환경변수에만 두고 코드·저장소에 넣지 않습니다 (`render.yaml`, `.gitignore`의 `.env`).
+
+### 개인정보
+- 데이터는 서울대학교병원이 공개한 **비식별 데이터셋 VitalDB**입니다 (Lee et al., *Scientific Data* 2022).
+- 수술 전체 원본 기록(`cases/`)은 저장소에 넣지 않습니다. 저장소에는 시연용 16분 구간 4건(`demo/`, 약 4MB)만 있습니다.
 
 ---
 
+<a id="limitations"></a>
+## ⚠️ 한계 및 향후 과제
+
+| 한계 | 내용 | 향후 과제 |
+|---|---|---|
+| 검증 규모 | 시연 4건은 골라 넣은 사례이고, 홀드아웃도 26건(저혈압 4·BIS 6·잡음 16)뿐이라 탐지율을 일반화할 수 없습니다. 저산소증(SpO₂) 사건은 평가하지 못했습니다 | 더 많은 VitalDB 케이스로 사건 유형별 평가 |
+| 홀드아웃 독립성 | 홀드아웃 사건은 시연 케이스를 고를 때 같은 후보 목록(`data/events_shortlist.csv`)에 있었고, 이 후보들을 그래프로 눈으로 확인했다는 기록이 있습니다 (`data/scripts/3_pick_shortlist.py` 설명). 경보 기준을 정할 때 이 사건들을 봤는지는 **팀 확인이 필요합니다** | 기준 확정 뒤 새로 뽑은 케이스로 재평가 |
+| 재생 방식 | 실제 장비가 아니라 기록 재생입니다. 실시간 장비 연동, 네트워크 지연, 실제 경보 소리는 다루지 않습니다 | — (범위 밖) |
+| 기준의 근거 | MAP 상승 빨강(130·60초), HR·EtCO₂ 위험 기준, BIS 5분·30, 체온 38.0은 문헌이 아니라 팀 설정입니다 (D-09) | 문헌·전문의 검토 |
+| 임상 검증 | 의료진 사용성 평가나 임상 검증은 하지 않았습니다 | 전문의 대상 사용성 평가 |
+| 노랑 타이머 초기화 | 노랑 조건 중 값이 1\~수 초만 정상으로 돌아와도 1분 타이머가 처음부터 다시 시작돼 탐지가 늦어질 수 있습니다 (시연 OR-4 BIS: 11회 중 7회가 10초 이하 복귀). 규칙은 바꾸지 않고 측정만 했습니다 | 짧은 복귀를 허용하는 규칙을 검토하되, 바꾸면 D-09 변경 기록과 재평가 |
+| 구간 이동 | 구간 이동 시 지속시간 타이머를 새로 시작하므로, 처음부터 재생한 결과와 몇 초 다를 수 있습니다 | 이동 시 처음부터 목표 시각까지 상태 재구성 (상세 설계서 방식) |
+| 저장 | 기록·통계는 서버 메모리에만 있어 재시작하면 사라지고, 이벤트 기록은 최근 5,000건만 남깁니다. 서버는 단일 프로세스입니다 | 파일·DB 저장 |
+| 파일 누락 | 실제 케이스를 하나라도 못 읽으면 그 방만이 아니라 4개 방 모두 가상 시나리오로 바뀝니다 | 방 단위 오류 표시 |
+| 화면 범위 | 대시보드 상세 화면에는 ECG·동맥압 원파형이 없습니다 (재생기 확인 화면 `replay/`에만 있음). 환자 위험도(ASA)는 점수에 넣지 않았습니다 | [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md)의 부분 충족 항목 |
+
+---
+
+<a id="run"></a>
 ## 🚀 실행 방법
 
 ```bash
@@ -240,17 +486,12 @@ python test_demo_clips.py     # 실제 VitalDB 16분 구간 → 경보 시각·1
 ```
 
 - GitHub Actions가 push·PR마다 `ruff` → `pytest`(커버리지) → 시연 벤치마크 재현 확인을 실행합니다 ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)).
-- 커버리지 실측: **agents/·core/ 90%** (문장+분기, 테스트 72개, 2026-12-01 `pytest --cov` 측정. 파일별 77\~100%).
-- 단위 테스트가 확인하는 것: 경보 상태 전이, SpO₂ 2분·BIS 5분·MAP 55 미만 누적 10분 규칙, 동맥관 세척 지연, 잡음·센서 감별, 우선순위 단계 비역전, 응급 시 제안 자동 취소·뒤늦은 승인 차단, 보기 전용 모드(403), 정적 파일 경로 조작 차단.
+- 커버리지 실측: **agents/·core/ 90%** (문장+분기, 테스트 78개, 2026-12-01 `pytest --cov` 측정. 파일별 77\~100%).
+- 단위 테스트가 확인하는 것: 경보 상태 전이, SpO₂ 2분·BIS 5분·MAP 55 미만 누적 10분 규칙, 동맥관 세척 지연, 잡음·센서 감별, 우선순위 단계 비역전, 응급 시 제안 자동 취소·뒤늦은 승인 차단, 보기 전용 모드(403), 정적 파일 경로 조작 차단, 화면의 연구·교육용 표지, 평가 지표 정의.
+- 요구사항별로 어떤 테스트가 확인하는지는 [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md).
 
 ### 정량 평가
-```bash
-python evaluation/run_demo_benchmark.py   # demo/ 4건 → results/benchmark.md (CI에서 재현 확인)
-python evaluation/run_holdout.py          # 시연에 안 쓴 사건 26건 → results/holdout.md (인터넷 필요, CI 제외)
-```
-- 시연 4건 실측 (16분, 6개 지표, 경보 = 지표별 경보 사건 수): **원시 기준 65회 → 지속시간 규칙만 17회 → 전체 시스템 11회 (83.1% 감소)**.
-  OR-2 BIS 센서 문제는 빨강 0회(센서 감별을 끄면 빨강), OR-3 저혈압은 사건 시작 26초 뒤 노랑·110초 뒤 빨강. 자세한 표는 [`results/benchmark.md`](results/benchmark.md).
-- 4건은 시연용으로 고른 사례라 일반화 근거가 아닙니다. 홀드아웃 결과는 `results/holdout.md`에 실측 그대로 기록합니다.
+[성능 평가 결과](#performance)의 명령을 봅니다. 결과 파일 설명은 [`results/README.md`](results/README.md).
 
 ### 배포 (Render)
 - `render.yaml` 블루프린트로 배포합니다. `main`에 push하면 자동 재배포됩니다.
@@ -267,6 +508,41 @@ python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르
 
 ---
 
+<a id="deliverables"></a>
+## 📑 단계별 산출물
+
+원본은 `Deliverable/`의 hwp 파일(v0.2, 구현 착수 전 작성)이고, 요약본은 원본 내용을 줄여 옮긴 뒤 **현재 구현과 다른 점**을 따로 적었습니다.
+
+| 단계 | 문서 | 한 줄 요약 | 요약본 | 원본 |
+|---|---|---|---|---|
+| 기획 | 01 프로젝트 제안서 | VitalDB로 가상 수술방 4개를 만들고 확인할 방과 근거를 보여 주는 목표·범위·가설 | [요약](docs/deliverables/01-proposal.md) | [hwp](Deliverable/01%20프로젝트%20제안서.hwp) |
+| 기획 | 02 개발 계획서 | 4주 일정, 작업 W01~W06, 중간 검토 3회, 역할 인계 경로 | [요약](docs/deliverables/02-development-plan.md) | [hwp](Deliverable/02%20개발%20계획서.hwp) |
+| 관리 | 03 위험관리 계획서 | 위험 R01~R10과 대응, 이슈 처리 흐름 | [요약](docs/deliverables/03-risk-management.md) | [hwp](Deliverable/03%20위험관리%20계획서.hwp) |
+| 관리 | 04 품질관리 계획서 | 수용 시험 T01~T09, 종료 기준, 경계값 시험 설계 | [요약](docs/deliverables/04-quality-management.md) | [hwp](Deliverable/04%20품질관리%20계획서.hwp) |
+| 관리 | 05 형상관리 계획서 | 형상 항목, 변경 심사 절차, 기준선, 회귀 범위 | [요약](docs/deliverables/05-configuration-management.md) | [hwp](Deliverable/05%20형상관리%20계획서.hwp) |
+| 요구 | 06 요구사항 분석서 | FR01~FR07, NFR01~NFR02, 사용 사례 UC01~UC04 | [요약](docs/deliverables/06-requirements-analysis.md) | [hwp](Deliverable/06%20요구사항%20분석서.hwp) |
+| 요구 | 07 요구사항 심사서 | RV01~RV06 예비 판정과 심사 절차·회의 기록 양식 | [요약](docs/deliverables/07-requirements-review.md) | [hwp](Deliverable/07%20요구사항%20심사서.hwp) |
+| 설계 | 08 기본설계서 | 구성요소·데이터 흐름·실패 격리 | [요약](docs/deliverables/08-basic-design.md) | [hwp](Deliverable/08%20기본설계서.hwp) |
+| 설계 | 09 상세 설계서 | 인터페이스 계약, 상태 전이, 순위 정책, 로그 계약 | [요약](docs/deliverables/09-detailed-design.md) | [hwp](Deliverable/09%20상세%20설계서.hwp) |
+| 구현 | 10 구현서 | 재생기 실행 절차, 운영 점검 순서, 장애 진단 | [요약](docs/deliverables/10-implementation.md) | [hwp](Deliverable/10%20구현서.hwp) |
+
+요구사항 → 구현 → 테스트 연결: [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md)
+
+<a id="collaboration"></a>
+## 🤝 협업 방식
+- 브랜치 → 작은 커밋(`type(scope): 한국어 요약`) → PR(양식·`Closes #이슈`) → CI 통과 → 리뷰 1명 이상 승인 → 병합. 자세한 규칙은 [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- 경로별 기본 리뷰어: [`.github/CODEOWNERS`](.github/CODEOWNERS) · 이슈·PR 양식: [`.github/`](.github)
+- 변경 기록: [`CHANGELOG.md`](CHANGELOG.md) · 설계 결정: [`docs/DECISIONS.md`](docs/DECISIONS.md) · 회의록 양식: [`docs/meetings/TEMPLATE.md`](docs/meetings/TEMPLATE.md)
+
+<a id="ai-tools"></a>
+## 🤖 AI 도구 활용
+- 일부 구현·테스트·문서 작성에 AI 코딩 도구 **Claude**(Anthropic)를 사용했습니다. 해당 커밋에는 작성자(Claude) 또는 공동 작성자(`Co-Authored-By: Claude`)로 표시되어 있습니다 (수업에서 허용된 범위).
+- 경보 기준과 판단 규칙은 팀이 문헌을 근거로 정했고([`docs/DECISIONS.md`](docs/DECISIONS.md) D-09), 테스트와 실제 데이터 평가로 검증했습니다. AI 도구가 만든 수치·인용은 저장소의 실행 결과와 원문으로 확인한 것만 남겼습니다.
+- 시스템 자체의 판정에는 AI·머신러닝을 쓰지 않습니다 ([왜 규칙 기반 에이전트인가](#why-rules)).
+
+---
+
+<a id="stack"></a>
 ## 🛠 기술 스택
 
 | 구분 | 기술 |
@@ -275,10 +551,10 @@ python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르
 | 에이전트 | Python 클래스 + 자체 이벤트 버스 (`core/event_bus.py`) |
 | 데이터 | VitalDB, NumPy (서버), Pandas·PyArrow·SciPy (데이터 준비 스크립트) |
 | 프론트엔드 | HTML, CSS, 바닐라 JavaScript, Chart.js |
+| 품질 | pytest, pytest-cov, ruff, GitHub Actions |
 | 배포 | Render (블루프린트 `render.yaml`) |
 
----
-
+<a id="structure"></a>
 ## 📁 프로젝트 구조
 
 ```
@@ -291,17 +567,26 @@ AI-Addict/
 │   ├── real_replayer.py    # 실제 VitalDB 시연 구간 재생기
 │   ├── replayer.py         # 가상 시나리오 (대체용)
 │   ├── selected_cases.csv  # 시연 케이스 4건, 방 배정·시작 지점
+│   ├── events_shortlist.csv# 사건 후보 (홀드아웃 평가 대상 포함)
 │   └── scripts/            # 케이스 선정·다운로드·시연 구간 생성 (1~7번)
 ├── demo/                   # 실제 시연 구간 (.npz, 약 4MB)
 ├── replay/                 # 원본 재생기·확인 화면
 ├── static/                 # 대시보드 (index.html, style.css, app.js)
-├── docs/DECISIONS.md       # 설계 결정 기록 (기준·근거·시연 구성)
-├── Deliverable/            # 단계별 산출물 문서 (제안서 ~ 구현서)
-├── test_*.py               # 기존 검증 스크립트 5종 (python test_xxx.py)
-├── tests/                  # pytest 테스트 (스크립트 5종 + 단위 테스트)
 ├── evaluation/             # 정량 평가 (시연 벤치마크, 홀드아웃)
 ├── results/                # 평가 결과 (자동 생성)
-├── .github/workflows/      # CI (tests.yml), 채점 기간 서버 깨우기 (keepalive.yml)
+├── docs/
+│   ├── DECISIONS.md        # 설계 결정 기록 (기준·근거·시연 구성)
+│   ├── TRACEABILITY.md     # 요구사항 → 구현 → 테스트 추적표
+│   ├── deliverables/       # 단계별 산출물 요약본 10종
+│   ├── images/             # README 화면 캡처
+│   ├── meetings/           # 회의록 (양식 TEMPLATE.md)
+│   └── release-v1.0.0.md   # 릴리스 노트 초안
+├── Deliverable/            # 단계별 산출물 원본 (hwp)
+├── test_*.py               # 기존 검증 스크립트 5종 (python test_xxx.py)
+├── tests/                  # pytest 테스트 (스크립트 5종 + 단위 테스트)
+├── .github/                # CI·keepalive 워크플로, PR·이슈 양식, CODEOWNERS
+├── CONTRIBUTING.md         # 역할·브랜치·커밋·PR·테스트 규칙
+├── CHANGELOG.md            # 변경 기록
 ├── pyproject.toml          # ruff·pytest·coverage 설정
 ├── LICENSE                 # MIT (코드에만 적용)
 ├── render.yaml             # 배포 설정
@@ -312,6 +597,7 @@ AI-Addict/
 
 ---
 
+<a id="references"></a>
 ## 📚 참고문헌
 
 1. Burns ML, Saager L, Cassidy RB, et al. Association of Anesthesiologist Staffing Ratio With Surgical Patient Morbidity and Mortality. *JAMA Surg.* 2022;157(9):807-815. doi:10.1001/jamasurg.2022.2804
@@ -327,7 +613,9 @@ AI-Addict/
 11. Anesthesiology Control Tower — TECTONICS trial (NCT03923699), *Br J Anaesth.* 2024.
 12. 서울아산병원 저혈압 예측 AI. *IEEE Transactions on Neural Networks and Learning Systems*, 2023.
 13. 국내 인력 현황: 보건복지부 (2024.8), 중앙일보 (2024.8), 메디게이트뉴스 (2023) — 확인 기록은 `docs/DECISIONS.md` D-13
+14. Lee HC 외. VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients. *Sci Data.* 2022;9:279. doi:10.1038/s41597-022-01411-5
 
+<a id="license"></a>
 ## 📊 데이터 출처 및 라이선스
 - VitalDB — 서울대학교병원 공개 수술 중 생체신호 데이터셋 (https://vitaldb.net). 데이터 이용 시 VitalDB 이용 약관을 따릅니다.
 - 라이선스: **코드는 MIT**([`LICENSE`](LICENSE)), **VitalDB 데이터(`demo/` 시연 구간 포함)는 VitalDB 이용 약관**을 따릅니다.
