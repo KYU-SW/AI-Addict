@@ -38,8 +38,10 @@ if str(ROOT) not in sys.path:
 from data.real_replayer import RealCaseReplayer  # noqa: E402
 from evaluation.common import (  # noqa: E402
     DETECT_AFTER_S, DETECT_BEFORE_S, first_alarm_in_window, first_sensor_in_window, median, mmss,
-    raw_baseline, red_in_window, replay_agents,
+    raw_baseline, red_in_window, replay_agents, resets_between,
 )
+
+SHORT_RETURN_S = 10   # 정상 범위에 이 시간(초) 이하만 머물렀다가 다시 벗어난 초기화를 '짧은 복귀'로 표시
 from replay.replayer import FS, CaseReplayer  # noqa: E402
 
 EXCLUDED = {2421, 3763, 2680, 3680, 6185, 287}   # 시연(OR-1~4)·예비 케이스
@@ -222,9 +224,16 @@ def judge(etype: str, onset: float, event_len: int, episodes, sensor_alerts, n_t
                    reached_red=bool(ep and ep.reached_red))
     else:
         st = first_sensor_in_window(sensor_alerts, 1, "bis", onset)
-        red = red_in_window(episodes, 1, "bis", onset - DETECT_BEFORE_S, onset + max(event_len, 0) + 60)
+        red_lo, red_hi = onset - DETECT_BEFORE_S, onset + max(event_len, 0) + 60
+        red = red_in_window(episodes, 1, "bis", red_lo, red_hi)
+        red_eps = [ep for ep in episodes if ep.room_id == 1 and ep.parameter == "bis" and ep.reached_red
+                   and ep.red_at is not None and red_lo <= ep.red_at <= red_hi]
         out.update(sensor_classified=st is not None, sensor_delay_s=(st - onset) if st is not None else None,
-                   bis_red=red, noise_ok=(st is not None) and not red)
+                   bis_red=red, noise_ok=(st is not None) and not red,
+                   bis_red_detail=[{"start_rel_s": ep.start - onset, "red_rel_s": ep.red_at - onset,
+                                    "first_level": ep.first_level,
+                                    "end_rel_s": (ep.end - onset) if ep.end is not None else None}
+                                   for ep in red_eps])
     lo, hi = onset - DETECT_BEFORE_S, onset + max(event_len, 0) + DETECT_AFTER_S
     labeled = on_label_params(etype)
     off = [ep for ep in episodes if not (ep.parameter in labeled and lo <= ep.start <= hi)
@@ -246,7 +255,23 @@ def evaluate_clip(clip: dict) -> dict:
     res["raw_off_label_alarms"] = raw_j["off_label_alarms"]
     res["raw_alarms_total"] = len(raw)
     res["alarms_total"] = len(sys_res.episodes)
+    res["alert_events"] = sys_res.alert_events
+    lc: Dict[str, int] = {}
+    for ep in sys_res.episodes:
+        if ep.level_changes:
+            lc[ep.parameter] = lc.get(ep.parameter, 0) + ep.level_changes
+    res["level_changes_by_param"] = dict(sorted(lc.items()))
+    res["resets_before_alarm"] = resets_before_alarm(clip["type"], onset, res, sys_res.timer_resets)
     return res
+
+
+def resets_before_alarm(etype: str, onset: float, res: dict, timer_resets) -> Optional[List[dict]]:
+    """탐지된 저혈압·BIS 사건에서 사건 시작 60초 전 ~ 첫 경보 사이의 노랑 타이머 초기화 목록."""
+    if etype not in ("hypo", "bis") or not res.get("detected") or res.get("already_on"):
+        return None
+    alarm_t = onset + res["delay_s"]
+    return [{"t_rel_s": x.t - onset, "out_s": x.out_s, "back_s": x.back_s, "cause": x.cause}
+            for x in resets_between(timer_resets, 1, EVENT_TYPES[etype]["param"], onset - DETECT_BEFORE_S, alarm_t)]
 
 
 def aggregate(rows: List[dict]) -> dict:
@@ -276,10 +301,17 @@ def aggregate(rows: List[dict]) -> dict:
     for r in ok:
         for p, c in r["result"]["off_label_by_param"].items():
             by_param[p] = by_param.get(p, 0) + c
+    level_changes: Dict[str, int] = {}
+    for r in ok:
+        for p, c in r["result"].get("level_changes_by_param", {}).items():
+            level_changes[p] = level_changes.get(p, 0) + c
     summary.update(total_hours=round(hours, 2), off_label_alarms=off,
                    off_label_per_hour=round(off / hours, 2) if hours else None,
                    raw_off_label_per_hour=round(raw_off / hours, 2) if hours else None,
-                   off_label_by_param=by_param)
+                   off_label_by_param=by_param,
+                   alarms_total=sum(r["result"]["alarms_total"] for r in ok),
+                   alert_events_total=sum(r["result"].get("alert_events", 0) for r in ok),
+                   level_changes_by_param=dict(sorted(level_changes.items())))
     return summary
 
 
@@ -317,8 +349,9 @@ def render_markdown(report: dict) -> str:
           "",
           "- 라벨 외 경보는 '가짜 경보'와 같지 않습니다. D-06 라벨은 케이스마다 사건 1개만 표시하므로, "
           "실제 다른 이상(체온·심박 등)에 대한 정당한 경보도 여기에 들어갑니다.",
-          "- 잡음 사건의 'BIS 빨강'은 사건 시작 60초 전부터 사건 끝 60초 후까지의 BIS 빨강 경보입니다.", "",
-          "## 케이스별 결과", "",
+          "- 잡음 사건의 'BIS 빨강'은 사건 시작 60초 전부터 사건 끝 60초 후까지의 BIS 빨강 경보입니다.", ""]
+    L += render_level_and_resets(s, rows)
+    L += ["## 케이스별 결과", "",
           "| caseid | 유형 | 사건 시작 (수술 시작+600초 기준 분) | 결과 | 지연 | 라벨 외 경보 | 비고 |",
           "|---:|---|---:|---|---:|---:|---|"]
     for r in rows:
@@ -338,6 +371,37 @@ def render_markdown(report: dict) -> str:
                  f"{r.get('onset_note', '')} |")
     L.append("")
     return "\n".join(L)
+
+
+def render_level_and_resets(s: dict, rows: List[dict]) -> List[str]:
+    """단계 교체 수와 탐지 전 노랑 타이머 초기화 (PR #16에서 제기된 두 현상을 같은 정의로 다시 측정)."""
+    L = ["## 단계 교체와 탐지 전 타이머 초기화", ""]
+    if "alert_events_total" not in s:
+        return L + ["(이 항목이 없는 예전 결과입니다. `python evaluation/run_holdout.py --offline`으로 다시 만드세요.)", ""]
+    lc = s["level_changes_by_param"]
+    L += [f"- 경보 사건 {s['alarms_total']}건, ALERT 이벤트 {s['alert_events_total']}건 "
+          f"(차이 {s['alert_events_total'] - s['alarms_total']}건 = 같은 사건 안 노랑↔빨강 단계 교체). "
+          "지표별 단계 교체: " + (", ".join(f"{p} {c}" for p, c in lc.items()) or "없음") + ".",
+          f"- 탐지 전 타이머 초기화: 노랑 조건이 지속시간(1분)을 채우기 전에 값이 정상 범위로 돌아와 타이머가 "
+          f"처음부터 다시 시작된 횟수 (사건 시작 60초 전 ~ 첫 경보). '짧은 복귀' = 정상 범위에 {SHORT_RETURN_S}초 이하만 머문 경우.",
+          "", "| caseid | 유형 | 지연 | 탐지 전 초기화 | 짧은 복귀 | 정상 범위에 머문 시간(초) |", "|---:|---|---:|---:|---:|---|"]
+    for r in rows:
+        x = r.get("result")
+        if not x or r["type"] not in ("hypo", "bis") or x.get("resets_before_alarm") is None:
+            continue
+        rs = x["resets_before_alarm"]
+        backs = [b["back_s"] for b in rs if b["back_s"] is not None]
+        short = sum(1 for b in backs if b <= SHORT_RETURN_S)
+        L.append(f"| {r['caseid']} | {r['type']} | {mmss(x['delay_s'])} | {len(rs)} | {short} | "
+                 f"{', '.join(f'{b:g}' for b in backs) or '-'} |")
+    reds = [(r["caseid"], d) for r in rows if r.get("result") and r["type"] == "noise"
+            for d in r["result"].get("bis_red_detail") or []]
+    if reds:
+        L += ["", "잡음 사건 중 BIS 빨강 (사건 시작 기준 초): " + "; ".join(
+            f"{cid}: 경보 시작 {mmss(d['start_rel_s'])}({d['first_level']}), 빨강 {mmss(d['red_rel_s'])}, "
+            f"해제 {mmss(d['end_rel_s'])}" for cid, d in reds) + "."]
+    L.append("")
+    return L
 
 
 def main() -> int:

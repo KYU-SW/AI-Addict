@@ -18,6 +18,8 @@
       }
     },
     "alarm_definition": "지표별 경보 사건 수 (경보 없음 → 경보 상태 1회, 같은 사건 안 노랑↔빨강 교체는 세지 않음)",
+    "level_change_definition": "같은 경보 사건 안에서 노랑↔빨강 단계가 바뀐 횟수. ALERT 이벤트 수 = 경보 사건 수 + 단계 교체 수",
+    "timer_reset_definition": "노랑 조건이 지속시간을 채우기 전에 정상 범위로 돌아와 타이머가 처음부터 다시 시작된 횟수. 짧은 복귀 = 정상 범위에 10초 이하만 머문 경우",
     "detection_window_s": [
       -60,
       300
@@ -27,6 +29,13 @@
         "alarms_total": 65,
         "red_alarms": 7,
         "sensor_check_notices": 0,
+        "level_changes": 13,
+        "level_changes_by_room_param": {
+          "OR-1 map": 2,
+          "OR-2 bis": 2,
+          "OR-3 map": 9
+        },
+        "alert_events": null,
         "by_room_param": {
           "OR-1": {
             "map": 2,
@@ -72,6 +81,12 @@
         "alarms_total": 11,
         "red_alarms": 2,
         "sensor_check_notices": 1,
+        "level_changes": 5,
+        "level_changes_by_room_param": {
+          "OR-3 map": 4,
+          "OR-4 bis": 1
+        },
+        "alert_events": 16,
         "by_room_param": {
           "OR-1": {
             "map": 0,
@@ -117,6 +132,14 @@
         "alarms_total": 17,
         "red_alarms": 8,
         "sensor_check_notices": 0,
+        "level_changes": 11,
+        "level_changes_by_room_param": {
+          "OR-1 map": 2,
+          "OR-2 bis": 1,
+          "OR-3 map": 7,
+          "OR-4 bis": 1
+        },
+        "alert_events": 28,
         "by_room_param": {
           "OR-1": {
             "map": 2,
@@ -162,6 +185,12 @@
         "alarms_total": 11,
         "red_alarms": 2,
         "sensor_check_notices": 1,
+        "level_changes": 5,
+        "level_changes_by_room_param": {
+          "OR-3 map": 4,
+          "OR-4 bis": 1
+        },
+        "alert_events": 16,
         "by_room_param": {
           "OR-1": {
             "map": 0,
@@ -207,6 +236,13 @@
         "alarms_total": 12,
         "red_alarms": 3,
         "sensor_check_notices": 0,
+        "level_changes": 6,
+        "level_changes_by_room_param": {
+          "OR-2 bis": 1,
+          "OR-3 map": 4,
+          "OR-4 bis": 1
+        },
+        "alert_events": 18,
         "by_room_param": {
           "OR-1": {
             "map": 0,
@@ -252,6 +288,13 @@
         "alarms_total": 15,
         "red_alarms": 6,
         "sensor_check_notices": 1,
+        "level_changes": 8,
+        "level_changes_by_room_param": {
+          "OR-1 map": 1,
+          "OR-3 map": 6,
+          "OR-4 bis": 1
+        },
+        "alert_events": 23,
         "by_room_param": {
           "OR-1": {
             "map": 2,
@@ -319,6 +362,7 @@
             "detect_s": 326.0,
             "delay_s": 26.0,
             "first_level": "yellow",
+            "timer_resets_before_alarm": [],
             "first_red_s": 410.0,
             "red_during_event": true,
             "top1_ratio": 0.963
@@ -328,6 +372,7 @@
             "detect_s": 326.0,
             "delay_s": 26.0,
             "first_level": "yellow",
+            "timer_resets_before_alarm": [],
             "first_red_s": 410.0,
             "red_during_event": true,
             "top1_ratio": 0.876
@@ -337,6 +382,7 @@
             "detect_s": 326.0,
             "delay_s": 26.0,
             "first_level": "yellow",
+            "timer_resets_before_alarm": [],
             "first_red_s": 410.0,
             "red_during_event": true,
             "top1_ratio": 0.963
@@ -346,6 +392,7 @@
             "detect_s": 326.0,
             "delay_s": 26.0,
             "first_level": "yellow",
+            "timer_resets_before_alarm": [],
             "first_red_s": 410.0,
             "red_during_event": true,
             "top1_ratio": 0.876
@@ -355,6 +402,7 @@
             "detect_s": 326.0,
             "delay_s": 26.0,
             "first_level": "yellow",
+            "timer_resets_before_alarm": [],
             "first_red_s": 410.0,
             "red_during_event": true,
             "top1_ratio": 0.963
@@ -385,6 +433,7 @@
             "detect_s": 586.0,
             "delay_s": 46.0,
             "first_level": "yellow",
+            "timer_resets_before_alarm": [],
             "first_red_s": 956.0,
             "red_during_event": true,
             "top1_ratio": 0.56
@@ -394,6 +443,7 @@
             "detect_s": 586.0,
             "delay_s": 46.0,
             "first_level": "yellow",
+            "timer_resets_before_alarm": [],
             "first_red_s": 956.0,
             "red_during_event": true,
             "top1_ratio": 0.56
@@ -403,6 +453,7 @@
             "detect_s": 586.0,
             "delay_s": 46.0,
             "first_level": "yellow",
+            "timer_resets_before_alarm": [],
             "first_red_s": 956.0,
             "red_during_event": true,
             "top1_ratio": 0.56
@@ -412,6 +463,7 @@
             "detect_s": 586.0,
             "delay_s": 46.0,
             "first_level": "yellow",
+            "timer_resets_before_alarm": [],
             "first_red_s": 956.0,
             "red_during_event": true,
             "top1_ratio": 0.56
@@ -421,6 +473,7 @@
             "detect_s": 586.0,
             "delay_s": 46.0,
             "first_level": "yellow",
+            "timer_resets_before_alarm": [],
             "first_red_s": 956.0,
             "red_during_event": true,
             "top1_ratio": 0.56
@@ -518,17 +571,79 @@
     "medication_full": {
       "suggestions": 15,
       "cancelled_by_emergency": 11
+    },
+    "timer_resets_full": {
+      "OR-1 hr": {
+        "resets": 1,
+        "short_returns": 0,
+        "sensor": 0
+      },
+      "OR-1 map": {
+        "resets": 2,
+        "short_returns": 0,
+        "sensor": 0
+      },
+      "OR-2 bis": {
+        "resets": 4,
+        "short_returns": 1,
+        "sensor": 1
+      },
+      "OR-3 bis": {
+        "resets": 18,
+        "short_returns": 10,
+        "sensor": 0
+      },
+      "OR-3 etco2": {
+        "resets": 11,
+        "short_returns": 4,
+        "sensor": 0
+      },
+      "OR-3 hr": {
+        "resets": 1,
+        "short_returns": 0,
+        "sensor": 0
+      },
+      "OR-3 map": {
+        "resets": 3,
+        "short_returns": 1,
+        "sensor": 0
+      },
+      "OR-4 bis": {
+        "resets": 11,
+        "short_returns": 7,
+        "sensor": 0
+      },
+      "OR-4 etco2": {
+        "resets": 2,
+        "short_returns": 0,
+        "sensor": 0
+      },
+      "OR-4 map": {
+        "resets": 1,
+        "short_returns": 0,
+        "sensor": 0
+      }
+    },
+    "or2_bis0_eeg": {
+      "seconds": 47,
+      "first_s": 420,
+      "last_s": 466,
+      "delta_min_pct": 21.91,
+      "delta_median_pct": 50.16,
+      "delta_max_pct": 65.66,
+      "delta_ge_min_seconds": 46,
+      "delta_activity_min_pct": 30.0
     }
   },
   "environment": {
     "python": "3.13.18",
     "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
-    "measured_at": "2026-12-01 16:19:42",
-    "load_s": 0.1,
-    "vitals_conversion_ms_per_tick": 0.252,
-    "agent_ms_per_tick_mean": 0.231,
-    "agent_ms_per_tick_p95": 0.327,
-    "agent_ms_per_tick_max": 5.238,
-    "peak_memory_mb": 151.6
+    "measured_at": "2026-12-01 17:44:08",
+    "load_s": 0.07,
+    "vitals_conversion_ms_per_tick": 0.359,
+    "agent_ms_per_tick_mean": 0.256,
+    "agent_ms_per_tick_p95": 0.387,
+    "agent_ms_per_tick_max": 4.873,
+    "peak_memory_mb": 151.0
   }
 }

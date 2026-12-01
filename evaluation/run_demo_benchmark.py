@@ -34,8 +34,10 @@ import config  # noqa: E402
 from data.real_replayer import RealCaseReplayer  # noqa: E402
 from evaluation.common import (  # noqa: E402
     ARM_LABELS, ARMS, PARAMS, condition_interval, first_alarm_in_window, first_sensor_in_window,
-    mmss, peak_memory_mb, raw_baseline, red_in_window, replay_agents,
+    mmss, peak_memory_mb, raw_baseline, red_in_window, replay_agents, resets_between,
 )
+
+SHORT_RETURN_S = 10   # 정상 범위에 이 시간(초) 이하만 머물렀다가 다시 벗어난 타이머 초기화를 '짧은 복귀'로 셈
 
 ROOM_NAMES = {1: "OR-1", 2: "OR-2", 3: "OR-3", 4: "OR-4"}
 RESULTS_DIR = ROOT / "results"
@@ -85,13 +87,47 @@ def count_by_room_param(episodes) -> dict:
     return out
 
 
-def summarize_arm(episodes, sensor_alerts=None) -> dict:
+def summarize_arm(episodes, sensor_alerts=None, alert_events=None) -> dict:
+    changes = {}
+    for ep in episodes:
+        if ep.level_changes:
+            key = f"{ROOM_NAMES[ep.room_id]} {ep.parameter}"
+            changes[key] = changes.get(key, 0) + ep.level_changes
     return {
         "alarms_total": len(episodes),
         "red_alarms": sum(1 for ep in episodes if ep.reached_red),
         "sensor_check_notices": len(sensor_alerts or []),
+        "level_changes": sum(ep.level_changes for ep in episodes),
+        "level_changes_by_room_param": dict(sorted(changes.items())),
+        "alert_events": alert_events,
         "by_room_param": count_by_room_param(episodes),
     }
+
+
+def summarize_resets(resets) -> dict:
+    """노랑 타이머 초기화를 방·지표별로 센다 (전체 횟수, 짧은 복귀, 센서 점검으로 멈춘 횟수)."""
+    out = {}
+    for x in resets:
+        key = f"{ROOM_NAMES[x.room_id]} {x.parameter}"
+        d = out.setdefault(key, {"resets": 0, "short_returns": 0, "sensor": 0})
+        d["resets"] += 1
+        if x.cause == "sensor":
+            d["sensor"] += 1
+        elif x.back_s is not None and x.back_s <= SHORT_RETURN_S:
+            d["short_returns"] += 1
+    return dict(sorted(out.items()))
+
+
+def bis0_eeg(get_vitals, room: int, n_ticks: int) -> dict:
+    """BIS가 0으로 표시된 초의 원시 뇌파 δ 비율 (서버와 같은 계산: 최근 4초 EEG FFT, core/models.py)."""
+    ts = [t for t in range(n_ticks) if (v := get_vitals(room, t)) is not None and v.bis == 0.0]
+    ds = sorted(get_vitals(room, t).eeg_delta for t in ts if get_vitals(room, t).eeg_delta is not None)
+    if not ds:
+        return {"seconds": 0}
+    return {"seconds": len(ts), "first_s": ts[0], "last_s": ts[-1], "delta_min_pct": ds[0],
+            "delta_median_pct": statistics.median(ds), "delta_max_pct": ds[-1],
+            "delta_ge_min_seconds": sum(1 for d in ds if d >= config.EEG_DELTA_ACTIVITY_MIN),
+            "delta_activity_min_pct": config.EEG_DELTA_ACTIVITY_MIN}
 
 
 def compute() -> dict:
@@ -121,7 +157,7 @@ def compute() -> dict:
 
     arms = {"raw": summarize_arm(raw)}
     for arm, res in runs.items():
-        arms[arm] = summarize_arm(res.episodes, res.sensor_alerts)
+        arms[arm] = summarize_arm(res.episodes, res.sensor_alerts, res.alert_events)
     raw_total = arms["raw"]["alarms_total"]
     for arm, s in arms.items():
         s["label"] = ARM_LABELS[arm]
@@ -145,6 +181,10 @@ def compute() -> dict:
                 d["detect_s"] = ep.start if ep else None
                 d["delay_s"] = (ep.start - onset) if ep else None
                 d["first_level"] = ep.first_level if ep else None
+                if arm != "raw" and ep is not None and ep.start >= onset - 60:
+                    d["timer_resets_before_alarm"] = [
+                        {"t_s": x.t, "out_s": x.out_s, "back_s": x.back_s, "cause": x.cause}
+                        for x in resets_between(runs[arm].timer_resets, room, param, onset - 60, ep.start)]
             if kind == "sensor" and arm != "raw":
                 st = first_sensor_in_window(runs[arm].sensor_alerts, room, param, onset)
                 d["sensor_classified"] = st is not None
@@ -173,11 +213,16 @@ def compute() -> dict:
         "data": {"source": "demo/*.npz (VitalDB 시연 구간)", "rooms": ROOM_NAMES, "ticks": n_ticks,
                  "seconds_per_tick": 1, "onsets_s": {ROOM_NAMES[r]: onsets[r] for r in rooms}},
         "alarm_definition": "지표별 경보 사건 수 (경보 없음 → 경보 상태 1회, 같은 사건 안 노랑↔빨강 교체는 세지 않음)",
+        "level_change_definition": "같은 경보 사건 안에서 노랑↔빨강 단계가 바뀐 횟수. ALERT 이벤트 수 = 경보 사건 수 + 단계 교체 수",
+        "timer_reset_definition": (f"노랑 조건이 지속시간을 채우기 전에 정상 범위로 돌아와 타이머가 처음부터 다시 시작된 횟수. "
+                                   f"짧은 복귀 = 정상 범위에 {SHORT_RETURN_S}초 이하만 머문 경우"),
         "detection_window_s": [-60, 300],
         "arms": arms,
         "key_events": key_events,
         "filtered_events_full": filtered,
         "medication_full": {"suggestions": runs["full"].suggestions, "cancelled_by_emergency": runs["full"].cancelled},
+        "timer_resets_full": summarize_resets(runs["full"].timer_resets),
+        "or2_bis0_eeg": bis0_eeg(get_vitals, 2, n_ticks),
     }
     environment = {
         "python": platform.python_version(),
@@ -276,7 +321,15 @@ def render_markdown(res: dict) -> str:
     m = d["medication_full"]
     L.append(f"투약 조정 제안(규칙 기반) {m['suggestions']}건, 이 중 응급(빨강) 진입으로 자동 취소 {m['cancelled_by_emergency']}건.")
     L.append("")
-    L.append("## 4. 처리 시간·메모리 (실행 환경마다 다름)")
+    e = d["or2_bis0_eeg"]
+    if e.get("seconds"):
+        L.append(f"OR-2에서 BIS가 0으로 표시된 {e['seconds']}초({mmss(e['first_s'])}~{mmss(e['last_s'])}) 동안 원시 뇌파의 δ 비율: "
+                 f"최소 {e['delta_min_pct']:g}%, 중앙값 {e['delta_median_pct']:g}%, 최대 {e['delta_max_pct']:g}% "
+                 f"(δ {e['delta_activity_min_pct']:g}% 이상인 초 {e['delta_ge_min_seconds']}/{e['seconds']}). "
+                 "계산: 최근 4초 EEG를 FFT해 1~30 Hz 파워 중 1~4 Hz 비율 (`core/models.py`).")
+        L.append("")
+    L += render_level_and_resets(d, order)
+    L.append("## 5. 처리 시간·메모리 (실행 환경마다 다름)")
     L.append("")
     L.append("| 항목 | 값 |")
     L.append("|---|---|")
@@ -289,6 +342,36 @@ def render_markdown(res: dict) -> str:
     L.append("1틱 = 실제 1초이므로, 처리 시간이 1초보다 충분히 짧으면 실시간 재생에 여유가 있습니다.")
     L.append("")
     return "\n".join(L)
+
+
+def render_level_and_resets(d: dict, order) -> list:
+    arms = d["arms"]
+    L = ["## 4. 단계 교체와 노랑 타이머 초기화", ""]
+    L.append(f"- 단계 교체: {d['level_change_definition']}.")
+    L.append(f"- 타이머 초기화: {d['timer_reset_definition']}.")
+    L.append("")
+    L.append("| 조건 | 경보 사건 | 단계 교체 | ALERT 이벤트 | 단계 교체가 있었던 방·지표 |")
+    L.append("|---|---:|---:|---:|---|")
+    for a in order:
+        s = arms[a]
+        ev = "-" if s["alert_events"] is None else str(s["alert_events"])
+        where = ", ".join(f"{k} {v}" for k, v in s["level_changes_by_room_param"].items()) or "-"
+        L.append(f"| {s['label'].split(' (')[0]} | {s['alarms_total']} | {s['level_changes']} | {ev} | {where} |")
+    L.append("")
+    L.append("① 원시 기준은 에이전트를 쓰지 않으므로 ALERT 이벤트가 없습니다 (단계 교체는 매초 판정의 노랑↔빨강 전환 수).")
+    L.append("")
+    L.append("### ③ 전체 시스템의 노랑 타이머 초기화")
+    L.append("")
+    L.append("| 방·지표 | 초기화 | 짧은 복귀 | 센서 점검으로 멈춤 |")
+    L.append("|---|---:|---:|---:|")
+    for k, v in d["timer_resets_full"].items():
+        L.append(f"| {k} | {v['resets']} | {v['short_returns']} | {v['sensor']} |")
+    L.append("")
+    L.append("핵심 사건의 첫 경보 전(사건 시작 60초 전 ~ 첫 경보) 초기화: " + "; ".join(
+        f"{ev['event']} {len(ev['arms']['full'].get('timer_resets_before_alarm', []))}회"
+        for ev in d["key_events"] if ev["kind"] == "alarm") + ".")
+    L.append("")
+    return L
 
 
 def main() -> int:
