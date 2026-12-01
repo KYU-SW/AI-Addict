@@ -1,0 +1,26 @@
+# ⚠ 채점 기간에만 사용 — 기간이 끝나면 이 파일을 삭제하세요.
+#
+# Render 무료 서버는 15분 동안 요청이 없으면 잠들고, 다음 접속 때 깨어나는 데 약 1분 걸립니다.
+# 채점기가 시연 사이트를 열 때 바로 뜨도록 10분마다 /healthz를 호출합니다.
+#
+# 주의
+# - Render 무료 인스턴스 시간은 워크스페이스(계정)당 한 달 750시간이고, 같은 계정의 무료 서비스가 함께 씁니다.
+#   이 서버를 한 달 내내 깨워 두면 약 720~744시간을 쓰므로, 같은 계정에 다른 무료 서비스가 있으면
+#   한도를 넘어 그 달 말까지 모든 무료 서비스가 멈출 수 있습니다.
+# - 예약 실행(schedule)은 기본 브랜치(main)에 병합된 뒤에만 동작하고, GitHub 사정에 따라 몇 분 늦을 수 있습니다.
+name: keepalive (채점 기간 한정)
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 시연 서버 /healthz 호출
+        run: curl -fsS --max-time 120 --retry 3 --retry-delay 10 https://ai-addict-xdso.onrender.com/healthz
