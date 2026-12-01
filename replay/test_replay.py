@@ -1,7 +1,7 @@
 """재생기 검증 스크립트: 시연 16분을 빠르게 돌려 각 방의 사건이 예정 시각에 나오는지 확인.
    실행 (저장소 최상위에서): python -m replay.test_replay
    필요: cases/ 폴더(6_download_cases.py 결과), data/selected_cases.csv"""
-import time, numpy as np, pandas as pd
+import time, numpy as np
 from replay.replayer import Replayer
 
 CSV, DATA = 'data/selected_cases.csv', 'cases'

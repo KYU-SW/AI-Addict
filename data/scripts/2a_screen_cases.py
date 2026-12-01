@@ -45,7 +45,7 @@ def screen(row):
                     spo2_lt94=round(np.nanmean(spo2 < 94), 3),
                     hr_out=round(np.nanmean((hr < 45) | (hr > 110)), 3),
                     art_bad=round(np.mean(art_bad), 3), sqi_lt50=round(np.nanmean(sqi < 50), 3))
-    except Exception as e:
+    except Exception:
         return None
 
 if __name__ == '__main__':
