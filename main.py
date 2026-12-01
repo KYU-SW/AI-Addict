@@ -18,21 +18,20 @@ from enum import Enum
 import json
 import logging
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 import config
-from agents.base import BaseAgent
 from agents.medication import MedicationAgent
 from agents.recorder import RecorderAgent
 from agents.room_monitor import RoomMonitorAgent
 from agents.supervisor import SupervisorAgent
 from core.enums import EventType
 from core.event_bus import EventBus
-from core.models import Event, VitalSigns
+from core.models import Event
 if getattr(config, "USE_REAL_CASES", False):
     # 실제 VitalDB 케이스 (1번 주자 재생기 + 어댑터)
     from data.real_replayer import RealCaseReplayer as VitalDBReplayer

@@ -4,10 +4,8 @@
 출력: 방별 경보 발생 시각, 1위 방이 바뀌는 시각, 걸러낸 가짜 경보 수 → 보고서·발표의 '실험 결과' 표로 그대로 사용 가능
 """
 import asyncio
-import os
 import sys
 
-import config
 from agents.medication import MedicationAgent
 from agents.recorder import RecorderAgent
 from agents.room_monitor import RoomMonitorAgent
@@ -89,7 +87,7 @@ async def main():
     for a in [*mons.values(), *meds.values(), sup, rec]:
         await a.start()
 
-    first_rank, top, top_changes, max_level = {}, None, [], {r: "green" for r in ROOM}
+    top, top_changes, max_level = None, [], {r: "green" for r in ROOM}
     or1_wrongly_first = []
     for tick in range(rp.max_ticks):
         for r in ROOM:

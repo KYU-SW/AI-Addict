@@ -1,0 +1,783 @@
+{
+  "run": {
+    "measured_at": "2026-12-01 17:08:07",
+    "python": "3.14.3",
+    "window_s": [
+      -900,
+      1500
+    ],
+    "detection_window_s": [
+      -60,
+      300
+    ]
+  },
+  "summary": {
+    "evaluated": 26,
+    "excluded": 0,
+    "by_type": {
+      "hypo": {
+        "n": 4,
+        "detected": 4,
+        "detection_rate": 1.0,
+        "median_delay_s": 21.0,
+        "early_warnings": 1,
+        "reached_red": 3
+      },
+      "bis": {
+        "n": 6,
+        "detected": 6,
+        "detection_rate": 1.0,
+        "median_delay_s": 58.0,
+        "early_warnings": 0,
+        "reached_red": 0
+      },
+      "noise": {
+        "n": 16,
+        "sensor_classified": 16,
+        "noise_ok": 15,
+        "noise_ok_rate": 0.938,
+        "bis_red": 1,
+        "median_sensor_delay_s": 0.0
+      }
+    },
+    "total_hours": 17.33,
+    "off_label_alarms": 125,
+    "off_label_per_hour": 7.21,
+    "raw_off_label_per_hour": 64.04,
+    "off_label_by_param": {
+      "bt": 18,
+      "map": 24,
+      "bis": 28,
+      "hr": 52,
+      "etco2": 3
+    }
+  },
+  "cases": [
+    {
+      "caseid": 1995,
+      "type": "hypo",
+      "at_min": 116.0,
+      "len_s": 396,
+      "category": "hypotension",
+      "clip_start_s": 9958,
+      "onset_abs_s": 10858,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 396,
+      "result": {
+        "detected": true,
+        "delay_s": 51.0,
+        "already_on": false,
+        "first_level": "yellow",
+        "reached_red": true,
+        "off_label_alarms": 2,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bt": 1,
+          "map": 1
+        },
+        "raw_off_label_alarms": 23,
+        "raw_alarms_total": 26,
+        "alarms_total": 3
+      }
+    },
+    {
+      "caseid": 2136,
+      "type": "hypo",
+      "at_min": 82.0,
+      "len_s": 504,
+      "category": "hypotension",
+      "clip_start_s": 6851,
+      "onset_abs_s": 7751,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 504,
+      "result": {
+        "detected": true,
+        "delay_s": -116.0,
+        "already_on": true,
+        "first_level": "yellow",
+        "reached_red": false,
+        "off_label_alarms": 1,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bt": 1
+        },
+        "raw_off_label_alarms": 18,
+        "raw_alarms_total": 21,
+        "alarms_total": 2
+      }
+    },
+    {
+      "caseid": 3478,
+      "type": "hypo",
+      "at_min": 181.0,
+      "len_s": 337,
+      "category": "hypotension",
+      "clip_start_s": 14143,
+      "onset_abs_s": 15043,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 337,
+      "result": {
+        "detected": true,
+        "delay_s": 14.0,
+        "already_on": false,
+        "first_level": "red",
+        "reached_red": true,
+        "off_label_alarms": 7,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bis": 6,
+          "bt": 1
+        },
+        "raw_off_label_alarms": 35,
+        "raw_alarms_total": 39,
+        "alarms_total": 10
+      }
+    },
+    {
+      "caseid": 5538,
+      "type": "hypo",
+      "at_min": 16.0,
+      "len_s": 308,
+      "category": "hypotension",
+      "clip_start_s": 2103,
+      "onset_abs_s": 3003,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 308,
+      "result": {
+        "detected": true,
+        "delay_s": 28.0,
+        "already_on": false,
+        "first_level": "yellow",
+        "reached_red": true,
+        "off_label_alarms": 9,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bis": 2,
+          "bt": 1,
+          "hr": 5,
+          "map": 1
+        },
+        "raw_off_label_alarms": 70,
+        "raw_alarms_total": 80,
+        "alarms_total": 11
+      }
+    },
+    {
+      "caseid": 4040,
+      "type": "bis",
+      "at_min": 33.0,
+      "len_s": 219,
+      "category": "bis_excursion",
+      "clip_start_s": 3959,
+      "onset_abs_s": 4859,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 219,
+      "result": {
+        "detected": true,
+        "delay_s": 203.0,
+        "already_on": false,
+        "first_level": "yellow",
+        "reached_red": false,
+        "off_label_alarms": 2,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bt": 1,
+          "map": 1
+        },
+        "raw_off_label_alarms": 22,
+        "raw_alarms_total": 30,
+        "alarms_total": 3
+      }
+    },
+    {
+      "caseid": 4172,
+      "type": "bis",
+      "at_min": 48.0,
+      "len_s": 244,
+      "category": "bis_excursion",
+      "clip_start_s": 4036,
+      "onset_abs_s": 4936,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 244,
+      "result": {
+        "detected": true,
+        "delay_s": 55.0,
+        "already_on": false,
+        "first_level": "yellow",
+        "reached_red": false,
+        "off_label_alarms": 5,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bis": 1,
+          "hr": 3,
+          "map": 1
+        },
+        "raw_off_label_alarms": 51,
+        "raw_alarms_total": 58,
+        "alarms_total": 6
+      }
+    },
+    {
+      "caseid": 4530,
+      "type": "bis",
+      "at_min": 75.0,
+      "len_s": 212,
+      "category": "bis_excursion",
+      "clip_start_s": 7852,
+      "onset_abs_s": 8752,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 212,
+      "result": {
+        "detected": true,
+        "delay_s": 59.0,
+        "already_on": false,
+        "first_level": "yellow",
+        "reached_red": false,
+        "off_label_alarms": 5,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bis": 3,
+          "hr": 1,
+          "map": 1
+        },
+        "raw_off_label_alarms": 29,
+        "raw_alarms_total": 37,
+        "alarms_total": 7
+      }
+    },
+    {
+      "caseid": 4599,
+      "type": "bis",
+      "at_min": 159.0,
+      "len_s": 263,
+      "category": "bis_excursion",
+      "clip_start_s": 12700,
+      "onset_abs_s": 13600,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 263,
+      "result": {
+        "detected": true,
+        "delay_s": 57.0,
+        "already_on": false,
+        "first_level": "yellow",
+        "reached_red": false,
+        "off_label_alarms": 5,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bis": 4,
+          "bt": 1
+        },
+        "raw_off_label_alarms": 31,
+        "raw_alarms_total": 38,
+        "alarms_total": 7
+      }
+    },
+    {
+      "caseid": 5155,
+      "type": "bis",
+      "at_min": 78.0,
+      "len_s": 317,
+      "category": "bis_excursion",
+      "clip_start_s": 8683,
+      "onset_abs_s": 9583,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 317,
+      "result": {
+        "detected": true,
+        "delay_s": 47.0,
+        "already_on": false,
+        "first_level": "yellow",
+        "reached_red": false,
+        "off_label_alarms": 14,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bis": 2,
+          "bt": 1,
+          "hr": 9,
+          "map": 2
+        },
+        "raw_off_label_alarms": 103,
+        "raw_alarms_total": 123,
+        "alarms_total": 16
+      }
+    },
+    {
+      "caseid": 6254,
+      "type": "bis",
+      "at_min": 50.0,
+      "len_s": 310,
+      "category": "bis_excursion",
+      "clip_start_s": 4106,
+      "onset_abs_s": 5006,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 310,
+      "result": {
+        "detected": true,
+        "delay_s": 184.0,
+        "already_on": false,
+        "first_level": "yellow",
+        "reached_red": false,
+        "off_label_alarms": 7,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bis": 2,
+          "bt": 4,
+          "map": 1
+        },
+        "raw_off_label_alarms": 38,
+        "raw_alarms_total": 50,
+        "alarms_total": 9
+      }
+    },
+    {
+      "caseid": 830,
+      "type": "noise",
+      "at_min": 17.0,
+      "len_s": 130,
+      "category": "sensor_noise",
+      "clip_start_s": 3662,
+      "onset_abs_s": 4562,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 130,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 0,
+        "hours": 0.6667,
+        "off_label_by_param": {},
+        "raw_off_label_alarms": 6,
+        "raw_alarms_total": 6,
+        "alarms_total": 0
+      }
+    },
+    {
+      "caseid": 1144,
+      "type": "noise",
+      "at_min": 60.0,
+      "len_s": 388,
+      "category": "sensor_noise",
+      "clip_start_s": 7658,
+      "onset_abs_s": 8558,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 388,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 2,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "etco2": 1,
+          "hr": 1
+        },
+        "raw_off_label_alarms": 42,
+        "raw_alarms_total": 42,
+        "alarms_total": 2
+      }
+    },
+    {
+      "caseid": 1392,
+      "type": "noise",
+      "at_min": 45.0,
+      "len_s": 125,
+      "category": "sensor_noise",
+      "clip_start_s": 5500,
+      "onset_abs_s": 6400,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 125,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 7,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bis": 1,
+          "bt": 1,
+          "hr": 5
+        },
+        "raw_off_label_alarms": 88,
+        "raw_alarms_total": 88,
+        "alarms_total": 7
+      }
+    },
+    {
+      "caseid": 1458,
+      "type": "noise",
+      "at_min": 39.0,
+      "len_s": 614,
+      "category": "sensor_noise",
+      "clip_start_s": 3915,
+      "onset_abs_s": 4815,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 614,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 11,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "hr": 8,
+          "map": 3
+        },
+        "raw_off_label_alarms": 69,
+        "raw_alarms_total": 69,
+        "alarms_total": 11
+      }
+    },
+    {
+      "caseid": 1944,
+      "type": "noise",
+      "at_min": 40.0,
+      "len_s": 121,
+      "category": "sensor_noise",
+      "clip_start_s": 5691,
+      "onset_abs_s": 6591,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 121,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 8,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "hr": 8
+        },
+        "raw_off_label_alarms": 35,
+        "raw_alarms_total": 35,
+        "alarms_total": 8
+      }
+    },
+    {
+      "caseid": 2213,
+      "type": "noise",
+      "at_min": 46.0,
+      "len_s": 208,
+      "category": "sensor_noise",
+      "clip_start_s": 7122,
+      "onset_abs_s": 8022,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 208,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 0,
+        "hours": 0.6667,
+        "off_label_by_param": {},
+        "raw_off_label_alarms": 78,
+        "raw_alarms_total": 78,
+        "alarms_total": 0
+      }
+    },
+    {
+      "caseid": 2357,
+      "type": "noise",
+      "at_min": 15.0,
+      "len_s": 249,
+      "category": "sensor_noise",
+      "clip_start_s": 3401,
+      "onset_abs_s": 4301,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 249,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": true,
+        "noise_ok": false,
+        "off_label_alarms": 4,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bis": 2,
+          "hr": 2
+        },
+        "raw_off_label_alarms": 49,
+        "raw_alarms_total": 49,
+        "alarms_total": 4
+      }
+    },
+    {
+      "caseid": 2393,
+      "type": "noise",
+      "at_min": 87.0,
+      "len_s": 137,
+      "category": "sensor_noise",
+      "clip_start_s": 7748,
+      "onset_abs_s": 8648,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 137,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 5,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bt": 1,
+          "etco2": 2,
+          "hr": 1,
+          "map": 1
+        },
+        "raw_off_label_alarms": 20,
+        "raw_alarms_total": 20,
+        "alarms_total": 5
+      }
+    },
+    {
+      "caseid": 2409,
+      "type": "noise",
+      "at_min": 57.0,
+      "len_s": 165,
+      "category": "sensor_noise",
+      "clip_start_s": 6389,
+      "onset_abs_s": 7289,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 165,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 8,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bis": 5,
+          "hr": 1,
+          "map": 2
+        },
+        "raw_off_label_alarms": 49,
+        "raw_alarms_total": 49,
+        "alarms_total": 8
+      }
+    },
+    {
+      "caseid": 3222,
+      "type": "noise",
+      "at_min": 179.0,
+      "len_s": 280,
+      "category": "sensor_noise",
+      "clip_start_s": 13263,
+      "onset_abs_s": 14163,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 280,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 3,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bt": 1,
+          "map": 2
+        },
+        "raw_off_label_alarms": 38,
+        "raw_alarms_total": 38,
+        "alarms_total": 3
+      }
+    },
+    {
+      "caseid": 3777,
+      "type": "noise",
+      "at_min": 30.0,
+      "len_s": 216,
+      "category": "sensor_noise",
+      "clip_start_s": 2499,
+      "onset_abs_s": 3399,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 216,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 7,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "hr": 5,
+          "map": 2
+        },
+        "raw_off_label_alarms": 93,
+        "raw_alarms_total": 93,
+        "alarms_total": 7
+      }
+    },
+    {
+      "caseid": 4011,
+      "type": "noise",
+      "at_min": 57.0,
+      "len_s": 130,
+      "category": "sensor_noise",
+      "clip_start_s": 5262,
+      "onset_abs_s": 6162,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 130,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 2,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bt": 1,
+          "map": 1
+        },
+        "raw_off_label_alarms": 20,
+        "raw_alarms_total": 20,
+        "alarms_total": 2
+      }
+    },
+    {
+      "caseid": 4794,
+      "type": "noise",
+      "at_min": 32.0,
+      "len_s": 708,
+      "category": "sensor_noise",
+      "clip_start_s": 7563,
+      "onset_abs_s": 8463,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 708,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 1,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bt": 1
+        },
+        "raw_off_label_alarms": 10,
+        "raw_alarms_total": 10,
+        "alarms_total": 1
+      }
+    },
+    {
+      "caseid": 5118,
+      "type": "noise",
+      "at_min": 20.0,
+      "len_s": 263,
+      "category": "sensor_noise",
+      "clip_start_s": 3643,
+      "onset_abs_s": 4543,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 263,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 4,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bt": 1,
+          "map": 3
+        },
+        "raw_off_label_alarms": 40,
+        "raw_alarms_total": 40,
+        "alarms_total": 4
+      }
+    },
+    {
+      "caseid": 5217,
+      "type": "noise",
+      "at_min": 18.0,
+      "len_s": 224,
+      "category": "sensor_noise",
+      "clip_start_s": 3364,
+      "onset_abs_s": 4264,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 224,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 1,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "map": 1
+        },
+        "raw_off_label_alarms": 39,
+        "raw_alarms_total": 39,
+        "alarms_total": 1
+      }
+    },
+    {
+      "caseid": 5285,
+      "type": "noise",
+      "at_min": 60.0,
+      "len_s": 537,
+      "category": "sensor_noise",
+      "clip_start_s": 5508,
+      "onset_abs_s": 6408,
+      "onset_note": "D-06 규칙으로 시작 초 재확인",
+      "event_len_s": 537,
+      "result": {
+        "sensor_classified": true,
+        "sensor_delay_s": 0.0,
+        "bis_red": false,
+        "noise_ok": true,
+        "off_label_alarms": 5,
+        "hours": 0.6667,
+        "off_label_by_param": {
+          "bt": 1,
+          "hr": 3,
+          "map": 1
+        },
+        "raw_off_label_alarms": 14,
+        "raw_alarms_total": 14,
+        "alarms_total": 5
+      }
+    },
+    {
+      "caseid": 2680,
+      "type": "hypo",
+      "at_min": 161.0,
+      "len_s": 311,
+      "category": "hypotension",
+      "reason": "시연·예비 케이스"
+    },
+    {
+      "caseid": 3680,
+      "type": "bis",
+      "at_min": 55.0,
+      "len_s": 415,
+      "category": "bis_excursion",
+      "reason": "시연·예비 케이스"
+    },
+    {
+      "caseid": 6185,
+      "type": "noise",
+      "at_min": 35.0,
+      "len_s": 198,
+      "category": "sensor_noise",
+      "reason": "시연·예비 케이스"
+    },
+    {
+      "caseid": 3763,
+      "type": null,
+      "category": "stable",
+      "reason": "시연·예비 케이스",
+      "at_min": "-"
+    },
+    {
+      "caseid": 287,
+      "type": null,
+      "category": "stable",
+      "reason": "시연·예비 케이스",
+      "at_min": "-"
+    }
+  ]
+}

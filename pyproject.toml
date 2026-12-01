@@ -1,0 +1,34 @@
+# 개발 도구 설정 (린트·테스트). 패키지 배포용이 아니며, 실행 의존성은 requirements*.txt에 있습니다.
+
+[tool.ruff]
+target-version = "py313"
+extend-exclude = ["cases", "eval_cache", "data/work"]
+
+[tool.ruff.lint]
+# ruff 기본 규칙: 구문 오류(E9), import·문장 형태(E4·E7), 미사용·미정의 이름(F)
+# 줄 길이·따옴표 같은 서식 규칙은 켜지 않음 → 기존 코드를 재포맷하지 않기 위함
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# 데이터 준비 스크립트·재생기(1번 주자 코드)는 한 줄에 여러 문장을 쓰는 기존 스타일 유지
+"data/scripts/*.py" = ["E401", "E701", "E702"]
+"replay/*.py" = ["E401", "E731"]
+# 단독 실행 테스트 스크립트는 Windows 출력 인코딩을 먼저 설정한 뒤 import함
+"test_*.py" = ["E402"]
+
+[tool.pytest.ini_options]
+# 저장소 최상위의 test_*.py는 'python test_xxx.py'로 실행하는 스크립트라 pytest가 직접 수집하지 않고
+# tests/test_scripts.py가 별도 프로세스로 실행함
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "slow: 실제 데이터 16분 재생처럼 수 초 이상 걸리는 테스트",
+]
+
+[tool.coverage.run]
+source = ["agents", "core"]
+branch = true
+
+[tool.coverage.report]
+show_missing = false
+skip_empty = true

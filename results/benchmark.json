@@ -1,0 +1,534 @@
+{
+  "deterministic": {
+    "data": {
+      "source": "demo/*.npz (VitalDB 시연 구간)",
+      "rooms": {
+        "1": "OR-1",
+        "2": "OR-2",
+        "3": "OR-3",
+        "4": "OR-4"
+      },
+      "ticks": 960,
+      "seconds_per_tick": 1,
+      "onsets_s": {
+        "OR-1": 180.0,
+        "OR-2": 420.0,
+        "OR-3": 300.0,
+        "OR-4": 540.0
+      }
+    },
+    "alarm_definition": "지표별 경보 사건 수 (경보 없음 → 경보 상태 1회, 같은 사건 안 노랑↔빨강 교체는 세지 않음)",
+    "detection_window_s": [
+      -60,
+      300
+    ],
+    "arms": {
+      "raw": {
+        "alarms_total": 65,
+        "red_alarms": 7,
+        "sensor_check_notices": 0,
+        "by_room_param": {
+          "OR-1": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 1,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-2": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 4,
+            "etco2": 0,
+            "bt": 0,
+            "map_cum": 0
+          },
+          "OR-3": {
+            "map": 4,
+            "spo2": 0,
+            "hr": 4,
+            "bis": 18,
+            "etco2": 11,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-4": {
+            "map": 3,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 13,
+            "etco2": 2,
+            "bt": 1,
+            "map_cum": 0
+          }
+        },
+        "label": "① 원시 기준 (임계값만, 지속시간·필터 없음)",
+        "reduction_vs_raw_pct": 0.0
+      },
+      "full": {
+        "alarms_total": 11,
+        "red_alarms": 2,
+        "sensor_check_notices": 1,
+        "by_room_param": {
+          "OR-1": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-2": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 0,
+            "map_cum": 0
+          },
+          "OR-3": {
+            "map": 1,
+            "spo2": 0,
+            "hr": 3,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-4": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 2,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          }
+        },
+        "label": "③ 전체 시스템",
+        "reduction_vs_raw_pct": 83.1
+      },
+      "duration_only": {
+        "alarms_total": 17,
+        "red_alarms": 8,
+        "sensor_check_notices": 0,
+        "by_room_param": {
+          "OR-1": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-2": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 1,
+            "etco2": 0,
+            "bt": 0,
+            "map_cum": 0
+          },
+          "OR-3": {
+            "map": 4,
+            "spo2": 0,
+            "hr": 3,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-4": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 2,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          }
+        },
+        "label": "② 지속시간 규칙만 (잡음 필터·센서 감별·세척 지연 끔)",
+        "reduction_vs_raw_pct": 73.8
+      },
+      "no_noise_filter": {
+        "alarms_total": 11,
+        "red_alarms": 2,
+        "sensor_check_notices": 1,
+        "by_room_param": {
+          "OR-1": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-2": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 0,
+            "map_cum": 0
+          },
+          "OR-3": {
+            "map": 1,
+            "spo2": 0,
+            "hr": 3,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-4": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 2,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          }
+        },
+        "label": "④-a 잡음 필터만 끔",
+        "reduction_vs_raw_pct": 83.1
+      },
+      "no_sensor_check": {
+        "alarms_total": 12,
+        "red_alarms": 3,
+        "sensor_check_notices": 0,
+        "by_room_param": {
+          "OR-1": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-2": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 1,
+            "etco2": 0,
+            "bt": 0,
+            "map_cum": 0
+          },
+          "OR-3": {
+            "map": 1,
+            "spo2": 0,
+            "hr": 3,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-4": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 2,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          }
+        },
+        "label": "④-b 센서 감별만 끔",
+        "reduction_vs_raw_pct": 81.5
+      },
+      "no_flush_delay": {
+        "alarms_total": 15,
+        "red_alarms": 6,
+        "sensor_check_notices": 1,
+        "by_room_param": {
+          "OR-1": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-2": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 0,
+            "map_cum": 0
+          },
+          "OR-3": {
+            "map": 3,
+            "spo2": 0,
+            "hr": 3,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-4": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 2,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          }
+        },
+        "label": "④-c 동맥관 세척 지연만 끔",
+        "reduction_vs_raw_pct": 76.9
+      }
+    },
+    "key_events": [
+      {
+        "event": "OR-3 저혈압",
+        "room": "OR-3",
+        "parameter": "map",
+        "kind": "alarm",
+        "onset_s": 300.0,
+        "event_interval_s": [
+          300,
+          679
+        ],
+        "arms": {
+          "raw": {
+            "detected": true,
+            "detect_s": 266.0,
+            "delay_s": -34.0,
+            "first_level": "yellow",
+            "first_red_s": 410.0,
+            "red_during_event": true
+          },
+          "full": {
+            "detected": true,
+            "detect_s": 326.0,
+            "delay_s": 26.0,
+            "first_level": "yellow",
+            "first_red_s": 410.0,
+            "red_during_event": true,
+            "top1_ratio": 0.963
+          },
+          "duration_only": {
+            "detected": true,
+            "detect_s": 326.0,
+            "delay_s": 26.0,
+            "first_level": "yellow",
+            "first_red_s": 410.0,
+            "red_during_event": true,
+            "top1_ratio": 0.876
+          },
+          "no_noise_filter": {
+            "detected": true,
+            "detect_s": 326.0,
+            "delay_s": 26.0,
+            "first_level": "yellow",
+            "first_red_s": 410.0,
+            "red_during_event": true,
+            "top1_ratio": 0.963
+          },
+          "no_sensor_check": {
+            "detected": true,
+            "detect_s": 326.0,
+            "delay_s": 26.0,
+            "first_level": "yellow",
+            "first_red_s": 410.0,
+            "red_during_event": true,
+            "top1_ratio": 0.876
+          },
+          "no_flush_delay": {
+            "detected": true,
+            "detect_s": 326.0,
+            "delay_s": 26.0,
+            "first_level": "yellow",
+            "first_red_s": 410.0,
+            "red_during_event": true,
+            "top1_ratio": 0.963
+          }
+        }
+      },
+      {
+        "event": "OR-4 BIS 이탈",
+        "room": "OR-4",
+        "parameter": "bis",
+        "kind": "alarm",
+        "onset_s": 540.0,
+        "event_interval_s": [
+          540,
+          960
+        ],
+        "arms": {
+          "raw": {
+            "detected": true,
+            "detect_s": 526.0,
+            "delay_s": -14.0,
+            "first_level": "yellow",
+            "first_red_s": null,
+            "red_during_event": false
+          },
+          "full": {
+            "detected": true,
+            "detect_s": 586.0,
+            "delay_s": 46.0,
+            "first_level": "yellow",
+            "first_red_s": 956.0,
+            "red_during_event": true,
+            "top1_ratio": 0.56
+          },
+          "duration_only": {
+            "detected": true,
+            "detect_s": 586.0,
+            "delay_s": 46.0,
+            "first_level": "yellow",
+            "first_red_s": 956.0,
+            "red_during_event": true,
+            "top1_ratio": 0.56
+          },
+          "no_noise_filter": {
+            "detected": true,
+            "detect_s": 586.0,
+            "delay_s": 46.0,
+            "first_level": "yellow",
+            "first_red_s": 956.0,
+            "red_during_event": true,
+            "top1_ratio": 0.56
+          },
+          "no_sensor_check": {
+            "detected": true,
+            "detect_s": 586.0,
+            "delay_s": 46.0,
+            "first_level": "yellow",
+            "first_red_s": 956.0,
+            "red_during_event": true,
+            "top1_ratio": 0.56
+          },
+          "no_flush_delay": {
+            "detected": true,
+            "detect_s": 586.0,
+            "delay_s": 46.0,
+            "first_level": "yellow",
+            "first_red_s": 956.0,
+            "red_during_event": true,
+            "top1_ratio": 0.56
+          }
+        }
+      },
+      {
+        "event": "OR-2 BIS 센서 문제",
+        "room": "OR-2",
+        "parameter": "bis",
+        "kind": "sensor",
+        "onset_s": 420.0,
+        "event_interval_s": [
+          420,
+          480
+        ],
+        "arms": {
+          "raw": {
+            "detected": true,
+            "detect_s": 406.0,
+            "delay_s": -14.0,
+            "first_level": "yellow",
+            "first_red_s": 420.0,
+            "red_during_event": true
+          },
+          "full": {
+            "sensor_classified": true,
+            "sensor_s": 408.0,
+            "sensor_delay_s": -12.0,
+            "first_red_s": null,
+            "red_during_event": false,
+            "top1_ratio": 0.0
+          },
+          "duration_only": {
+            "sensor_classified": false,
+            "sensor_s": null,
+            "sensor_delay_s": null,
+            "first_red_s": 420.0,
+            "red_during_event": true,
+            "top1_ratio": 0.55
+          },
+          "no_noise_filter": {
+            "sensor_classified": true,
+            "sensor_s": 408.0,
+            "sensor_delay_s": -12.0,
+            "first_red_s": null,
+            "red_during_event": false,
+            "top1_ratio": 0.0
+          },
+          "no_sensor_check": {
+            "sensor_classified": false,
+            "sensor_s": null,
+            "sensor_delay_s": null,
+            "first_red_s": 420.0,
+            "red_during_event": true,
+            "top1_ratio": 0.55
+          },
+          "no_flush_delay": {
+            "sensor_classified": true,
+            "sensor_s": 408.0,
+            "sensor_delay_s": -12.0,
+            "first_red_s": null,
+            "red_during_event": false,
+            "top1_ratio": 0.0
+          }
+        }
+      }
+    ],
+    "filtered_events_full": {
+      "artifact": {
+        "OR-1": 0,
+        "OR-2": 0,
+        "OR-3": 0,
+        "OR-4": 0
+      },
+      "sensor_fault": {
+        "OR-1": 0,
+        "OR-2": 1,
+        "OR-3": 0,
+        "OR-4": 0
+      },
+      "flush": {
+        "OR-1": 2,
+        "OR-2": 0,
+        "OR-3": 1,
+        "OR-4": 0
+      },
+      "transient": {
+        "OR-1": 0,
+        "OR-2": 1,
+        "OR-3": 19,
+        "OR-4": 7
+      }
+    },
+    "medication_full": {
+      "suggestions": 15,
+      "cancelled_by_emergency": 11
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "measured_at": "2026-12-01 16:19:42",
+    "load_s": 0.1,
+    "vitals_conversion_ms_per_tick": 0.252,
+    "agent_ms_per_tick_mean": 0.231,
+    "agent_ms_per_tick_p95": 0.327,
+    "agent_ms_per_tick_max": 5.238,
+    "peak_memory_mb": 151.6
+  }
+}
