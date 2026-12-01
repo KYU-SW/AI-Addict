@@ -1,0 +1,1896 @@
+{
+  "generated_at": "2026-12-01 13:28",
+  "n_shortlist": 31,
+  "excluded": [
+    287,
+    2421,
+    2680,
+    3680,
+    3763,
+    6185
+  ],
+  "skipped": [],
+  "total_alarms": 200,
+  "total_raw": 751,
+  "summary": {
+    "hypotension": {
+      "name": "저혈압",
+      "n": 4,
+      "result": "탐지 4/4 (100.0%)",
+      "delay": "-0:44 (-1:56 ~ 0:28)",
+      "off_label_ph": "18.7회"
+    },
+    "bis_excursion": {
+      "name": "BIS 이탈",
+      "n": 6,
+      "result": "탐지 6/6 (100.0%)",
+      "delay": "0:58 (-2:21 ~ 3:23)",
+      "off_label_ph": "8.6회"
+    },
+    "sensor_noise": {
+      "name": "센서 잡음",
+      "n": 16,
+      "result": "잡음 분류 16/16 (100.0%), 센서 점검 16/16",
+      "delay": "0:00 (0:00 ~ 0:00)",
+      "off_label_ph": "7.5회"
+    }
+  },
+  "findings": [
+    "빨강↔노랑 반복: 빨강은 지속 조건 없이 즉시 울리고, 값이 조금만 내려와도 '위험 단계에서 호전' 노랑 경보가 새로 나간다. 이 유형 경보가 68건 (map 30, hr 28, bis 10), 가장 많은 케이스 5538에서 20건. HR 120 근처를 오가는 빈맥에서 특히 많다 → 빨강 해제에도 히스테리시스(예: 110 아래로 30초) 필요",
+    "BIS 탐지 지연 2분 초과 2건 (4040 3:23, 6254 3:04): BIS가 60 위에 머무는 중에 1~6초만 60 아래로 내려가도 1분 지속 타이머가 처음부터 다시 시작된다 (예: 4040은 34초째 1초, 91초·142초째 6초 하강으로 세 번 초기화, 그동안 SQI는 정상) → 짧은 하강은 무시하는 유예(예: 10초) 또는 누적 시간(최근 2분 중 60초) 방식 검토",
+    "센서 잡음 분류 100%는 라벨(SQI<50 2분)과 에이전트 규칙(SQI<50)이 같은 기준이라 당연한 결과에 가깝다. 의미 있는 수치는 '잡음 중 BIS 생리 경보 0건'(잡음을 각성/과진정으로 오인하지 않음) 쪽이다"
+  ],
+  "cases": [
+    {
+      "caseid": 3478,
+      "category": "hypotension",
+      "event_start": "15:00",
+      "event_len_s": 337,
+      "window_s": 1537,
+      "alarms": 28,
+      "raw_alarms": 31,
+      "detected": true,
+      "delay_s": 14.0,
+      "first_alarm_level": "red",
+      "red_delay_s": 14.0,
+      "off_label": 15,
+      "off_label_per_hour": 35.13,
+      "off_label_by_param": {
+        "bt": 1,
+        "bis": 14
+      },
+      "suppressions": {
+        "transient": 8
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.5 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-12:27",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.7 (< 40.0) (60초 지속)"
+        },
+        {
+          "time": "-5:04",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 37.7 (< 40.0) (60초 지속)"
+        },
+        {
+          "time": "-1:25",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 과진정: 29.5 (< 30.0)"
+        },
+        {
+          "time": "-1:23",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 30.3 (< 40.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-1:21",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 과진정: 28.8 (< 30.0)"
+        },
+        {
+          "time": "-1:13",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 30.3 (< 40.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:14",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "0:16",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:20",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 과진정: 29.7 (< 30.0)"
+        },
+        {
+          "time": "0:26",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 30.4 (< 40.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:28",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 과진정: 29.5 (< 30.0)"
+        },
+        {
+          "time": "0:29",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 31.0 (< 40.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:44",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 52.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "2:03",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 과진정: 29.7 (< 30.0)"
+        },
+        {
+          "time": "2:05",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 53.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "2:07",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 30.1 (< 40.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "3:11",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "3:13",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "3:21",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "3:23",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "3:25",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "3:25",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 과진정: 29.7 (< 30.0)"
+        },
+        {
+          "time": "3:27",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "3:29",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "3:31",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "3:33",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "3:34",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 30.2 (< 40.0) (위험 단계에서 호전, 주의 범위 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 1995,
+      "category": "hypotension",
+      "event_start": "15:00",
+      "event_len_s": 396,
+      "window_s": 1596,
+      "alarms": 7,
+      "raw_alarms": 17,
+      "detected": true,
+      "delay_s": -102.0,
+      "first_alarm_level": "yellow",
+      "red_delay_s": 271.0,
+      "off_label": 1,
+      "off_label_per_hour": 2.26,
+      "off_label_by_param": {
+        "bt": 1
+      },
+      "suppressions": {
+        "sensor_fault": 1,
+        "artifact": 1,
+        "transient": 5,
+        "flush": 1
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.6 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-1:42",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 62.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "time": "0:51",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 58.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "time": "4:31",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 33.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "4:39",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 61.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "5:08",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 53.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "5:26",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 5538,
+      "category": "hypotension",
+      "event_start": "15:00",
+      "event_len_s": 308,
+      "window_s": 1508,
+      "alarms": 45,
+      "raw_alarms": 55,
+      "detected": true,
+      "delay_s": 28.0,
+      "first_alarm_level": "yellow",
+      "red_delay_s": 36.0,
+      "off_label": 21,
+      "off_label_per_hour": 50.13,
+      "off_label_by_param": {
+        "hr": 20,
+        "bt": 1
+      },
+      "suppressions": {
+        "sensor_fault": 4,
+        "transient": 22,
+        "artifact": 2
+      },
+      "alert_log": [
+        {
+          "time": "-15:00",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 122.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-14:56",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 106.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.8 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-12:08",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 137.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-12:04",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 103.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-9:04",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 102.0 bpm (> 100.0) (60초 지속)"
+        },
+        {
+          "time": "-7:36",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 121.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-7:18",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 120.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-7:16",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 121.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-7:14",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 120.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-6:42",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 123.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-6:36",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 118.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-2:14",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 126.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-2:10",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 119.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:28",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "time": "0:36",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "0:38",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 56.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:40",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "0:44",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 56.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:46",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 53.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "0:50",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:52",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 53.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "1:08",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "1:10",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 52.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "3:10",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 124.0 bpm (> 120.0)"
+        },
+        {
+          "time": "3:14",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 114.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "3:16",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 123.0 bpm (> 120.0)"
+        },
+        {
+          "time": "3:20",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 107.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "3:32",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "3:42",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "3:44",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 56.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "4:10",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 123.0 bpm (> 120.0)"
+        },
+        {
+          "time": "4:12",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 117.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "6:58",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 60.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "time": "8:30",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "8:32",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 56.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "8:34",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "8:38",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 56.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "8:40",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "8:42",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "8:46",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "8:50",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 56.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "8:52",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "8:54",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "9:32",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 121.0 bpm (> 120.0)"
+        }
+      ]
+    },
+    {
+      "caseid": 2136,
+      "category": "hypotension",
+      "event_start": "15:00",
+      "event_len_s": 504,
+      "window_s": 1704,
+      "alarms": 2,
+      "raw_alarms": 14,
+      "detected": true,
+      "delay_s": -116.0,
+      "first_alarm_level": "yellow",
+      "red_delay_s": null,
+      "off_label": 1,
+      "off_label_per_hour": 2.11,
+      "off_label_by_param": {
+        "bt": 1
+      },
+      "suppressions": {
+        "transient": 4
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.8 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-1:56",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 62.0 mmHg (< 65.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 4040,
+      "category": "bis_excursion",
+      "event_start": "15:00",
+      "event_len_s": 219,
+      "window_s": 1419,
+      "alarms": 4,
+      "raw_alarms": 23,
+      "detected": true,
+      "delay_s": 203.0,
+      "first_alarm_level": "yellow",
+      "off_label": 3,
+      "off_label_per_hour": 7.61,
+      "off_label_by_param": {
+        "map": 2,
+        "bt": 1
+      },
+      "suppressions": {
+        "transient": 12,
+        "sensor_fault": 1
+      },
+      "alert_log": [
+        {
+          "time": "-14:36",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 42.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "-14:31",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 58.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.6 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "3:23",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 66.0 (> 60.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 5155,
+      "category": "bis_excursion",
+      "event_start": "15:00",
+      "event_len_s": 317,
+      "window_s": 1517,
+      "alarms": 11,
+      "raw_alarms": 76,
+      "detected": true,
+      "delay_s": -141.0,
+      "first_alarm_level": "yellow",
+      "off_label": 8,
+      "off_label_per_hour": 18.98,
+      "off_label_by_param": {
+        "bt": 1,
+        "map": 3,
+        "hr": 4
+      },
+      "suppressions": {
+        "transient": 26,
+        "flush": 2
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.3 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-11:46",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 57.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "time": "-9:29",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 42.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "-9:17",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 133.0 mmHg (> 130.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-2:21",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 60.4 (> 60.0) (60초 지속)"
+        },
+        {
+          "time": "0:47",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 68.6 (> 60.0, EEG β파 상승 동반(18.6%→39.3%)) (60초 지속)"
+        },
+        {
+          "time": "2:40",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 70.9 (> 60.0) (60초 지속)"
+        },
+        {
+          "time": "8:08",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 121.0 bpm (> 120.0)"
+        },
+        {
+          "time": "8:10",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 110.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "10:10",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 126.0 bpm (> 120.0)"
+        },
+        {
+          "time": "10:12",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 118.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 4599,
+      "category": "bis_excursion",
+      "event_start": "15:00",
+      "event_len_s": 263,
+      "window_s": 1463,
+      "alarms": 3,
+      "raw_alarms": 21,
+      "detected": true,
+      "delay_s": 57.0,
+      "first_alarm_level": "yellow",
+      "off_label": 1,
+      "off_label_per_hour": 2.46,
+      "off_label_by_param": {
+        "bt": 1
+      },
+      "suppressions": {
+        "transient": 7,
+        "flush": 2,
+        "artifact": 1
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.7 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "0:57",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 71.8 (> 60.0) (60초 지속)"
+        },
+        {
+          "time": "3:13",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 72.6 (> 60.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 4530,
+      "category": "bis_excursion",
+      "event_start": "15:00",
+      "event_len_s": 212,
+      "window_s": 1412,
+      "alarms": 6,
+      "raw_alarms": 16,
+      "detected": true,
+      "delay_s": 59.0,
+      "first_alarm_level": "yellow",
+      "off_label": 4,
+      "off_label_per_hour": 10.2,
+      "off_label_by_param": {
+        "map": 2,
+        "hr": 2
+      },
+      "suppressions": {
+        "transient": 7
+      },
+      "alert_log": [
+        {
+          "time": "-9:37",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 40.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "-9:37",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 서맥: 8.0 bpm (< 40.0)"
+        },
+        {
+          "time": "-9:31",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 41.0 bpm (< 50.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-9:29",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 60.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:59",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 74.1 (> 60.0) (60초 지속)"
+        },
+        {
+          "time": "6:26",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 36.3 (< 40.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 6254,
+      "category": "bis_excursion",
+      "event_start": "15:00",
+      "event_len_s": 310,
+      "window_s": 1510,
+      "alarms": 14,
+      "raw_alarms": 23,
+      "detected": true,
+      "delay_s": 184.0,
+      "first_alarm_level": "yellow",
+      "off_label": 4,
+      "off_label_per_hour": 9.54,
+      "off_label_by_param": {
+        "bt": 2,
+        "map": 2
+      },
+      "suppressions": {
+        "transient": 12
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.9 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-12:40",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 51.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "-12:24",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 59.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-10:58",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.9 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-7:52",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 35.1 (< 40.0) (60초 지속)"
+        },
+        {
+          "time": "-5:49",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 31.5 (< 40.0) (60초 지속)"
+        },
+        {
+          "time": "-5:18",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 과진정: 27.8 (< 30.0)"
+        },
+        {
+          "time": "-4:49",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 30.5 (< 40.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-4:41",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 과진정: 29.5 (< 30.0)"
+        },
+        {
+          "time": "-4:36",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 30.3 (< 40.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-4:28",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 과진정: 29.5 (< 30.0)"
+        },
+        {
+          "time": "-4:14",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 34.1 (< 40.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "3:04",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 67.7 (> 60.0) (60초 지속)"
+        },
+        {
+          "time": "7:44",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 33.5 (< 40.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 4172,
+      "category": "bis_excursion",
+      "event_start": "15:00",
+      "event_len_s": 244,
+      "window_s": 1444,
+      "alarms": 3,
+      "raw_alarms": 36,
+      "detected": true,
+      "delay_s": 55.0,
+      "first_alarm_level": "yellow",
+      "off_label": 2,
+      "off_label_per_hour": 4.99,
+      "off_label_by_param": {
+        "hr": 2
+      },
+      "suppressions": {
+        "transient": 19
+      },
+      "alert_log": [
+        {
+          "time": "-9:25",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "time": "0:55",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 74.9 (> 60.0) (60초 지속)"
+        },
+        {
+          "time": "7:43",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 2213,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 208,
+      "window_s": 1408,
+      "alarms": 0,
+      "raw_alarms": 46,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 0,
+      "off_label_per_hour": 0.0,
+      "off_label_by_param": {},
+      "suppressions": {
+        "transient": 17,
+        "sensor_fault": 1,
+        "artifact": 1,
+        "flush": 2
+      },
+      "alert_log": []
+    },
+    {
+      "caseid": 5118,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 263,
+      "window_s": 1463,
+      "alarms": 3,
+      "raw_alarms": 25,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 3,
+      "off_label_per_hour": 7.38,
+      "off_label_by_param": {
+        "bt": 1,
+        "map": 2
+      },
+      "suppressions": {
+        "transient": 5,
+        "sensor_fault": 4
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.2 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-3:46",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 60.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "time": "-1:36",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 63.0 mmHg (< 65.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 2409,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 165,
+      "window_s": 1365,
+      "alarms": 8,
+      "raw_alarms": 23,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 8,
+      "off_label_per_hour": 21.1,
+      "off_label_by_param": {
+        "hr": 2,
+        "bis": 1,
+        "map": 5
+      },
+      "suppressions": {
+        "flush": 1,
+        "transient": 8,
+        "sensor_fault": 2,
+        "artifact": 1
+      },
+      "alert_log": [
+        {
+          "time": "-13:49",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 133.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-13:48",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 113.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "4:21",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 32.9 (< 40.0) (60초 지속)"
+        },
+        {
+          "time": "4:45",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 190.0 mmHg (> 130.0) (63초 지속)"
+        },
+        {
+          "time": "5:48",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "5:50",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "5:54",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "6:00",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 4794,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 708,
+      "window_s": 1908,
+      "alarms": 1,
+      "raw_alarms": 8,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 1,
+      "off_label_per_hour": 1.89,
+      "off_label_by_param": {
+        "bt": 1
+      },
+      "suppressions": {
+        "transient": 1,
+        "flush": 1,
+        "artifact": 2,
+        "sensor_fault": 2
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.3 °C (< 36.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 5217,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 224,
+      "window_s": 1424,
+      "alarms": 1,
+      "raw_alarms": 26,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 1,
+      "off_label_per_hour": 2.53,
+      "off_label_by_param": {
+        "map": 1
+      },
+      "suppressions": {
+        "sensor_fault": 5,
+        "transient": 8
+      },
+      "alert_log": [
+        {
+          "time": "2:10",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 41.0 mmHg (< 55.0)"
+        }
+      ]
+    },
+    {
+      "caseid": 4011,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 130,
+      "window_s": 1330,
+      "alarms": 1,
+      "raw_alarms": 14,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 1,
+      "off_label_per_hour": 2.71,
+      "off_label_by_param": {
+        "bt": 1
+      },
+      "suppressions": {
+        "transient": 3,
+        "sensor_fault": 7
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.3 °C (< 36.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 3222,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 280,
+      "window_s": 1480,
+      "alarms": 2,
+      "raw_alarms": 21,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 2,
+      "off_label_per_hour": 4.86,
+      "off_label_by_param": {
+        "bt": 1,
+        "map": 1
+      },
+      "suppressions": {
+        "transient": 9,
+        "sensor_fault": 2
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.7 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-11:35",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 64.0 mmHg (< 65.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 1944,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 121,
+      "window_s": 1321,
+      "alarms": 7,
+      "raw_alarms": 20,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 7,
+      "off_label_per_hour": 19.08,
+      "off_label_by_param": {
+        "hr": 7
+      },
+      "suppressions": {
+        "sensor_fault": 9,
+        "transient": 4,
+        "artifact": 2
+      },
+      "alert_log": [
+        {
+          "time": "-4:43",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 123.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-4:40",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 103.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:03",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 130.0 bpm (> 120.0)"
+        },
+        {
+          "time": "0:04",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 111.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "0:33",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 서맥: 0.0 bpm (< 40.0)"
+        },
+        {
+          "time": "1:39",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 서맥: 0.0 bpm (< 40.0)"
+        },
+        {
+          "time": "5:35",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 서맥: 0.0 bpm (< 40.0)"
+        }
+      ]
+    },
+    {
+      "caseid": 2357,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 249,
+      "window_s": 1449,
+      "alarms": 6,
+      "raw_alarms": 38,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 6,
+      "off_label_per_hour": 14.91,
+      "off_label_by_param": {
+        "hr": 4,
+        "bis": 2
+      },
+      "suppressions": {
+        "sensor_fault": 9,
+        "transient": 12,
+        "artifact": 6
+      },
+      "alert_log": [
+        {
+          "time": "-7:35",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 121.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-7:33",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 104.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "5:05",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 과진정: 29.4 (< 30.0)"
+        },
+        {
+          "time": "5:12",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 30.7 (< 40.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "5:24",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 126.0 bpm (> 120.0)"
+        },
+        {
+          "time": "5:25",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 112.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 1458,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 614,
+      "window_s": 1814,
+      "alarms": 32,
+      "raw_alarms": 66,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 32,
+      "off_label_per_hour": 63.51,
+      "off_label_by_param": {
+        "map": 9,
+        "hr": 23
+      },
+      "suppressions": {
+        "transient": 27,
+        "artifact": 8,
+        "sensor_fault": 1,
+        "flush": 1
+      },
+      "alert_log": [
+        {
+          "time": "-7:43",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 60.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "time": "-6:39",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "-6:37",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 122.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-6:35",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 117.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-6:31",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 132.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-6:16",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 154.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-5:59",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 115.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-5:25",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 58.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-2:49",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 125.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-2:37",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 109.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-2:29",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 128.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-2:25",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 104.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-2:11",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 126.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-2:09",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 108.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-1:57",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 122.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-0:29",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 141.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-0:23",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 119.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-0:21",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 133.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-0:15",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 110.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "4:24",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 53.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "4:40",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 56.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "4:40",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 121.0 bpm (> 120.0)"
+        },
+        {
+          "time": "4:44",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 110.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "4:48",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "4:50",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "4:52",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 52.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "5:16",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 124.0 bpm (> 120.0)"
+        },
+        {
+          "time": "5:22",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 120.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "5:26",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 58.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "8:16",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 124.0 bpm (> 120.0)"
+        },
+        {
+          "time": "8:20",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 118.0 bpm (> 100.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "8:22",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 121.0 bpm (> 120.0)"
+        }
+      ]
+    },
+    {
+      "caseid": 2393,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 137,
+      "window_s": 1337,
+      "alarms": 5,
+      "raw_alarms": 12,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 5,
+      "off_label_per_hour": 13.46,
+      "off_label_by_param": {
+        "map": 2,
+        "bt": 1,
+        "etco2": 1,
+        "hr": 1
+      },
+      "suppressions": {
+        "transient": 2,
+        "sensor_fault": 2,
+        "flush": 1
+      },
+      "alert_log": [
+        {
+          "time": "-14:51",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 36.0 mmHg (< 55.0)"
+        },
+        {
+          "time": "-14:27",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 61.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.1 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-13:20",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 29.0 mmHg (< 30.0) (60초 지속)"
+        },
+        {
+          "time": "0:33",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 143.0 bpm (> 120.0)"
+        }
+      ]
+    },
+    {
+      "caseid": 1392,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 125,
+      "window_s": 1325,
+      "alarms": 3,
+      "raw_alarms": 38,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 3,
+      "off_label_per_hour": 8.15,
+      "off_label_by_param": {
+        "bt": 1,
+        "hr": 2
+      },
+      "suppressions": {
+        "transient": 20,
+        "flush": 2,
+        "sensor_fault": 1
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.5 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-7:29",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "time": "3:31",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 47.0 bpm (< 50.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 3777,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 216,
+      "window_s": 1416,
+      "alarms": 3,
+      "raw_alarms": 53,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 3,
+      "off_label_per_hour": 7.63,
+      "off_label_by_param": {
+        "hr": 3
+      },
+      "suppressions": {
+        "transient": 25,
+        "sensor_fault": 2,
+        "artifact": 1
+      },
+      "alert_log": [
+        {
+          "time": "-13:26",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 103.0 bpm (> 100.0) (60초 지속)"
+        },
+        {
+          "time": "-9:02",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 103.0 bpm (> 100.0) (60초 지속)"
+        },
+        {
+          "time": "8:08",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 빈맥: 102.0 bpm (> 100.0) (60초 지속)"
+        }
+      ]
+    },
+    {
+      "caseid": 5285,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 537,
+      "window_s": 1737,
+      "alarms": 5,
+      "raw_alarms": 12,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 5,
+      "off_label_per_hour": 10.36,
+      "off_label_by_param": {
+        "bt": 1,
+        "hr": 4
+      },
+      "suppressions": {
+        "sensor_fault": 6,
+        "flush": 1,
+        "transient": 1,
+        "artifact": 1
+      },
+      "alert_log": [
+        {
+          "time": "-14:00",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 34.7 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "time": "-13:34",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 서맥: 39.0 bpm (< 40.0)"
+        },
+        {
+          "time": "-13:04",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 42.0 bpm (< 50.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "time": "-3:12",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 183.0 bpm (> 120.0)"
+        },
+        {
+          "time": "-2:41",
+          "level": "red",
+          "parameter": "hr",
+          "message": "HR 심각 빈맥: 126.0 bpm (> 120.0)"
+        }
+      ]
+    },
+    {
+      "caseid": 830,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 130,
+      "window_s": 1330,
+      "alarms": 0,
+      "raw_alarms": 5,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 0,
+      "off_label_per_hour": 0.0,
+      "off_label_by_param": {},
+      "suppressions": {
+        "sensor_fault": 5,
+        "transient": 4
+      },
+      "alert_log": []
+    },
+    {
+      "caseid": 1144,
+      "category": "sensor_noise",
+      "event_start": "15:00",
+      "event_len_s": 388,
+      "window_s": 1588,
+      "alarms": 0,
+      "raw_alarms": 32,
+      "sensor_flagged": true,
+      "sensor_delay_s": 0.0,
+      "bis_alarms_during_noise": 0,
+      "classified_ok": true,
+      "off_label": 0,
+      "off_label_per_hour": 0.0,
+      "off_label_by_param": {},
+      "suppressions": {
+        "sensor_fault": 2,
+        "transient": 15,
+        "artifact": 1
+      },
+      "alert_log": []
+    }
+  ],
+  "notes": [
+    "빨강↔노랑 반복: 빨강은 지속 조건 없이 즉시 울리고, 값이 조금만 내려와도 '위험 단계에서 호전' 노랑 경보가 새로 나간다. 이 유형 경보가 68건 (map 30, hr 28, bis 10), 가장 많은 케이스 5538에서 20건. HR 120 근처를 오가는 빈맥에서 특히 많다 → 빨강 해제에도 히스테리시스(예: 110 아래로 30초) 필요",
+    "BIS 탐지 지연 2분 초과 2건 (4040 3:23, 6254 3:04): BIS가 60 위에 머무는 중에 1~6초만 60 아래로 내려가도 1분 지속 타이머가 처음부터 다시 시작된다 (예: 4040은 34초째 1초, 91초·142초째 6초 하강으로 세 번 초기화, 그동안 SQI는 정상) → 짧은 하강은 무시하는 유예(예: 10초) 또는 누적 시간(최근 2분 중 60초) 방식 검토",
+    "센서 잡음 분류 100%는 라벨(SQI<50 2분)과 에이전트 규칙(SQI<50)이 같은 기준이라 당연한 결과에 가깝다. 의미 있는 수치는 '잡음 중 BIS 생리 경보 0건'(잡음을 각성/과진정으로 오인하지 않음) 쪽이다",
+    "케이스 수가 적다 (유형별 저혈압 4건, BIS 이탈 6건, 센서 잡음 16건). 비율은 참고값이며 신뢰구간이 넓다",
+    "라벨은 수치 규칙으로 자동 생성했고 임상의가 검토하지 않았다. 라벨 외 경보 중 일부는 실제 이상(저체온·서맥 등)일 수 있다",
+    "케이스마다 방 1개로 재생했다. 4개 방 동시 운영 시의 우선순위 판단은 이 평가에 포함되지 않는다 (`results/benchmark.md` 참고)",
+    "같은 케이스 집합에서 기준값을 조정하지 않았다 (시연 케이스로 정한 설정 그대로)"
+  ]
+}

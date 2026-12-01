@@ -1,0 +1,1845 @@
+{
+  "generated_at": "2026-12-01 13:28",
+  "ticks": 960,
+  "cases": {
+    "OR-1": 2421,
+    "OR-2": 3763,
+    "OR-3": 2680,
+    "OR-4": 3680
+  },
+  "events": [
+    {
+      "id": "or3_hypotension",
+      "room": 3,
+      "parameter": "map",
+      "kind": "low",
+      "onset": 266,
+      "end": 679,
+      "label": "OR-3 저혈압 (MAP<65, 60초 이상)"
+    },
+    {
+      "id": "or3_severe",
+      "room": 3,
+      "parameter": "map",
+      "kind": "red",
+      "onset": 410,
+      "end": 679,
+      "label": "OR-3 심각 저혈압 (MAP<55)"
+    },
+    {
+      "id": "or4_bis",
+      "room": 4,
+      "parameter": "bis",
+      "kind": "high",
+      "onset": 526,
+      "end": 654,
+      "label": "OR-4 각성 위험 (BIS>60, 60초 이상)"
+    }
+  ],
+  "raw": {
+    "alarms": 65,
+    "by_parameter": {
+      "bis": 35,
+      "bt": 3,
+      "etco2": 13,
+      "hr": 5,
+      "map": 9
+    },
+    "by_room": {
+      "OR-1": 4,
+      "OR-2": 4,
+      "OR-3": 38,
+      "OR-4": 19
+    }
+  },
+  "conditions": [
+    {
+      "condition": "full",
+      "label": "전체 시스템",
+      "alarms": 16,
+      "red": 3,
+      "sensor_alerts": 1,
+      "reduction_vs_raw_pct": 75.4,
+      "alarms_by_parameter": {
+        "bis": 3,
+        "bt": 3,
+        "hr": 3,
+        "map": 7
+      },
+      "alarms_by_room": {
+        "OR-1": 1,
+        "OR-2": 0,
+        "OR-3": 9,
+        "OR-4": 6
+      },
+      "detection": {
+        "or3_hypotension": {
+          "detected": true,
+          "alarm_t": 326.0,
+          "delay_s": 60.0
+        },
+        "or3_severe": {
+          "detected": true,
+          "alarm_t": 410.0,
+          "delay_s": 0.0
+        },
+        "or4_bis": {
+          "detected": true,
+          "alarm_t": 586.0,
+          "delay_s": 60.0
+        }
+      },
+      "leader_during_event_pct": {
+        "or3_hypotension": {
+          "first": 91.8,
+          "top2": 100.0
+        },
+        "or4_bis": {
+          "first": 0.0,
+          "top2": 53.1
+        }
+      },
+      "leader_time_pct": {
+        "OR-1": 9.8,
+        "OR-2": 0.0,
+        "OR-3": 44.3,
+        "OR-4": 39.7,
+        "없음": 6.2
+      },
+      "suppressions_by_kind": {
+        "flush": 3,
+        "sensor_fault": 1,
+        "transient": 27
+      },
+      "max_level": {
+        "OR-1": "yellow",
+        "OR-2": "green",
+        "OR-3": "red",
+        "OR-4": "red"
+      },
+      "tick_ms_mean": 0.828,
+      "tick_ms_p95": 1.048,
+      "alert_log": [
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.3 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.1 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 125.0 mmHg (> 110.0) (60초 지속)"
+        },
+        {
+          "t": 103.0,
+          "time": "1:43",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.8 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 286.0,
+          "time": "4:46",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 326.0,
+          "time": "5:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 58.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "t": 410.0,
+          "time": "6:50",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 412.0,
+          "time": "6:52",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 432.0,
+          "time": "7:12",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 446.0,
+          "time": "7:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 586.0,
+          "time": "9:46",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 62.7 (> 60.0, EEG β파 상승 동반(16.2%→27.9%)) (60초 지속)"
+        },
+        {
+          "t": 614.0,
+          "time": "10:14",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 716.0,
+          "time": "11:56",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 66.7 (> 60.0, EEG β파 상승 동반(16.8%→46.0%)) (60초 지속)"
+        },
+        {
+          "t": 915.0,
+          "time": "15:15",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 48.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 920.0,
+          "time": "15:20",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 116.0 mmHg (> 110.0) (60초 지속)"
+        },
+        {
+          "t": 956.0,
+          "time": "15:56",
+          "room": "OR-4",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 72.9 (> 60.0, EEG β파 상승 동반(16.8%→40.7%)) — 목표 범위 이탈 5분 이상 지속"
+        }
+      ]
+    },
+    {
+      "condition": "duration_only",
+      "label": "지속시간 규칙만 (잡음·센서 판별 끔)",
+      "alarms": 27,
+      "red": 9,
+      "sensor_alerts": 2,
+      "reduction_vs_raw_pct": 58.5,
+      "alarms_by_parameter": {
+        "bis": 4,
+        "bt": 3,
+        "hr": 3,
+        "map": 17
+      },
+      "alarms_by_room": {
+        "OR-1": 5,
+        "OR-2": 1,
+        "OR-3": 15,
+        "OR-4": 6
+      },
+      "detection": {
+        "or3_hypotension": {
+          "detected": true,
+          "alarm_t": 326.0,
+          "delay_s": 60.0
+        },
+        "or3_severe": {
+          "detected": true,
+          "alarm_t": 410.0,
+          "delay_s": 0.0
+        },
+        "or4_bis": {
+          "detected": true,
+          "alarm_t": 586.0,
+          "delay_s": 60.0
+        }
+      },
+      "leader_during_event_pct": {
+        "or3_hypotension": {
+          "first": 91.8,
+          "top2": 100.0
+        },
+        "or4_bis": {
+          "first": 0.0,
+          "top2": 53.1
+        }
+      },
+      "leader_time_pct": {
+        "OR-1": 11.5,
+        "OR-2": 0.0,
+        "OR-3": 45.9,
+        "OR-4": 36.4,
+        "없음": 6.2
+      },
+      "suppressions_by_kind": {
+        "sensor_fault": 2,
+        "transient": 27
+      },
+      "max_level": {
+        "OR-1": "red",
+        "OR-2": "red",
+        "OR-3": "red",
+        "OR-4": "red"
+      },
+      "tick_ms_mean": 0.876,
+      "tick_ms_p95": 1.167,
+      "alert_log": [
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.3 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.1 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 125.0 mmHg (> 110.0) (60초 지속)"
+        },
+        {
+          "t": 103.0,
+          "time": "1:43",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.8 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 156.0,
+          "time": "2:36",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 138.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 158.0,
+          "time": "2:38",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 124.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 164.0,
+          "time": "2:44",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 150.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 176.0,
+          "time": "2:56",
+          "room": "OR-1",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 160.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 178.0,
+          "time": "2:58",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 127.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 186.0,
+          "time": "3:06",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 126.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 198.0,
+          "time": "3:18",
+          "room": "OR-1",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 237.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 202.0,
+          "time": "3:22",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 138.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 206.0,
+          "time": "3:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 115.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 218.0,
+          "time": "3:38",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 117.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 286.0,
+          "time": "4:46",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 326.0,
+          "time": "5:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 58.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "t": 410.0,
+          "time": "6:50",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 412.0,
+          "time": "6:52",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 432.0,
+          "time": "7:12",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 434.0,
+          "time": "7:14",
+          "room": "OR-2",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 극저하 (뇌파 억제): 0.0 (, δ=21.9%)"
+        },
+        {
+          "t": 446.0,
+          "time": "7:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 586.0,
+          "time": "9:46",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 62.7 (> 60.0, EEG β파 상승 동반(16.2%→27.9%)) (60초 지속)"
+        },
+        {
+          "t": 614.0,
+          "time": "10:14",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 716.0,
+          "time": "11:56",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 66.7 (> 60.0, EEG β파 상승 동반(16.8%→46.0%)) (60초 지속)"
+        },
+        {
+          "t": 915.0,
+          "time": "15:15",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 48.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 920.0,
+          "time": "15:20",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 116.0 mmHg (> 110.0) (60초 지속)"
+        },
+        {
+          "t": 956.0,
+          "time": "15:56",
+          "room": "OR-4",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 72.9 (> 60.0, EEG β파 상승 동반(16.8%→40.7%)) — 목표 범위 이탈 5분 이상 지속"
+        }
+      ]
+    },
+    {
+      "condition": "no_noise_filter",
+      "label": "전체 − 순간 잡음 필터",
+      "alarms": 16,
+      "red": 3,
+      "sensor_alerts": 1,
+      "reduction_vs_raw_pct": 75.4,
+      "alarms_by_parameter": {
+        "bis": 3,
+        "bt": 3,
+        "hr": 3,
+        "map": 7
+      },
+      "alarms_by_room": {
+        "OR-1": 1,
+        "OR-2": 0,
+        "OR-3": 9,
+        "OR-4": 6
+      },
+      "detection": {
+        "or3_hypotension": {
+          "detected": true,
+          "alarm_t": 326.0,
+          "delay_s": 60.0
+        },
+        "or3_severe": {
+          "detected": true,
+          "alarm_t": 410.0,
+          "delay_s": 0.0
+        },
+        "or4_bis": {
+          "detected": true,
+          "alarm_t": 586.0,
+          "delay_s": 60.0
+        }
+      },
+      "leader_during_event_pct": {
+        "or3_hypotension": {
+          "first": 91.8,
+          "top2": 100.0
+        },
+        "or4_bis": {
+          "first": 0.0,
+          "top2": 53.1
+        }
+      },
+      "leader_time_pct": {
+        "OR-1": 9.8,
+        "OR-2": 0.0,
+        "OR-3": 44.3,
+        "OR-4": 39.7,
+        "없음": 6.2
+      },
+      "suppressions_by_kind": {
+        "flush": 5,
+        "sensor_fault": 1,
+        "transient": 26
+      },
+      "max_level": {
+        "OR-1": "yellow",
+        "OR-2": "green",
+        "OR-3": "red",
+        "OR-4": "red"
+      },
+      "tick_ms_mean": 0.945,
+      "tick_ms_p95": 1.087,
+      "alert_log": [
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.3 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.1 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 125.0 mmHg (> 110.0) (60초 지속)"
+        },
+        {
+          "t": 103.0,
+          "time": "1:43",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.8 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 286.0,
+          "time": "4:46",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 326.0,
+          "time": "5:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 58.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "t": 410.0,
+          "time": "6:50",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 412.0,
+          "time": "6:52",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 432.0,
+          "time": "7:12",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 446.0,
+          "time": "7:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 586.0,
+          "time": "9:46",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 62.7 (> 60.0, EEG β파 상승 동반(16.2%→27.9%)) (60초 지속)"
+        },
+        {
+          "t": 614.0,
+          "time": "10:14",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 716.0,
+          "time": "11:56",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 66.7 (> 60.0, EEG β파 상승 동반(16.8%→46.0%)) (60초 지속)"
+        },
+        {
+          "t": 915.0,
+          "time": "15:15",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 48.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 920.0,
+          "time": "15:20",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 116.0 mmHg (> 110.0) (60초 지속)"
+        },
+        {
+          "t": 956.0,
+          "time": "15:56",
+          "room": "OR-4",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 72.9 (> 60.0, EEG β파 상승 동반(16.8%→40.7%)) — 목표 범위 이탈 5분 이상 지속"
+        }
+      ]
+    },
+    {
+      "condition": "no_sensor_check",
+      "label": "전체 − SQI 센서 판별",
+      "alarms": 17,
+      "red": 4,
+      "sensor_alerts": 2,
+      "reduction_vs_raw_pct": 73.8,
+      "alarms_by_parameter": {
+        "bis": 4,
+        "bt": 3,
+        "hr": 3,
+        "map": 7
+      },
+      "alarms_by_room": {
+        "OR-1": 1,
+        "OR-2": 1,
+        "OR-3": 9,
+        "OR-4": 6
+      },
+      "detection": {
+        "or3_hypotension": {
+          "detected": true,
+          "alarm_t": 326.0,
+          "delay_s": 60.0
+        },
+        "or3_severe": {
+          "detected": true,
+          "alarm_t": 410.0,
+          "delay_s": 0.0
+        },
+        "or4_bis": {
+          "detected": true,
+          "alarm_t": 586.0,
+          "delay_s": 60.0
+        }
+      },
+      "leader_during_event_pct": {
+        "or3_hypotension": {
+          "first": 91.8,
+          "top2": 100.0
+        },
+        "or4_bis": {
+          "first": 0.0,
+          "top2": 53.1
+        }
+      },
+      "leader_time_pct": {
+        "OR-1": 9.8,
+        "OR-2": 0.0,
+        "OR-3": 44.3,
+        "OR-4": 39.7,
+        "없음": 6.2
+      },
+      "suppressions_by_kind": {
+        "flush": 3,
+        "sensor_fault": 2,
+        "transient": 28
+      },
+      "max_level": {
+        "OR-1": "yellow",
+        "OR-2": "red",
+        "OR-3": "red",
+        "OR-4": "red"
+      },
+      "tick_ms_mean": 0.934,
+      "tick_ms_p95": 1.353,
+      "alert_log": [
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.3 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.1 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 125.0 mmHg (> 110.0) (60초 지속)"
+        },
+        {
+          "t": 103.0,
+          "time": "1:43",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.8 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 286.0,
+          "time": "4:46",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 326.0,
+          "time": "5:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 58.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "t": 410.0,
+          "time": "6:50",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 412.0,
+          "time": "6:52",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 432.0,
+          "time": "7:12",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 434.0,
+          "time": "7:14",
+          "room": "OR-2",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 위험 극저하 (뇌파 억제): 0.0 (, δ=21.9%)"
+        },
+        {
+          "t": 446.0,
+          "time": "7:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 586.0,
+          "time": "9:46",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 62.7 (> 60.0, EEG β파 상승 동반(16.2%→27.9%)) (60초 지속)"
+        },
+        {
+          "t": 614.0,
+          "time": "10:14",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 716.0,
+          "time": "11:56",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 66.7 (> 60.0, EEG β파 상승 동반(16.8%→46.0%)) (60초 지속)"
+        },
+        {
+          "t": 915.0,
+          "time": "15:15",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 48.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 920.0,
+          "time": "15:20",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 116.0 mmHg (> 110.0) (60초 지속)"
+        },
+        {
+          "t": 956.0,
+          "time": "15:56",
+          "room": "OR-4",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 72.9 (> 60.0, EEG β파 상승 동반(16.8%→40.7%)) — 목표 범위 이탈 5분 이상 지속"
+        }
+      ]
+    },
+    {
+      "condition": "no_flush_delay",
+      "label": "전체 − MAP 상승 빨강 60초 지연",
+      "alarms": 23,
+      "red": 7,
+      "sensor_alerts": 1,
+      "reduction_vs_raw_pct": 64.6,
+      "alarms_by_parameter": {
+        "bis": 3,
+        "bt": 3,
+        "hr": 3,
+        "map": 14
+      },
+      "alarms_by_room": {
+        "OR-1": 4,
+        "OR-2": 0,
+        "OR-3": 13,
+        "OR-4": 6
+      },
+      "detection": {
+        "or3_hypotension": {
+          "detected": true,
+          "alarm_t": 326.0,
+          "delay_s": 60.0
+        },
+        "or3_severe": {
+          "detected": true,
+          "alarm_t": 410.0,
+          "delay_s": 0.0
+        },
+        "or4_bis": {
+          "detected": true,
+          "alarm_t": 586.0,
+          "delay_s": 60.0
+        }
+      },
+      "leader_during_event_pct": {
+        "or3_hypotension": {
+          "first": 91.8,
+          "top2": 100.0
+        },
+        "or4_bis": {
+          "first": 0.0,
+          "top2": 53.1
+        }
+      },
+      "leader_time_pct": {
+        "OR-1": 9.8,
+        "OR-2": 0.0,
+        "OR-3": 45.6,
+        "OR-4": 38.3,
+        "없음": 6.2
+      },
+      "suppressions_by_kind": {
+        "sensor_fault": 1,
+        "transient": 27
+      },
+      "max_level": {
+        "OR-1": "red",
+        "OR-2": "green",
+        "OR-3": "red",
+        "OR-4": "red"
+      },
+      "tick_ms_mean": 0.792,
+      "tick_ms_p95": 0.966,
+      "alert_log": [
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.3 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.1 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 60.0,
+          "time": "1:00",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 125.0 mmHg (> 110.0) (60초 지속)"
+        },
+        {
+          "t": 103.0,
+          "time": "1:43",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.8 °C (< 36.0) (60초 지속)"
+        },
+        {
+          "t": 169.0,
+          "time": "2:49",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 177.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 178.0,
+          "time": "2:58",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 127.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 183.0,
+          "time": "3:03",
+          "room": "OR-1",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 181.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 186.0,
+          "time": "3:06",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 126.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 205.0,
+          "time": "3:25",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 151.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 206.0,
+          "time": "3:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 115.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 217.0,
+          "time": "3:37",
+          "room": "OR-1",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 143.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 286.0,
+          "time": "4:46",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 326.0,
+          "time": "5:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 58.0 mmHg (< 65.0) (60초 지속)"
+        },
+        {
+          "t": 410.0,
+          "time": "6:50",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 412.0,
+          "time": "6:52",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 432.0,
+          "time": "7:12",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 446.0,
+          "time": "7:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 586.0,
+          "time": "9:46",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 62.7 (> 60.0, EEG β파 상승 동반(16.2%→27.9%)) (60초 지속)"
+        },
+        {
+          "t": 614.0,
+          "time": "10:14",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 716.0,
+          "time": "11:56",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 66.7 (> 60.0, EEG β파 상승 동반(16.8%→46.0%)) (60초 지속)"
+        },
+        {
+          "t": 915.0,
+          "time": "15:15",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 48.0 bpm (< 50.0) (60초 지속)"
+        },
+        {
+          "t": 920.0,
+          "time": "15:20",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 116.0 mmHg (> 110.0) (60초 지속)"
+        },
+        {
+          "t": 956.0,
+          "time": "15:56",
+          "room": "OR-4",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 72.9 (> 60.0, EEG β파 상승 동반(16.8%→40.7%)) — 목표 범위 이탈 5분 이상 지속"
+        }
+      ]
+    },
+    {
+      "condition": "no_persistence",
+      "label": "전체 − 1분 지속 규칙",
+      "alarms": 73,
+      "red": 7,
+      "sensor_alerts": 1,
+      "reduction_vs_raw_pct": -12.3,
+      "alarms_by_parameter": {
+        "bis": 36,
+        "bt": 3,
+        "etco2": 13,
+        "hr": 5,
+        "map": 16
+      },
+      "alarms_by_room": {
+        "OR-1": 5,
+        "OR-2": 4,
+        "OR-3": 44,
+        "OR-4": 20
+      },
+      "detection": {
+        "or3_hypotension": {
+          "detected": true,
+          "alarm_t": 152.0,
+          "delay_s": -114.0
+        },
+        "or3_severe": {
+          "detected": true,
+          "alarm_t": 410.0,
+          "delay_s": 0.0
+        },
+        "or4_bis": {
+          "detected": true,
+          "alarm_t": 526.0,
+          "delay_s": 0.0
+        }
+      },
+      "leader_during_event_pct": {
+        "or3_hypotension": {
+          "first": 100.0,
+          "top2": 100.0
+        },
+        "or4_bis": {
+          "first": 0.0,
+          "top2": 99.2
+        }
+      },
+      "leader_time_pct": {
+        "OR-1": 2.1,
+        "OR-2": 0.0,
+        "OR-3": 53.3,
+        "OR-4": 44.6,
+        "없음": 0.0
+      },
+      "suppressions_by_kind": {
+        "sensor_fault": 1
+      },
+      "max_level": {
+        "OR-1": "red",
+        "OR-2": "yellow",
+        "OR-3": "red",
+        "OR-4": "red"
+      },
+      "tick_ms_mean": 1.129,
+      "tick_ms_p95": 1.16,
+      "alert_log": [
+        {
+          "t": 0.0,
+          "time": "0:00",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.3 °C (< 36.0) (0초 지속)"
+        },
+        {
+          "t": 0.0,
+          "time": "0:00",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.1 °C (< 36.0) (0초 지속)"
+        },
+        {
+          "t": 0.0,
+          "time": "0:00",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 130.0 mmHg (> 110.0) (0초 지속)"
+        },
+        {
+          "t": 1.0,
+          "time": "0:01",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.3 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 10.0,
+          "time": "0:10",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.9 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 22.0,
+          "time": "0:22",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.0 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 38.0,
+          "time": "0:38",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 37.9 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 43.0,
+          "time": "0:43",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 38.5 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 43.0,
+          "time": "0:43",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bt",
+          "message": "체온 주의 저하: 35.9 °C (< 36.0) (0초 지속)"
+        },
+        {
+          "t": 53.0,
+          "time": "0:53",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.3 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 54.0,
+          "time": "0:54",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 27.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 58.0,
+          "time": "0:58",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.1 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 67.0,
+          "time": "1:07",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.7 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 104.0,
+          "time": "1:44",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 29.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 106.0,
+          "time": "1:46",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.1 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 147.0,
+          "time": "2:27",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 38.9 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 152.0,
+          "time": "2:32",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 64.0 mmHg (< 65.0) (0초 지속)"
+        },
+        {
+          "t": 159.0,
+          "time": "2:39",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.6 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 169.0,
+          "time": "2:49",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 177.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 178.0,
+          "time": "2:58",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 127.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 183.0,
+          "time": "3:03",
+          "room": "OR-1",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 181.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 186.0,
+          "time": "3:06",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 126.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 191.0,
+          "time": "3:11",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.9 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 205.0,
+          "time": "3:25",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 151.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 206.0,
+          "time": "3:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 115.0 mmHg (> 110.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 217.0,
+          "time": "3:37",
+          "room": "OR-1",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 상승: 143.0 mmHg (> 130.0)"
+        },
+        {
+          "t": 226.0,
+          "time": "3:46",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (0초 지속)"
+        },
+        {
+          "t": 226.0,
+          "time": "3:46",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.0 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 228.0,
+          "time": "3:48",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 37.7 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 233.0,
+          "time": "3:53",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.6 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 236.0,
+          "time": "3:56",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 38.3 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 244.0,
+          "time": "4:04",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 37.8 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 255.0,
+          "time": "4:15",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 38.8 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 266.0,
+          "time": "4:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 64.0 mmHg (< 65.0) (0초 지속)"
+        },
+        {
+          "t": 267.0,
+          "time": "4:27",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 38.6 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 280.0,
+          "time": "4:40",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.8 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 314.0,
+          "time": "5:14",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.9 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 321.0,
+          "time": "5:21",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.8 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 362.0,
+          "time": "6:02",
+          "room": "OR-1",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (0초 지속)"
+        },
+        {
+          "t": 399.0,
+          "time": "6:39",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.5 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 403.0,
+          "time": "6:43",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.9 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 406.0,
+          "time": "6:46",
+          "room": "OR-2",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 60.2 (> 60.0) (0초 지속)"
+        },
+        {
+          "t": 410.0,
+          "time": "6:50",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 412.0,
+          "time": "6:52",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 418.0,
+          "time": "6:58",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 38.5 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 432.0,
+          "time": "7:12",
+          "room": "OR-3",
+          "level": "red",
+          "parameter": "map",
+          "message": "MAP 심각 저하: 54.0 mmHg (< 55.0)"
+        },
+        {
+          "t": 446.0,
+          "time": "7:26",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 저하: 55.0 mmHg (< 65.0) (위험 단계에서 호전, 주의 범위 지속)"
+        },
+        {
+          "t": 463.0,
+          "time": "7:43",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 38.7 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 480.0,
+          "time": "8:00",
+          "room": "OR-2",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 62.1 (> 60.0) (0초 지속)"
+        },
+        {
+          "t": 501.0,
+          "time": "8:21",
+          "room": "OR-2",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 60.4 (> 60.0) (0초 지속)"
+        },
+        {
+          "t": 510.0,
+          "time": "8:30",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 48.0 bpm (< 50.0) (0초 지속)"
+        },
+        {
+          "t": 526.0,
+          "time": "8:46",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 61.0 (> 60.0) (0초 지속)"
+        },
+        {
+          "t": 538.0,
+          "time": "8:58",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 29.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 554.0,
+          "time": "9:14",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (0초 지속)"
+        },
+        {
+          "t": 560.0,
+          "time": "9:20",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 29.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 562.0,
+          "time": "9:22",
+          "room": "OR-2",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 60.1 (> 60.0) (0초 지속)"
+        },
+        {
+          "t": 588.0,
+          "time": "9:48",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.9 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 615.0,
+          "time": "10:15",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 29.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 643.0,
+          "time": "10:43",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 29.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 654.0,
+          "time": "10:54",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.6 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 656.0,
+          "time": "10:56",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 61.2 (> 60.0, EEG β파 상승 동반(16.8%→51.1%)) (0초 지속)"
+        },
+        {
+          "t": 673.0,
+          "time": "11:13",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 26.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 695.0,
+          "time": "11:35",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 29.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 719.0,
+          "time": "11:59",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "bis",
+          "message": "BIS 주의 과진정: 39.8 (< 40.0) (0초 지속)"
+        },
+        {
+          "t": 745.0,
+          "time": "12:25",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 19.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 779.0,
+          "time": "12:59",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 14.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 822.0,
+          "time": "13:42",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 111.0 mmHg (> 110.0) (0초 지속)"
+        },
+        {
+          "t": 851.0,
+          "time": "14:11",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 26.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 855.0,
+          "time": "14:15",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "hr",
+          "message": "HR 주의 서맥: 49.0 bpm (< 50.0) (0초 지속)"
+        },
+        {
+          "t": 860.0,
+          "time": "14:20",
+          "room": "OR-4",
+          "level": "yellow",
+          "parameter": "map",
+          "message": "MAP 주의 상승: 111.0 mmHg (> 110.0) (0초 지속)"
+        },
+        {
+          "t": 881.0,
+          "time": "14:41",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 29.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 916.0,
+          "time": "15:16",
+          "room": "OR-3",
+          "level": "yellow",
+          "parameter": "etco2",
+          "message": "EtCO₂ 주의 저하: 13.0 mmHg (< 30.0) (0초 지속)"
+        },
+        {
+          "t": 956.0,
+          "time": "15:56",
+          "room": "OR-4",
+          "level": "red",
+          "parameter": "bis",
+          "message": "BIS 주의 각성 위험: 72.9 (> 60.0, EEG β파 상승 동반(16.8%→40.7%)) — 목표 범위 이탈 5분 이상 지속"
+        }
+      ]
+    }
+  ],
+  "peak_memory_mb": 191.18359375
+}
