@@ -5,7 +5,6 @@
 """
 import asyncio
 import os
-import resource
 import sys
 
 import config
@@ -18,6 +17,45 @@ from core.event_bus import EventBus
 from data.real_replayer import RealCaseReplayer
 
 ROOM = {1: "OR-1", 2: "OR-2", 3: "OR-3", 4: "OR-4"}
+
+
+def peak_memory_mb():
+    """이 프로세스의 최대 메모리(MB). 측정할 수 없으면 None.
+
+    - Linux: resource.ru_maxrss (KB 단위)  ← Render 서버·CI와 같은 환경
+    - macOS: resource.ru_maxrss (바이트 단위)
+    - Windows: resource 모듈이 없어 psapi의 PeakWorkingSetSize 사용
+    """
+    try:
+        import resource
+    except ImportError:
+        resource = None
+    if resource is not None:
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return rss / (1024 * 1024) if sys.platform == "darwin" else rss / 1024
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                        ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                        ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                        ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+
+        get_current = ctypes.windll.kernel32.GetCurrentProcess
+        get_current.restype = wintypes.HANDLE
+        get_info = ctypes.windll.psapi.GetProcessMemoryInfo
+        get_info.argtypes = [wintypes.HANDLE, ctypes.POINTER(PROCESS_MEMORY_COUNTERS), wintypes.DWORD]
+        get_info.restype = wintypes.BOOL
+        counters = PROCESS_MEMORY_COUNTERS()
+        counters.cb = ctypes.sizeof(counters)
+        if not get_info(get_current(), ctypes.byref(counters), counters.cb):
+            return None
+        return counters.PeakWorkingSetSize / (1024 * 1024)
+    except Exception:  # 측정 실패 시 메모리 조건만 건너뜀 (다른 검사는 그대로)
+        return None
 
 
 def mmss(t):
@@ -91,11 +129,15 @@ async def main():
     for r in ROOM:
         m = mons[r]
         print(f"  {ROOM[r]}: 최고 {max_level[r]:6s}  순간 잡음 기각 {m.suppressed_artifacts}건, 1분 전 회복 {m.suppressed_transients}건")
-    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
-    print(f"\n최대 메모리 사용량: {rss:.0f} MB (Render 무료 512MB)")
+    rss = peak_memory_mb()
+    if rss is None:
+        print("\n최대 메모리 사용량: 이 OS에서는 측정 불가 (메모리 조건은 Linux에서 확인)")
+    else:
+        print(f"\n최대 메모리 사용량: {rss:.0f} MB (Render 무료 512MB)")
 
     # 1) 반드시 통과해야 하는 것 (데이터·배포 조건)
-    assert rss < 400, f"메모리 {rss:.0f}MB: 512MB 서버에 여유가 부족함"
+    if rss is not None:
+        assert rss < 400, f"메모리 {rss:.0f}MB: 512MB 서버에 여유가 부족함"
     assert max_level[3] == "red", "OR-3 저혈압(MAP 55 미만)이 빨강까지 가야 함"
     assert max_level[2] != "red", "OR-2 BIS 0(센서 문제)이 빨강 경보로 가면 안 됨"
     for r in (1, 3):   # 동맥관 플러싱(MAP 140~237, 20~50초)으로 '상승' 빨강이 나면 안 됨

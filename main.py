@@ -370,7 +370,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="AI-Addict Multi-Agent Anesthesia Monitoring System",
-    description="다중 수술실 마취 안전감시 및 지능형 자율보조 플랫폼 API",
+    description="다중 수술실 마취 안전감시 플랫폼 API (투약은 제안만, 전문의 승인 시에만 반영)",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -494,7 +494,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
 
 @app.post("/api/approve/{suggestion_id}")
 async def approve_suggestion(suggestion_id: str) -> JSONResponse:
-    """전문의가 특정 AI 투약 조절 제안을 승인합니다."""
+    """전문의가 특정 투약 조정 제안(규칙 기반)을 승인합니다."""
     if supervisor is None:
         return JSONResponse(
             status_code=503,
@@ -527,7 +527,7 @@ async def approve_suggestion(suggestion_id: str) -> JSONResponse:
 
 @app.post("/api/reject/{suggestion_id}")
 async def reject_suggestion(suggestion_id: str) -> JSONResponse:
-    """전문의가 특정 AI 투약 조절 제안을 거절(반려)합니다."""
+    """전문의가 특정 투약 조정 제안(규칙 기반)을 거절(반려)합니다."""
     if supervisor is None:
         return JSONResponse(
             status_code=503,

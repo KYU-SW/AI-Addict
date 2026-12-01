@@ -14,3 +14,14 @@ env/
 .idea/
 *.log
 cases/
+
+# 데이터 준비 중간 결과·생성물 (D-06, D-10)
+data/work/
+replay/viewer.html
+
+# 평가용 다운로드 캐시 (evaluation/run_holdout.py)
+eval_cache/
+
+# 비밀값
+.env.*
+!.env.example

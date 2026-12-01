@@ -117,10 +117,15 @@
       },
       // 활성 경보 목록 (Map: alertId -> alertObject)
       activeAlerts: new Map(),
-      // TCI 약물 목표치
+      // TCI 약물 '승인된 목표' (감독 에이전트 RoomStatus 값, 전문의 승인 시에만 바뀜)
       drugTargets: {
         propofol_ce: 3.0,
         remifentanil_ce: 3.0,
+      },
+      // TCI 약물 '기록 농도' (VitalDB 수술 기록의 펌프 값, 매초 바뀜)
+      drugRecorded: {
+        propofol: null,
+        remifentanil: null,
       },
       // Chart.js 인스턴스
       charts: {
@@ -447,6 +452,25 @@
   }
 
   /**
+   * TCI '승인된 목표(에이전트)' 칸 갱신. null/undefined인 약물은 그대로 둠.
+   * 기록 농도(VitalDB)는 renderRoomVitals에서 따로 갱신하므로 여기서 덮어쓰지 않음.
+   */
+  function setDrugTargets(roomId, propofol, remifentanil) {
+    const room = state.rooms[roomId];
+    if (!room) return;
+    if (propofol != null) {
+      room.drugTargets.propofol_ce = Number(propofol);
+      const el = document.getElementById(`val-${roomId}-propofol`);
+      if (el) el.textContent = Number(propofol).toFixed(1);
+    }
+    if (remifentanil != null) {
+      room.drugTargets.remifentanil_ce = Number(remifentanil);
+      const el = document.getElementById(`val-${roomId}-remifentanil`);
+      if (el) el.textContent = Number(remifentanil).toFixed(1);
+    }
+  }
+
+  /**
    * 수술실 타일의 바이탈 수치 및 스타일 갱신
    * @param {number} roomId 
    * @param {Object} vitals 
@@ -519,19 +543,16 @@
     // 2-B. 뇌파 3대역(δ·α·β) 비율 바 업데이트 (교수님 요구사항 D-05)
     renderEegBands(roomId, vitals);
 
-    // 3. TCI 약물 목표치 업데이트 (ppf_ct / ppf_ce / propofol_ce 모두 호환)
-    const ppfVal = vitals.ppf_ct ?? vitals.ppf_ce ?? vitals.propofol_ce;
-    if (ppfVal != null) {
-      room.drugTargets.propofol_ce = ppfVal;
-      const el = document.getElementById(`val-${roomId}-propofol`);
-      if (el) el.textContent = Number(ppfVal).toFixed(1);
-    }
-    const rftnVal = vitals.rftn_ct ?? vitals.rftn_ce ?? vitals.remifentanil_ce;
-    if (rftnVal != null) {
-      room.drugTargets.remifentanil_ce = rftnVal;
-      const el = document.getElementById(`val-${roomId}-remifentanil`);
-      if (el) el.textContent = Number(rftnVal).toFixed(1);
-    }
+    // 3. TCI '기록 농도(VitalDB)' 칸 업데이트 (CT 우선, 없으면 CE)
+    //    '승인된 목표(에이전트)' 칸은 여기서 바꾸지 않음 → priority_update / room_status / 승인 시에만 갱신
+    const ppfVal = vitals.ppf_ct ?? vitals.ppf_ce;
+    const rftnVal = vitals.rftn_ct ?? vitals.rftn_ce;
+    room.drugRecorded.propofol = ppfVal ?? null;
+    room.drugRecorded.remifentanil = rftnVal ?? null;
+    const recPpfEl = document.getElementById(`rec-${roomId}-propofol`);
+    if (recPpfEl) recPpfEl.textContent = ppfVal != null ? Number(ppfVal).toFixed(1) : '--';
+    const recRftnEl = document.getElementById(`rec-${roomId}-remifentanil`);
+    if (recRftnEl) recRftnEl.textContent = rftnVal != null ? Number(rftnVal).toFixed(1) : '--';
 
     // 4. 스파크라인 차트 데이터 추가
     if (vitals.map != null) updateSparkline(roomId, 'map', vitals.map);
@@ -962,7 +983,7 @@
     playAlarmSound('info');
     const drugName = suggestion.drug_type === 'propofol' ? '프로포폴' : '레미펜타닐';
     const actionName = suggestion.action === 'increase' ? '증량' : '감량';
-    showToast(`[OR ${suggestion.room_id}] AI ${drugName} ${actionName} 제안 도착`, 'info');
+    showToast(`[OR ${suggestion.room_id}] ${drugName} ${actionName} 제안 도착 (규칙 기반, 승인 필요)`, 'info');
   }
 
   /**
@@ -1061,13 +1082,9 @@
       const room = state.rooms[sug.room_id];
       if (room) {
         if (sug.drug_type === 'propofol') {
-          room.drugTargets.propofol_ce = sug.suggested_value;
-          const el = document.getElementById(`val-${sug.room_id}-propofol`);
-          if (el) el.textContent = sug.suggested_value.toFixed(1);
+          setDrugTargets(sug.room_id, sug.suggested_value, null);
         } else {
-          room.drugTargets.remifentanil_ce = sug.suggested_value;
-          const el = document.getElementById(`val-${sug.room_id}-remifentanil`);
-          if (el) el.textContent = sug.suggested_value.toFixed(1);
+          setDrugTargets(sug.room_id, null, sug.suggested_value);
         }
       }
 
@@ -1368,13 +1385,14 @@
         if (el) el.textContent = '--';
       });
 
+      room.drugRecorded.propofol = null;
+      room.drugRecorded.remifentanil = null;
+      ['propofol', 'remifentanil'].forEach((drug) => {
+        const recEl = document.getElementById(`rec-${r}-${drug}`);
+        if (recEl) recEl.textContent = '--';
+      });
       if (isFullReset) {
-        room.drugTargets.propofol_ce = 3.0;
-        room.drugTargets.remifentanil_ce = 3.0;
-        const pEl = document.getElementById(`val-${r}-propofol`);
-        if (pEl) pEl.textContent = '3.0';
-        const rEl = document.getElementById(`val-${r}-remifentanil`);
-        if (rEl) rEl.textContent = '3.0';
+        setDrugTargets(r, 3.0, 3.0);
       }
 
       ['map', 'hr', 'spo2'].forEach((param) => {
@@ -1566,7 +1584,7 @@
           <td>${spo2Str}</td>
           <td>${bisStr}</td>
           <td>${room.activeAlerts.size}건 활성</td>
-          <td>Ce P:${room.drugTargets.propofol_ce} / R:${room.drugTargets.remifentanil_ce}</td>
+          <td>프로포폴 ${Number(room.drugTargets.propofol_ce).toFixed(1)} / 레미펜타닐 ${Number(room.drugTargets.remifentanil_ce).toFixed(1)}</td>
           <td>순위 ${room.priorityRank}위 (${room.priorityScore.toFixed(1)}점)</td>
         </tr>
       `;
@@ -1982,6 +2000,10 @@
 
       // 5. 우선순위 순위 갱신 (Priority Update)
       case 'priority_update': {
+        // 감독 에이전트의 방 상태(RoomStatus)에 담긴 승인된 목표 농도를 화면에 반영
+        if (data && Array.isArray(data.rooms)) {
+          data.rooms.forEach((r) => setDrugTargets(r.room_id, r.propofol_ce, r.remifentanil_ce));
+        }
         if (data && data.rankings) {
           updatePriorityRankings(data.rankings);
         } else if (data && Array.isArray(data.rooms)) {
@@ -2023,8 +2045,7 @@
         const roomId = data.room_id;
         if (roomId && state.rooms[roomId]) {
           const room = state.rooms[roomId];
-          if (data.propofol_ce != null) room.drugTargets.propofol_ce = data.propofol_ce;
-          if (data.remifentanil_ce != null) room.drugTargets.remifentanil_ce = data.remifentanil_ce;
+          setDrugTargets(roomId, data.propofol_ce, data.remifentanil_ce);
           if (data.vitals) renderRoomVitals(roomId, data.vitals, data.alert_level || 'green');
         }
         break;

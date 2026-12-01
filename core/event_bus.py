@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import asyncio
+import collections
 import logging
-from typing import Callable, Coroutine, Dict, List, Optional
+from typing import Callable, Coroutine, Deque, Dict, List, Optional
 
 from .enums import EventType
 from .models import Event
@@ -14,6 +14,17 @@ logger = logging.getLogger(__name__)
 # 콜백 타입: async def handler(event: Event) -> None
 Handler = Callable[[Event], Coroutine]
 
+# 히스토리 최대 보관 수 (config.EVENT_HISTORY_MAXLEN, 없으면 5000). 오래된 이벤트부터 버린다.
+DEFAULT_HISTORY_MAXLEN = 5000
+
+
+def _history_maxlen() -> int:
+    try:
+        import config  # 저장소 최상위 config.py
+        return int(getattr(config, "EVENT_HISTORY_MAXLEN", DEFAULT_HISTORY_MAXLEN))
+    except ImportError:
+        return DEFAULT_HISTORY_MAXLEN
+
 
 class EventBus:
     """
@@ -22,12 +33,15 @@ class EventBus:
     - subscribe(event_type, handler): 특정 이벤트 구독
     - subscribe_all(handler): 모든 이벤트 구독 (기록 에이전트용)
     - publish(event): 이벤트 발행 → 구독자에게 비동기 전달
+    - 히스토리는 최근 maxlen건만 보관 (장시간 실행 시 메모리 증가 방지)
     """
 
-    def __init__(self) -> None:
+    def __init__(self, history_maxlen: Optional[int] = None) -> None:
         self._subscribers: Dict[EventType, List[Handler]] = {}
         self._global_subscribers: List[Handler] = []
-        self._history: List[Event] = []
+        self._history: Deque[Event] = collections.deque(
+            maxlen=history_maxlen if history_maxlen is not None else _history_maxlen()
+        )
         self._ws_handlers: List[Callable] = []  # WebSocket 브로드캐스트용
 
     # ── 구독 ──────────────────────────────────────────────────
@@ -85,8 +99,8 @@ class EventBus:
         room_id: Optional[int] = None,
         limit: int = 100,
     ) -> List[Event]:
-        """이벤트 히스토리 필터링 조회."""
-        result = self._history
+        """이벤트 히스토리 필터링 조회 (보관 중인 최근 이벤트 안에서)."""
+        result: List[Event] = list(self._history)
         if event_type is not None:
             result = [e for e in result if e.type == event_type]
         if room_id is not None:

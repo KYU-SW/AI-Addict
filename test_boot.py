@@ -114,7 +114,7 @@ async def run_full_verification() -> None:
     assert summary["alerts_by_room"].get(4, {"yellow": 0, "red": 0}) == {"yellow": 0, "red": 0}, "Room 4 대조군은 경보가 0건이어야 합니다."
     assert room1_rank1_achieved and room3_rank1_achieved, "Supervisor 동적 우선순위 랭킹이 정상 동작해야 합니다."
 
-    print("\n=== 모든 에이전트 및 임상 시나리오 검증 100% 통과! ===")
+    print("\n=== 가상 시나리오 16분 통합 검증: 모든 확인 항목 통과 ===")
 
 
 def _drive_coro(coro):
