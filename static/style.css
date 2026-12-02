@@ -167,6 +167,19 @@ button:focus-visible {
   color: var(--text-secondary);
 }
 
+/* 연구·교육용 표지 (요구사항 NFR01: 실제 임상 화면으로 오인하지 않도록 중앙·상세 화면에 표시) */
+.research-badge {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--color-yellow);
+  background: var(--color-yellow-bg);
+  border: 1px solid rgba(255, 170, 0, 0.45);
+  white-space: nowrap;
+}
+
 /* 헤더 중앙: 시뮬레이션 시간 및 진행률 */
 .header-center {
   display: flex;

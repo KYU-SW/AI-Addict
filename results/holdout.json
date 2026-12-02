@@ -1,6 +1,6 @@
 {
   "run": {
-    "measured_at": "2026-12-01 17:08:07",
+    "measured_at": "2026-12-01 19:08:31",
     "python": "3.14.3",
     "window_s": [
       -900,
@@ -50,6 +50,13 @@
       "bis": 28,
       "hr": 52,
       "etco2": 3
+    },
+    "alarms_total": 142,
+    "alert_events_total": 307,
+    "level_changes_by_param": {
+      "bis": 20,
+      "hr": 83,
+      "map": 62
     }
   },
   "cases": [
@@ -77,7 +84,25 @@
         },
         "raw_off_label_alarms": 23,
         "raw_alarms_total": 26,
-        "alarms_total": 3
+        "alarms_total": 3,
+        "alert_events": 17,
+        "level_changes_by_param": {
+          "map": 14
+        },
+        "resets_before_alarm": [
+          {
+            "t_rel_s": -42.0,
+            "out_s": 30.0,
+            "back_s": 2.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -28.0,
+            "out_s": 12.0,
+            "back_s": 19.0,
+            "cause": "normal"
+          }
+        ]
       }
     },
     {
@@ -103,7 +128,10 @@
         },
         "raw_off_label_alarms": 18,
         "raw_alarms_total": 21,
-        "alarms_total": 2
+        "alarms_total": 2,
+        "alert_events": 2,
+        "level_changes_by_param": {},
+        "resets_before_alarm": null
       }
     },
     {
@@ -130,7 +158,13 @@
         },
         "raw_off_label_alarms": 35,
         "raw_alarms_total": 39,
-        "alarms_total": 10
+        "alarms_total": 10,
+        "alert_events": 28,
+        "level_changes_by_param": {
+          "bis": 8,
+          "map": 10
+        },
+        "resets_before_alarm": []
       }
     },
     {
@@ -159,7 +193,32 @@
         },
         "raw_off_label_alarms": 70,
         "raw_alarms_total": 80,
-        "alarms_total": 11
+        "alarms_total": 11,
+        "alert_events": 67,
+        "level_changes_by_param": {
+          "hr": 34,
+          "map": 22
+        },
+        "resets_before_alarm": [
+          {
+            "t_rel_s": -46.0,
+            "out_s": 4.0,
+            "back_s": 2.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -40.0,
+            "out_s": 4.0,
+            "back_s": 2.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -34.0,
+            "out_s": 4.0,
+            "back_s": 2.0,
+            "cause": "normal"
+          }
+        ]
       }
     },
     {
@@ -186,7 +245,49 @@
         },
         "raw_off_label_alarms": 22,
         "raw_alarms_total": 30,
-        "alarms_total": 3
+        "alarms_total": 3,
+        "alert_events": 4,
+        "level_changes_by_param": {
+          "map": 1
+        },
+        "resets_before_alarm": [
+          {
+            "t_rel_s": -56.0,
+            "out_s": 1.0,
+            "back_s": 2.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -47.0,
+            "out_s": 7.0,
+            "back_s": 36.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -6.0,
+            "out_s": 5.0,
+            "back_s": 1.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": 34.0,
+            "out_s": 39.0,
+            "back_s": 1.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": 92.0,
+            "out_s": 57.0,
+            "back_s": 6.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": 137.0,
+            "out_s": 39.0,
+            "back_s": 6.0,
+            "cause": "normal"
+          }
+        ]
       }
     },
     {
@@ -214,7 +315,17 @@
         },
         "raw_off_label_alarms": 51,
         "raw_alarms_total": 58,
-        "alarms_total": 6
+        "alarms_total": 6,
+        "alert_events": 6,
+        "level_changes_by_param": {},
+        "resets_before_alarm": [
+          {
+            "t_rel_s": -6.0,
+            "out_s": 31.0,
+            "back_s": 1.0,
+            "cause": "normal"
+          }
+        ]
       }
     },
     {
@@ -242,7 +353,39 @@
         },
         "raw_off_label_alarms": 29,
         "raw_alarms_total": 37,
-        "alarms_total": 7
+        "alarms_total": 7,
+        "alert_events": 13,
+        "level_changes_by_param": {
+          "bis": 4,
+          "hr": 1,
+          "map": 1
+        },
+        "resets_before_alarm": [
+          {
+            "t_rel_s": -55.0,
+            "out_s": 11.0,
+            "back_s": 1.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -45.0,
+            "out_s": 9.0,
+            "back_s": 1.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -40.0,
+            "out_s": 4.0,
+            "back_s": 2.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -35.0,
+            "out_s": 3.0,
+            "back_s": 34.0,
+            "cause": "normal"
+          }
+        ]
       }
     },
     {
@@ -269,7 +412,10 @@
         },
         "raw_off_label_alarms": 31,
         "raw_alarms_total": 38,
-        "alarms_total": 7
+        "alarms_total": 7,
+        "alert_events": 7,
+        "level_changes_by_param": {},
+        "resets_before_alarm": []
       }
     },
     {
@@ -298,7 +444,38 @@
         },
         "raw_off_label_alarms": 103,
         "raw_alarms_total": 123,
-        "alarms_total": 16
+        "alarms_total": 16,
+        "alert_events": 40,
+        "level_changes_by_param": {
+          "hr": 23,
+          "map": 1
+        },
+        "resets_before_alarm": [
+          {
+            "t_rel_s": -27.0,
+            "out_s": 32.0,
+            "back_s": 1.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -25.0,
+            "out_s": 1.0,
+            "back_s": 5.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -19.0,
+            "out_s": 1.0,
+            "back_s": 1.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -14.0,
+            "out_s": 4.0,
+            "back_s": 1.0,
+            "cause": "normal"
+          }
+        ]
       }
     },
     {
@@ -326,7 +503,50 @@
         },
         "raw_off_label_alarms": 38,
         "raw_alarms_total": 50,
-        "alarms_total": 9
+        "alarms_total": 9,
+        "alert_events": 16,
+        "level_changes_by_param": {
+          "bis": 6,
+          "map": 1
+        },
+        "resets_before_alarm": [
+          {
+            "t_rel_s": -47.0,
+            "out_s": 7.0,
+            "back_s": 20.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -26.0,
+            "out_s": 1.0,
+            "back_s": 4.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": -19.0,
+            "out_s": 3.0,
+            "back_s": 12.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": 14.0,
+            "out_s": 21.0,
+            "back_s": 4.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": 40.0,
+            "out_s": 22.0,
+            "back_s": 15.0,
+            "cause": "normal"
+          },
+          {
+            "t_rel_s": 108.0,
+            "out_s": 53.0,
+            "back_s": 16.0,
+            "cause": "normal"
+          }
+        ]
       }
     },
     {
@@ -344,12 +564,16 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 0,
         "hours": 0.6667,
         "off_label_by_param": {},
         "raw_off_label_alarms": 6,
         "raw_alarms_total": 6,
-        "alarms_total": 0
+        "alarms_total": 0,
+        "alert_events": 0,
+        "level_changes_by_param": {},
+        "resets_before_alarm": null
       }
     },
     {
@@ -367,6 +591,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 2,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -375,7 +600,12 @@
         },
         "raw_off_label_alarms": 42,
         "raw_alarms_total": 42,
-        "alarms_total": 2
+        "alarms_total": 2,
+        "alert_events": 3,
+        "level_changes_by_param": {
+          "hr": 1
+        },
+        "resets_before_alarm": null
       }
     },
     {
@@ -393,6 +623,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 7,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -402,7 +633,12 @@
         },
         "raw_off_label_alarms": 88,
         "raw_alarms_total": 88,
-        "alarms_total": 7
+        "alarms_total": 7,
+        "alert_events": 8,
+        "level_changes_by_param": {
+          "bis": 1
+        },
+        "resets_before_alarm": null
       }
     },
     {
@@ -420,6 +656,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 11,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -428,7 +665,13 @@
         },
         "raw_off_label_alarms": 69,
         "raw_alarms_total": 69,
-        "alarms_total": 11
+        "alarms_total": 11,
+        "alert_events": 34,
+        "level_changes_by_param": {
+          "hr": 17,
+          "map": 6
+        },
+        "resets_before_alarm": null
       }
     },
     {
@@ -446,6 +689,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 8,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -453,7 +697,12 @@
         },
         "raw_off_label_alarms": 35,
         "raw_alarms_total": 35,
-        "alarms_total": 8
+        "alarms_total": 8,
+        "alert_events": 11,
+        "level_changes_by_param": {
+          "hr": 3
+        },
+        "resets_before_alarm": null
       }
     },
     {
@@ -471,12 +720,16 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 0,
         "hours": 0.6667,
         "off_label_by_param": {},
         "raw_off_label_alarms": 78,
         "raw_alarms_total": 78,
-        "alarms_total": 0
+        "alarms_total": 0,
+        "alert_events": 0,
+        "level_changes_by_param": {},
+        "resets_before_alarm": null
       }
     },
     {
@@ -494,6 +747,14 @@
         "sensor_delay_s": 0.0,
         "bis_red": true,
         "noise_ok": false,
+        "bis_red_detail": [
+          {
+            "start_rel_s": 305.0,
+            "red_rel_s": 305.0,
+            "first_level": "red",
+            "end_rel_s": 339.0
+          }
+        ],
         "off_label_alarms": 4,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -502,7 +763,13 @@
         },
         "raw_off_label_alarms": 49,
         "raw_alarms_total": 49,
-        "alarms_total": 4
+        "alarms_total": 4,
+        "alert_events": 7,
+        "level_changes_by_param": {
+          "bis": 1,
+          "hr": 2
+        },
+        "resets_before_alarm": null
       }
     },
     {
@@ -520,6 +787,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 5,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -530,7 +798,12 @@
         },
         "raw_off_label_alarms": 20,
         "raw_alarms_total": 20,
-        "alarms_total": 5
+        "alarms_total": 5,
+        "alert_events": 6,
+        "level_changes_by_param": {
+          "map": 1
+        },
+        "resets_before_alarm": null
       }
     },
     {
@@ -548,6 +821,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 8,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -557,7 +831,13 @@
         },
         "raw_off_label_alarms": 49,
         "raw_alarms_total": 49,
-        "alarms_total": 8
+        "alarms_total": 8,
+        "alert_events": 12,
+        "level_changes_by_param": {
+          "hr": 1,
+          "map": 3
+        },
+        "resets_before_alarm": null
       }
     },
     {
@@ -575,6 +855,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 3,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -583,7 +864,12 @@
         },
         "raw_off_label_alarms": 38,
         "raw_alarms_total": 38,
-        "alarms_total": 3
+        "alarms_total": 3,
+        "alert_events": 4,
+        "level_changes_by_param": {
+          "map": 1
+        },
+        "resets_before_alarm": null
       }
     },
     {
@@ -601,6 +887,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 7,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -609,7 +896,10 @@
         },
         "raw_off_label_alarms": 93,
         "raw_alarms_total": 93,
-        "alarms_total": 7
+        "alarms_total": 7,
+        "alert_events": 7,
+        "level_changes_by_param": {},
+        "resets_before_alarm": null
       }
     },
     {
@@ -627,6 +917,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 2,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -635,7 +926,12 @@
         },
         "raw_off_label_alarms": 20,
         "raw_alarms_total": 20,
-        "alarms_total": 2
+        "alarms_total": 2,
+        "alert_events": 3,
+        "level_changes_by_param": {
+          "map": 1
+        },
+        "resets_before_alarm": null
       }
     },
     {
@@ -653,6 +949,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 1,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -660,7 +957,10 @@
         },
         "raw_off_label_alarms": 10,
         "raw_alarms_total": 10,
-        "alarms_total": 1
+        "alarms_total": 1,
+        "alert_events": 1,
+        "level_changes_by_param": {},
+        "resets_before_alarm": null
       }
     },
     {
@@ -678,6 +978,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 4,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -686,7 +987,10 @@
         },
         "raw_off_label_alarms": 40,
         "raw_alarms_total": 40,
-        "alarms_total": 4
+        "alarms_total": 4,
+        "alert_events": 4,
+        "level_changes_by_param": {},
+        "resets_before_alarm": null
       }
     },
     {
@@ -704,6 +1008,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 1,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -711,7 +1016,10 @@
         },
         "raw_off_label_alarms": 39,
         "raw_alarms_total": 39,
-        "alarms_total": 1
+        "alarms_total": 1,
+        "alert_events": 1,
+        "level_changes_by_param": {},
+        "resets_before_alarm": null
       }
     },
     {
@@ -729,6 +1037,7 @@
         "sensor_delay_s": 0.0,
         "bis_red": false,
         "noise_ok": true,
+        "bis_red_detail": [],
         "off_label_alarms": 5,
         "hours": 0.6667,
         "off_label_by_param": {
@@ -738,7 +1047,12 @@
         },
         "raw_off_label_alarms": 14,
         "raw_alarms_total": 14,
-        "alarms_total": 5
+        "alarms_total": 5,
+        "alert_events": 6,
+        "level_changes_by_param": {
+          "hr": 1
+        },
+        "resets_before_alarm": null
       }
     },
     {

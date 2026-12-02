@@ -1,0 +1,39 @@
+# 경로별 기본 리뷰어 (아래 줄이 위 줄보다 우선합니다)
+# 역할: CONTRIBUTING.md 1절
+
+# 문서·형상관리 (CM)
+*                          @leejunyong06
+/docs/                     @leejunyong06
+/Deliverable/              @leejunyong06
+/README.md                 @leejunyong06
+/CHANGELOG.md              @leejunyong06
+/CONTRIBUTING.md           @leejunyong06
+/LICENSE                   @leejunyong06
+/.github/                  @leejunyong06
+
+# 코드·CI (ENG)
+/main.py                   @MANBI049
+/agents/                   @MANBI049
+/core/                     @MANBI049
+/static/                   @MANBI049
+/tests/                    @MANBI049
+/test_*.py                 @MANBI049
+/pyproject.toml            @MANBI049
+/requirements*.txt         @MANBI049
+/render.yaml               @MANBI049
+/.github/workflows/        @MANBI049
+
+# 판단 기준은 코드·검증 담당이 함께 확인
+/config.py                 @MANBI049 @ssy9884-ux
+
+# 데이터·평가 검증 (QA)
+/data/                     @ssy9884-ux
+/replay/                   @ssy9884-ux
+/demo/                     @ssy9884-ux
+/evaluation/               @ssy9884-ux
+/results/                  @ssy9884-ux
+
+# 결정 기록·회의·이슈 관리 (PM과 CM)
+/docs/DECISIONS.md         @rlaalsgur187 @leejunyong06
+/docs/meetings/            @rlaalsgur187
+/.github/ISSUE_TEMPLATE/   @rlaalsgur187
