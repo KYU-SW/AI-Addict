@@ -3,11 +3,16 @@
 `git log`를 날짜·주제별로 묶었습니다. 버전 태그는 v1.0.0이 첫 번째입니다 (그 전 기록은 날짜로 구분).
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따릅니다.
 
-## [v1.0.0] — 태그 예정 (3단계 PR 병합 후, 날짜는 태그 만들 때 기입)
+## [v1.0.0] — 2026-12-02
 
-시연 기준선. 1~3단계 정비(PR #15, #17, 3단계 PR)를 모두 포함합니다. 릴리스 노트 초안: [`docs/release-v1.0.0.md`](docs/release-v1.0.0.md).
+시연 기준선. 1~3단계 정비(PR #15, #17, #18)와 릴리스 준비를 포함합니다. 릴리스 노트: [`docs/release-v1.0.0.md`](docs/release-v1.0.0.md).
 
-### 3단계 — 문서·근거·협업 정리 (`docs/readme-v1`)
+### 릴리스 준비 (`chore/release-v1.0.0`)
+#### 변경
+- CI 액션을 Node.js 24 지원 버전으로 올림: `actions/checkout@v6`, `actions/setup-python@v6`, `actions/upload-artifact@v6` (Node.js 20 지원 종료 경고 제거)
+- `main` 브랜치 보호 규칙(PR 필수·승인 1명·`tests` 통과 필수)을 `CONTRIBUTING.md`에 명시
+
+### 3단계 — 문서·근거·협업 정리 (PR #18, 2026-12-02)
 #### 추가
 - README 재구성: 스크린샷, 30초 요약, 성능 평가 표, 핵심 기여, 설계 다이어그램(1틱 처리 순서·경보 상태 전이·이벤트 발행/구독 표), 규칙 기반을 택한 이유, 유사 공개 프로젝트 비교, 안전·보안 설계, 한계, AI 도구 활용, 단계별 산출물 표
 - 화면 캡처 4장과 1위 교체 GIF (`docs/images/`)

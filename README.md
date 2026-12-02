@@ -580,7 +580,7 @@ AI-Addict/
 │   ├── deliverables/       # 단계별 산출물 요약본 10종
 │   ├── images/             # README 화면 캡처
 │   ├── meetings/           # 회의록 (양식 TEMPLATE.md)
-│   └── release-v1.0.0.md   # 릴리스 노트 초안
+│   └── release-v1.0.0.md   # v1.0.0 릴리스 노트
 ├── Deliverable/            # 단계별 산출물 원본 (hwp)
 ├── test_*.py               # 기존 검증 스크립트 5종 (python test_xxx.py)
 ├── tests/                  # pytest 테스트 (스크립트 5종 + 단위 테스트)
