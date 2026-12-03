@@ -347,7 +347,7 @@ AI가 들어갈 자리는 **보조 기능**뿐입니다: 저혈압 예측, 상�
 | **MAP↓** | 65 mmHg 미만 **1분 이상** | 55 미만 **즉시** / 55 미만 **누적 10분** 시 회복 후에도 유지되는 위험 경고 | 주의: POQI 합의문(MAP 65 미만 회피 권고) · 위험: AlertWatch OR 기본값 |
 | **MAP↑** | 110 초과 1분 이상 | 130 초과가 **60초 이상** | 팀 설정. 실제 데이터에서 동맥관 세척으로 MAP 140\~237이 수십 초 튀는 것을 확인해 위험 단계에 지연을 둠 |
 | **SpO₂** | 90% 미만 **2분 이상** | 85% 이하 **2분 이상** | Ehrenfeld 2010 (마취 95,407건 기준 저산소증·심한 저산소증 정의) |
-| **BIS** | 목표 범위 40\~60 이탈 1분 이상 | 이탈 **5분 이상**, 또는 30 미만 즉시 | 40\~60은 일반 마취 유지 목표 범위 · 5분·30은 팀 결정 |
+| **BIS** | 목표 범위 40\~60 이탈 1분 이상 | 이탈 **5분 이상**, 또는 30 미만 즉시 | 40\~60은 일반 마취 유지 목표 범위 · 5분·30은 팀 설정 (근거 기록 없음, [한계](#limitations) 참고) |
 | **HR** | 50 미만 또는 100 초과, 1분 이상 | 40 미만 또는 120 초과 | 주의: 수술 중 서맥 50 미만(OpenAnesthesia), 빈맥 100 초과는 수술 후 심근손상과 연관(VISION) · 위험: 팀 설정 |
 | **EtCO₂** | 30 미만 또는 45 초과, 1분 이상 | 50 초과 | 정상 35\~45 mmHg. 마취 중 30\~35는 흔히 유지하는 경도 저탄산이라(Way & Hill 2011) 30 미만부터 경보 · 위험: 팀 설정 |
 | **체온** | 36.0°C 미만 또는 38.0°C 초과, 1분 이상 | — | NICE CG65 (심부체온 36.0°C 미만 = 수술 중 저체온) · 38.0은 팀 설정 |
@@ -443,9 +443,9 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 | 한계 | 내용 | 향후 과제 |
 |---|---|---|
 | 검증 규모 | 시연 4건은 골라 넣은 사례이고, 홀드아웃도 26건(저혈압 4·BIS 6·잡음 16)뿐이라 탐지율을 일반화할 수 없습니다. 저산소증(SpO₂) 사건은 평가하지 못했습니다 | 더 많은 VitalDB 케이스로 사건 유형별 평가 |
-| 홀드아웃 독립성 | 홀드아웃 사건은 시연 케이스를 고를 때 같은 후보 목록(`data/events_shortlist.csv`)에 있었고, 이 후보들을 그래프로 눈으로 확인했다는 기록이 있습니다 (`data/scripts/3_pick_shortlist.py` 설명). 경보 기준을 정할 때 이 사건들을 봤는지는 **팀 확인이 필요합니다** | 기준 확정 뒤 새로 뽑은 케이스로 재평가 |
+| 홀드아웃 독립성 | 홀드아웃 사건은 시연 케이스를 고를 때 같은 후보 목록(`data/events_shortlist.csv`)에 있었고, 케이스 선정용 그래프(`data/scripts/4_plot_cases.py`, MAP 65·BIS 60 기준선만 표시, 지속시간은 재지 않음)를 눈으로 본 기록이 있습니다. 다만 **홀드아웃 평가는 2026-12-01에 처음 실행했고 그 뒤 판정 기준과 코드(`config.py`, `agents/`, `core/`)는 바뀌지 않았습니다** — 홀드아웃 결과를 보고 기준을 맞춘 적은 없습니다. 기준별 근거: MAP 상승 빨강 60초는 시연 OR-1·OR-3의 동맥관 세척(MAP 140\~237, 20\~50초)을 보고 정했습니다(커밋 `749eaad`, 홀드아웃 데이터를 받기 전). BIS 5분은 근거 기록이 없습니다(D-09에 '팀 결정'만 있음). MAP 130·HR 120/40·BIS 30·체온 38.0은 첫 구현(커밋 `f2b0581`)부터 있던 값으로 출처 기록이 없습니다 (팀 확인 2026-12-03) | 기준을 새로 정하면 그 뒤에 뽑은 케이스로 재평가 |
 | 재생 방식 | 실제 장비가 아니라 기록 재생입니다. 실시간 장비 연동, 네트워크 지연, 실제 경보 소리는 다루지 않습니다 | — (범위 밖) |
-| 기준의 근거 | MAP 상승 빨강(130·60초), HR·EtCO₂ 위험 기준, BIS 5분·30, 체온 38.0은 문헌이 아니라 팀 설정입니다 (D-09) | 문헌·전문의 검토 |
+| 기준의 근거 | MAP 상승 빨강(130·60초), HR·EtCO₂ 위험 기준, BIS 5분·30, 체온 38.0은 문헌이 아니라 팀 설정입니다 (D-09). 특히 BIS 5분은 검증된 경보 기준이 아니라 순위를 매기기 위한 값입니다. 문헌에서 5분은 낮은 BIS·EEG 억제 노출을 나누는 기준으로 쓰였고(Willingham 2014, Yoon 2020), BIS가 5분 구간 중앙값으로 60을 넘을 때 울리는 경보는 수술 중 각성 예측 민감도가 0.09였습니다(Shanks 2015). 이 문헌들은 기준을 정한 뒤 찾은 참고 자료입니다 | 문헌·전문의 검토 |
 | 임상 검증 | 의료진 사용성 평가나 임상 검증은 하지 않았습니다 | 전문의 대상 사용성 평가 |
 | 노랑 타이머 초기화 | 노랑 조건 중 값이 몇 초만 정상으로 돌아와도 1분 타이머가 처음부터 다시 시작돼 탐지가 늦어집니다. 홀드아웃 BIS 이탈 2건(4040·6254)이 이 때문에 3분 넘게 늦었습니다. 규칙은 바꾸지 않고 측정만 했습니다 | 짧은 복귀를 허용하는 규칙을 검토하되, 바꾸면 D-09 변경 기록과 재평가 |
 | 구간 이동 | 구간 이동 시 지속시간 타이머를 새로 시작하므로, 처음부터 재생한 결과와 몇 초 다를 수 있습니다 | 이동 시 처음부터 목표 시각까지 상태 재구성 (상세 설계서 방식) |
@@ -520,7 +520,7 @@ python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르
 | 관리 | 03 위험관리 계획서 | 위험 R01~R10과 대응, 이슈 처리 흐름 | [요약](docs/deliverables/03-risk-management.md) | [hwp](Deliverable/03%20위험관리%20계획서.hwp) |
 | 관리 | 04 품질관리 계획서 | 수용 시험 T01~T09, 종료 기준, 경계값 시험 설계 | [요약](docs/deliverables/04-quality-management.md) | [hwp](Deliverable/04%20품질관리%20계획서.hwp) |
 | 관리 | 05 형상관리 계획서 | 형상 항목, 변경 심사 절차, 기준선, 회귀 범위 | [요약](docs/deliverables/05-configuration-management.md) | [hwp](Deliverable/05%20형상관리%20계획서.hwp) |
-| 요구 | 06 요구사항 분석서 | FR01~FR07, NFR01~NFR02, 사용 사례 UC01~UC04 | [요약](docs/deliverables/06-requirements-analysis.md) | [hwp](Deliverable/06%20요구사항%20분석서.hwp) |
+| 요구 | 06 요구사항 분석서 | FR01\~FR07, NFR01\~NFR02, 사용 사례 UC01\~UC04 | [요약](docs/deliverables/06-requirements-analysis.md) | [hwp](Deliverable/06%20요구사항%20분석서.hwp) |
 | 요구 | 07 요구사항 심사서 | RV01~RV06 예비 판정과 심사 절차·회의 기록 양식 | [요약](docs/deliverables/07-requirements-review.md) | [hwp](Deliverable/07%20요구사항%20심사서.hwp) |
 | 설계 | 08 기본설계서 | 구성요소·데이터 흐름·실패 격리 | [요약](docs/deliverables/08-basic-design.md) | [hwp](Deliverable/08%20기본설계서.hwp) |
 | 설계 | 09 상세 설계서 | 인터페이스 계약, 상태 전이, 순위 정책, 로그 계약 | [요약](docs/deliverables/09-detailed-design.md) | [hwp](Deliverable/09%20상세%20설계서.hwp) |
@@ -614,6 +614,9 @@ AI-Addict/
 12. 서울아산병원 저혈압 예측 AI. *IEEE Transactions on Neural Networks and Learning Systems*, 2023.
 13. 국내 인력 현황: 보건복지부 (2024.8), 중앙일보 (2024.8), 메디게이트뉴스 (2023) — 확인 기록은 `docs/DECISIONS.md` D-13
 14. Lee HC 외. VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients. *Sci Data.* 2022;9:279. doi:10.1038/s41597-022-01411-5
+15. Willingham M, Ben Abdallah A, Gradwohl S, et al. Association between intraoperative electroencephalographic suppression and postoperative mortality. *Br J Anaesth.* 2014;113(6):1001-1008.
+16. Yoon S, Yoo S, Hur M, et al. The cumulative duration of bispectral index less than 40 concurrent with hypotension is associated with 90-day postoperative mortality: a retrospective study. *BMC Anesthesiol.* 2020;20. doi:10.1186/s12871-020-01122-7
+17. Shanks AM, Avidan MS, Kheterpal S, et al. Alerting thresholds for the prevention of intraoperative awareness with explicit recall: a secondary analysis of the Michigan Awareness Control Study. *Eur J Anaesthesiol.* 2015;32(5):346-353. doi:10.1097/EJA.0000000000000123
 
 <a id="license"></a>
 ## 📊 데이터 출처 및 라이선스

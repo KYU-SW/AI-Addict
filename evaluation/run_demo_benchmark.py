@@ -244,6 +244,7 @@ def pct(x) -> str:
     return "-" if x is None else f"{x:.1f}%"
 
 
+# 주의: Markdown에서 "~"가 한 줄에 두 개 있으면 취소선이 되므로 범위 표기는 "\\~"로 쓴다
 def render_markdown(res: dict) -> str:
     d, env = res["deterministic"], res["environment"]
     arms = d["arms"]
@@ -303,9 +304,9 @@ def render_markdown(res: dict) -> str:
             L.append(f"| {ev['event']} | {mmss(ev['onset_s'])} | {ARM_LABELS[a].split(' (')[0]} | {first} | {delay} | "
                      f"{mmss(x['first_red_s'])} | {'예' if x['red_during_event'] else '아니오'} | {top} |")
     L.append("")
-    L.append("- 사건 진행 구간: 사건 시작부터 D-09 기준(저혈압 MAP<65, BIS 40~60 밖, 센서 SQI<50 또는 BIS 0)이 "
+    L.append("- 사건 진행 구간: 사건 시작부터 D-09 기준(저혈압 MAP<65, BIS 40\\~60 밖, 센서 SQI<50 또는 BIS 0)이 "
              "60초 연속 풀린 시점까지 — " + ", ".join(
-                 f"{ev['event']} {mmss(ev['event_interval_s'][0])}~{mmss(ev['event_interval_s'][1])}"
+                 f"{ev['event']} {mmss(ev['event_interval_s'][0])}\\~{mmss(ev['event_interval_s'][1])}"
                  for ev in d["key_events"]) + ".")
     L.append("- OR-2 센서 문제는 실제 위험이 아니므로 '사건 중 빨강 = 아니오', '1위 비율이 낮음'이 바람직한 결과입니다.")
     L.append("")
@@ -323,10 +324,10 @@ def render_markdown(res: dict) -> str:
     L.append("")
     e = d["or2_bis0_eeg"]
     if e.get("seconds"):
-        L.append(f"OR-2에서 BIS가 0으로 표시된 {e['seconds']}초({mmss(e['first_s'])}~{mmss(e['last_s'])}) 동안 원시 뇌파의 δ 비율: "
+        L.append(f"OR-2에서 BIS가 0으로 표시된 {e['seconds']}초({mmss(e['first_s'])}\\~{mmss(e['last_s'])}) 동안 원시 뇌파의 δ 비율: "
                  f"최소 {e['delta_min_pct']:g}%, 중앙값 {e['delta_median_pct']:g}%, 최대 {e['delta_max_pct']:g}% "
                  f"(δ {e['delta_activity_min_pct']:g}% 이상인 초 {e['delta_ge_min_seconds']}/{e['seconds']}). "
-                 "계산: 최근 4초 EEG를 FFT해 1~30 Hz 파워 중 1~4 Hz 비율 (`core/models.py`).")
+                 "계산: 최근 4초 EEG를 FFT해 1\\~30 Hz 파워 중 1\\~4 Hz 비율 (`core/models.py`).")
         L.append("")
     L += render_level_and_resets(d, order)
     L.append("## 5. 처리 시간·메모리 (실행 환경마다 다름)")
