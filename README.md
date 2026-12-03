@@ -344,15 +344,17 @@ AI가 들어갈 자리는 **보조 기능**뿐입니다: 저혈압 예측, 상�
 
 | 지표 | 🟡 주의 | 🔴 위험 | 근거 |
 |------|--------|--------|------|
-| **MAP↓** | 65 mmHg 미만 **1분 이상** | 55 미만 **즉시** / 55 미만 **누적 10분** 시 회복 후에도 유지되는 위험 경고 | 주의: POQI 합의문(MAP 65 미만 회피 권고) · 위험: AlertWatch OR 기본값 |
+| **MAP↓** | 65 mmHg 미만 **1분 이상** | 55 미만 **즉시** / 55 미만 **누적 10분** 시 회복 후에도 유지되는 위험 경고 | 주의: POQI 합의문 — 비심장 수술에서 MAP 60\~70 미만은 짧아도 해롭다 (Sessler 2019 [[4]](#references), 65는 이 범위 안의 값) · 위험: AlertWatch OR 기본값 — 55 미만 빨강, 55 미만 누적 10분 이상이면 계속 남는 빨강 경고 (Tremper 2018 [[3]](#references)) |
 | **MAP↑** | 110 초과 1분 이상 | 130 초과가 **60초 이상** | 팀 설정. 실제 데이터에서 동맥관 세척으로 MAP 140\~237이 수십 초 튀는 것을 확인해 위험 단계에 지연을 둠 |
-| **SpO₂** | 90% 미만 **2분 이상** | 85% 이하 **2분 이상** | Ehrenfeld 2010 (마취 95,407건 기준 저산소증·심한 저산소증 정의) |
-| **BIS** | 목표 범위 40\~60 이탈 1분 이상 | 이탈 **5분 이상**, 또는 30 미만 즉시 | 40\~60은 일반 마취 유지 목표 범위 · 5분·30은 팀 설정 (근거 기록 없음, [한계](#limitations) 참고) |
-| **HR** | 50 미만 또는 100 초과, 1분 이상 | 40 미만 또는 120 초과 | 주의: 수술 중 서맥 50 미만(OpenAnesthesia), 빈맥 100 초과는 수술 후 심근손상과 연관(VISION) · 위험: 팀 설정 |
-| **EtCO₂** | 30 미만 또는 45 초과, 1분 이상 | 50 초과 | 정상 35\~45 mmHg. 마취 중 30\~35는 흔히 유지하는 경도 저탄산이라(Way & Hill 2011) 30 미만부터 경보 · 위험: 팀 설정 |
-| **체온** | 36.0°C 미만 또는 38.0°C 초과, 1분 이상 | — | NICE CG65 (심부체온 36.0°C 미만 = 수술 중 저체온) · 38.0은 팀 설정 |
+| **SpO₂** | 90% 미만 **2분 이상** | 85% 이하 **2분 이상** | 마취 기록 95,407건 연구의 저산소증(SpO₂ 90 미만 2분 이상)·심한 저산소증(85 이하 2분 이상) 정의 (Ehrenfeld 2010 [[5]](#references)) |
+| **BIS** | 목표 범위 40\~60 이탈 1분 이상 | 이탈 **5분 이상**, 또는 30 미만 즉시 | 40\~60은 마취 유지 중 BIS 권장 범위 (Cochrane 고찰, Punjasawadwong 2014 [[18]](#references)) · 5분·30은 팀 설정 (근거 기록 없음, [한계](#limitations) 참고. 사후 참고 문헌 [[15]](#references)[[16]](#references)[[17]](#references)) |
+| **HR** | 50 미만 또는 100 초과, 1분 이상 | 40 미만 또는 120 초과 | 주의: 서맥 50 미만은 ACLS 정의 (OpenAnesthesia [[8]](#references)), 수술 중 최고 HR 100 초과는 수술 후 심근손상과 연관 (VISION, Abbott 2018 [[7]](#references)) · 위험: 팀 설정 |
+| **EtCO₂** | 30 미만 또는 45 초과, 1분 이상 | 50 초과 | 정상 35\~45 mmHg. 마취 중 30\~35는 흔히 유지하는 경도 저탄산이라 30 미만부터 경보 (Way & Hill 2011 [[9]](#references), 이 논문은 지금보다 높은 목표값을 제안) · 위험: 팀 설정 |
+| **체온** | 36.0°C 미만 또는 38.0°C 초과, 1분 이상 | — | 수술 전후 저체온 = 심부체온 36.0°C 미만 (NICE CG65 [[6]](#references)) · 38.0은 팀 설정 |
 
-**지속시간을 두는 이유:** 기준값만 쓰면 경보의 71.84%가 임상적으로 무관했고, 지연을 두면 진짜 경보 비율이 크게 올라갑니다 (Schmid 2017).
+대괄호 번호는 아래 [참고문헌](#references) 번호입니다. 표의 각 근거는 2026-12-03에 논문 원문(초록·본문)과 대조해 확인했습니다. '팀 설정'은 출처 기록이 없는 값입니다 ([`docs/DECISIONS.md`](docs/DECISIONS.md) D-09).
+
+**지속시간을 두는 이유:** 기준값만 쓰면 경보의 71.84%가 임상적으로 무관했고, 지연을 두면 진짜 경보 비율이 크게 올라갑니다 (Schmid 2017 [[2]](#references)).
 
 ### 2. 가짜 경보 감별 규칙
 
@@ -364,7 +366,7 @@ AI가 들어갈 자리는 **보조 기능**뿐입니다: 저혈압 예측, 상�
 | **동맥관 세척** | MAP 위험 수준 상승이 60초 안에 끝남 | 위험 경보 보류, 센서 잡음으로 기록 |
 | **일시 이탈** | 주의 범위를 5초 이상 벗어났다가 지속시간 기준 전에 회복 | 경보 보류, 일시 이탈로 기록 |
 
-BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘못 표시될 수 있다는 보고(Bruhn 2000 등)에 근거해, **수치 하나가 아니라 원시 뇌파를 함께 보도록** 설계했습니다.
+BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘못 표시될 수 있다는 보고(Bruhn 2000 [[10]](#references) 등)에 근거해, **수치 하나가 아니라 원시 뇌파를 함께 보도록** 설계했습니다.
 
 ### 3. 우선순위 점수
 
@@ -609,12 +611,12 @@ AI-Addict/
 2. Schmid F, Goepfert MS, Franz F, et al. Reduction of clinically irrelevant alarms in patient monitoring by adaptive time delays. *J Clin Monit Comput.* 2017;31(1):213-219. doi:10.1007/s10877-015-9808-2
 3. Tremper KK, Mace JJ, Gombert JM, et al. Design of a Novel Multifunction Decision Support Display for Anesthesia Care: AlertWatch® OR. *BMC Anesthesiol.* 2018;18:16. doi:10.1186/s12871-018-0478-8
 4. Sessler DI, Bloomstone JA, Aronson S, et al. Perioperative Quality Initiative consensus statement on intraoperative blood pressure, risk and outcomes for elective surgery. *Br J Anaesth.* 2019;122(5):563-574. doi:10.1016/j.bja.2019.01.013
-5. Ehrenfeld JM, Funk LM, Van Schalkwyk J, et al. The incidence of hypoxemia during surgery: evidence from two institutions. *Can J Anesth.* 2010;57:888-897.
-6. National Institute for Health and Care Excellence. Hypothermia: prevention and management in adults having surgery (CG65). 2008, updated 2016.
-7. Abbott TEF, Pearse RM, Archbold RA, et al. A Prospective International Multicentre Cohort Study of Intraoperative Heart Rate and Systolic Blood Pressure and Myocardial Injury After Noncardiac Surgery: Results of the VISION Study. *Anesth Analg.* 2018;126(6):1936-1945.
-8. OpenAnesthesia. ACLS: Bradycardia and Tachycardia. https://www.openanesthesia.org/keywords/acls-bradycardia-and-tachycardia/
-9. Way M, Hill GE. Intraoperative End-Tidal Carbon Dioxide Concentrations: What Is the Target? *Anesthesiol Res Pract.* 2011;2011:271539.
-10. Bruhn J, Bouillon TW, Shafer SL. Electromyographic activity falsely elevates the bispectral index. *Anesthesiology.* 2000;92:1485-1487.
+5. Ehrenfeld JM, Funk LM, Van Schalkwyk J, et al. The incidence of hypoxemia during surgery: evidence from two institutions. *Can J Anaesth.* 2010;57(10):888-897. doi:10.1007/s12630-010-9366-5
+6. National Institute for Health and Care Excellence. Hypothermia: prevention and management in adults having surgery (CG65). 2008, updated 2016. https://www.nice.org.uk/guidance/cg65
+7. Abbott TEF, Pearse RM, Archbold RA, et al. A Prospective International Multicentre Cohort Study of Intraoperative Heart Rate and Systolic Blood Pressure and Myocardial Injury After Noncardiac Surgery: Results of the VISION Study. *Anesth Analg.* 2018;126(6):1936-1945. doi:10.1213/ANE.0000000000002560
+8. Sullivan K, Lennard L. ACLS: Bradycardia and Tachycardia. OpenAnesthesia. https://www.openanesthesia.org/keywords/acls-bradycardia-and-tachycardia/ (2026-12-03 확인)
+9. Way M, Hill GE. Intraoperative End-Tidal Carbon Dioxide Concentrations: What Is the Target? *Anesthesiol Res Pract.* 2011;2011:271539. doi:10.1155/2011/271539
+10. Bruhn J, Bouillon TW, Shafer SL. Electromyographic activity falsely elevates the bispectral index. *Anesthesiology.* 2000;92(5):1485-1487. doi:10.1097/00000542-200005000-00042
 11. Anesthesiology Control Tower — TECTONICS trial (NCT03923699), *Br J Anaesth.* 2024.
 12. 서울아산병원 저혈압 예측 AI. *IEEE Transactions on Neural Networks and Learning Systems*, 2023.
 13. 국내 인력 현황: 보건복지부 (2024.8), 중앙일보 (2024.8), 메디게이트뉴스 (2023) — 확인 기록은 `docs/DECISIONS.md` D-13
@@ -622,6 +624,7 @@ AI-Addict/
 15. Willingham M, Ben Abdallah A, Gradwohl S, et al. Association between intraoperative electroencephalographic suppression and postoperative mortality. *Br J Anaesth.* 2014;113(6):1001-1008.
 16. Yoon S, Yoo S, Hur M, et al. The cumulative duration of bispectral index less than 40 concurrent with hypotension is associated with 90-day postoperative mortality: a retrospective study. *BMC Anesthesiol.* 2020;20. doi:10.1186/s12871-020-01122-7
 17. Shanks AM, Avidan MS, Kheterpal S, et al. Alerting thresholds for the prevention of intraoperative awareness with explicit recall: a secondary analysis of the Michigan Awareness Control Study. *Eur J Anaesthesiol.* 2015;32(5):346-353. doi:10.1097/EJA.0000000000000123
+18. Punjasawadwong Y, Phongchiewboon A, Bunchungmongkol N. Bispectral index for improving anaesthetic delivery and postoperative recovery. *Cochrane Database Syst Rev.* 2014;(6):CD003843. doi:10.1002/14651858.CD003843.pub3
 
 <a id="license"></a>
 ## 📊 데이터 출처 및 라이선스
