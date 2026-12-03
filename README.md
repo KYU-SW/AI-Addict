@@ -511,20 +511,25 @@ python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르
 <a id="deliverables"></a>
 ## 📑 단계별 산출물
 
-원본은 `Deliverable/`의 hwp 파일(v0.2, 구현 착수 전 작성)이고, 요약본은 원본 내용을 줄여 옮긴 뒤 **현재 구현과 다른 점**을 따로 적었습니다.
+원본은 `Deliverable/`의 hwp 파일입니다. 지금 파일은 **v1.0.0 기준 개정 검토본(2026-12-03)** 이고, 각 문서 끝의 검토·승인 표(PM·QA·CM·ENG)는 아직 비어 있습니다(공식 승인 미확정). 구현 착수 전에 쓴 이전 판(v0.2)은 [v1.0.0 태그의 `Deliverable/`](https://github.com/KYU-SW/AI-Addict/tree/v1.0.0/Deliverable)에 남아 있습니다.
+요약본은 원본을 줄여 옮기고, 끝에 **저장소와 대조한 결과**(수치·판정이 결과 파일과 같은지, 이전 판과 달라진 점)를 적었습니다.
 
 | 단계 | 문서 | 한 줄 요약 | 요약본 | 원본 |
 |---|---|---|---|---|
-| 기획 | 01 프로젝트 제안서 | VitalDB로 가상 수술방 4개를 만들고 확인할 방과 근거를 보여 주는 목표·범위·가설 | [요약](docs/deliverables/01-proposal.md) | [hwp](Deliverable/01%20프로젝트%20제안서.hwp) |
-| 기획 | 02 개발 계획서 | 4주 일정, 작업 W01~W06, 중간 검토 3회, 역할 인계 경로 | [요약](docs/deliverables/02-development-plan.md) | [hwp](Deliverable/02%20개발%20계획서.hwp) |
-| 관리 | 03 위험관리 계획서 | 위험 R01~R10과 대응, 이슈 처리 흐름 | [요약](docs/deliverables/03-risk-management.md) | [hwp](Deliverable/03%20위험관리%20계획서.hwp) |
-| 관리 | 04 품질관리 계획서 | 수용 시험 T01~T09, 종료 기준, 경계값 시험 설계 | [요약](docs/deliverables/04-quality-management.md) | [hwp](Deliverable/04%20품질관리%20계획서.hwp) |
-| 관리 | 05 형상관리 계획서 | 형상 항목, 변경 심사 절차, 기준선, 회귀 범위 | [요약](docs/deliverables/05-configuration-management.md) | [hwp](Deliverable/05%20형상관리%20계획서.hwp) |
-| 요구 | 06 요구사항 분석서 | FR01\~FR07, NFR01\~NFR02, 사용 사례 UC01\~UC04 | [요약](docs/deliverables/06-requirements-analysis.md) | [hwp](Deliverable/06%20요구사항%20분석서.hwp) |
-| 요구 | 07 요구사항 심사서 | RV01~RV06 예비 판정과 심사 절차·회의 기록 양식 | [요약](docs/deliverables/07-requirements-review.md) | [hwp](Deliverable/07%20요구사항%20심사서.hwp) |
-| 설계 | 08 기본설계서 | 구성요소·데이터 흐름·실패 격리 | [요약](docs/deliverables/08-basic-design.md) | [hwp](Deliverable/08%20기본설계서.hwp) |
-| 설계 | 09 상세 설계서 | 인터페이스 계약, 상태 전이, 순위 정책, 로그 계약 | [요약](docs/deliverables/09-detailed-design.md) | [hwp](Deliverable/09%20상세%20설계서.hwp) |
-| 구현 | 10 구현서 | 재생기 실행 절차, 운영 점검 순서, 장애 진단 | [요약](docs/deliverables/10-implementation.md) | [hwp](Deliverable/10%20구현서.hwp) |
+| 기획 | 01 프로젝트 제안서 | 순간 잡음과 지속 이상을 구분하는 4개 방 연구·교육용 시뮬레이션의 목표·범위, 시연 경보 65 → 11 | [요약](docs/deliverables/01-proposal.md) | [hwp](Deliverable/01%20프로젝트%20제안서.hwp) |
+| 기획 | 02 개발 계획서 | 역할(PM·QA·CM·ENG), 개발 단계, Streamlit → FastAPI·WebSocket 전환, 종료 기준 | [요약](docs/deliverables/02-development-plan.md) | [hwp](Deliverable/02%20개발%20계획서.hwp) |
+| 관리 | 03 위험관리 계획서 | 위험 R01\~R08(잡음·품질·임상 오인·비밀값·초기 로딩·탐색·로그·BIS 지연)과 대응 | [요약](docs/deliverables/03-risk-management.md) | [hwp](Deliverable/03%20위험관리%20계획서.hwp) |
+| 관리 | 04 품질관리 계획서 | 품질 목표, 검증 체계(pytest·ruff·벤치마크·홀드아웃), 수용 시험 T01\~T09 판정 | [요약](docs/deliverables/04-quality-management.md) | [hwp](Deliverable/04%20품질관리%20계획서.hwp) |
+| 관리 | 05 형상관리 계획서 | 형상 항목, 이슈 → 브랜치 → PR → CI → 리뷰 → 병합, v1.0.0 기준선 | [요약](docs/deliverables/05-configuration-management.md) | [hwp](Deliverable/05%20형상관리%20계획서.hwp) |
+| 요구 | 06 요구사항 분석서 | FR01\~FR07, NFR01\~NFR02와 현재 판정, 요구사항 밖 추가 기능 | [요약](docs/deliverables/06-requirements-analysis.md) | [hwp](Deliverable/06%20요구사항%20분석서.hwp) |
+| 요구 | 07 요구사항 심사서 | 충족 3 · 부분 5 · 선택 미구현 1, 보완·승인 조건 (공식 회의록 아님) | [요약](docs/deliverables/07-requirements-review.md) | [hwp](Deliverable/07%20요구사항%20심사서.hwp) |
+| 설계 | 08 기본설계서 | 재생기 → 에이전트 → EventBus → 서버 → 화면 구조, 모듈 책임, 안전 설계 | [요약](docs/deliverables/08-basic-design.md) | [hwp](Deliverable/08%20기본설계서.hwp) |
+| 설계 | 09 상세 설계서 | 입력 계약, 감시 처리, 순위·제안 상태, 예외 처리와 구간 이동 | [요약](docs/deliverables/09-detailed-design.md) | [hwp](Deliverable/09%20상세%20설계서.hwp) |
+| 구현 | 10 구현서 | 파일 구성, 실행·시험 명령, 구현 결과와 제한 | [요약](docs/deliverables/10-implementation.md) | [hwp](Deliverable/10%20구현서.hwp) |
+| 시험 | 11 시험 결과서 | 시연 65 → 17 → 11, 홀드아웃 탐지·실패 사례, pytest 78·커버리지 90% | [요약](docs/deliverables/11-test-results.md) | [hwp](Deliverable/11%20시험%20결과서.hwp) |
+| 시험 | 12 요구사항 추적 및 검증 보고서 | 요구사항 ↔ 시험 ↔ 구현 위치 ↔ 판정 추적표 | [요약](docs/deliverables/12-traceability-report.md) | [hwp](Deliverable/12%20요구사항%20추적%20및%20검증%20보고서.hwp) |
+| 인계 | 13 프로젝트 완료 및 인수 보고서 | 인계 대상, 인수 검토 기준, 잔여 과제 (공식 승인 미확정) | [요약](docs/deliverables/13-completion-acceptance.md) | [hwp](Deliverable/13%20프로젝트%20완료%20및%20인수%20보고서.hwp) |
+| 인계 | 14 사용자 및 시연 운영 안내서 | 실행 방법, 시연 순서 OR-1 → OR-4, 문제 해결 | [요약](docs/deliverables/14-user-demo-guide.md) | [hwp](Deliverable/14%20사용자%20및%20시연%20운영%20안내서.hwp) |
 
 요구사항 → 구현 → 테스트 연결: [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md)
 
@@ -577,7 +582,7 @@ AI-Addict/
 ├── docs/
 │   ├── DECISIONS.md        # 설계 결정 기록 (기준·근거·시연 구성)
 │   ├── TRACEABILITY.md     # 요구사항 → 구현 → 테스트 추적표
-│   ├── deliverables/       # 단계별 산출물 요약본 10종
+│   ├── deliverables/       # 단계별 산출물 요약본 14종
 │   ├── images/             # README 화면 캡처
 │   ├── meetings/           # 회의록 (양식 TEMPLATE.md)
 │   └── release-v1.0.0.md   # v1.0.0 릴리스 노트
