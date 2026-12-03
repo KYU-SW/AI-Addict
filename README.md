@@ -520,7 +520,7 @@ python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르
 | 관리 | 03 위험관리 계획서 | 위험 R01~R10과 대응, 이슈 처리 흐름 | [요약](docs/deliverables/03-risk-management.md) | [hwp](Deliverable/03%20위험관리%20계획서.hwp) |
 | 관리 | 04 품질관리 계획서 | 수용 시험 T01~T09, 종료 기준, 경계값 시험 설계 | [요약](docs/deliverables/04-quality-management.md) | [hwp](Deliverable/04%20품질관리%20계획서.hwp) |
 | 관리 | 05 형상관리 계획서 | 형상 항목, 변경 심사 절차, 기준선, 회귀 범위 | [요약](docs/deliverables/05-configuration-management.md) | [hwp](Deliverable/05%20형상관리%20계획서.hwp) |
-| 요구 | 06 요구사항 분석서 | FR01~FR07, NFR01~NFR02, 사용 사례 UC01~UC04 | [요약](docs/deliverables/06-requirements-analysis.md) | [hwp](Deliverable/06%20요구사항%20분석서.hwp) |
+| 요구 | 06 요구사항 분석서 | FR01\~FR07, NFR01\~NFR02, 사용 사례 UC01\~UC04 | [요약](docs/deliverables/06-requirements-analysis.md) | [hwp](Deliverable/06%20요구사항%20분석서.hwp) |
 | 요구 | 07 요구사항 심사서 | RV01~RV06 예비 판정과 심사 절차·회의 기록 양식 | [요약](docs/deliverables/07-requirements-review.md) | [hwp](Deliverable/07%20요구사항%20심사서.hwp) |
 | 설계 | 08 기본설계서 | 구성요소·데이터 흐름·실패 격리 | [요약](docs/deliverables/08-basic-design.md) | [hwp](Deliverable/08%20기본설계서.hwp) |
 | 설계 | 09 상세 설계서 | 인터페이스 계약, 상태 전이, 순위 정책, 로그 계약 | [요약](docs/deliverables/09-detailed-design.md) | [hwp](Deliverable/09%20상세%20설계서.hwp) |
