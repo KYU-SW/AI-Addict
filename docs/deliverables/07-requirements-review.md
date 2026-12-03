@@ -1,7 +1,7 @@
 # 07 요구사항 심사서 — 요약본
 
 > 이 문서는 **요약본**이며 원본은 hwp 파일입니다: [`Deliverable/07 요구사항 심사서.hwp`](../../Deliverable/07%20요구사항%20심사서.hwp) (v1.0.0 기준 개정 검토본, 2026-12-03).  
-> 원본 상태는 "개정 검토본 / 공식 승인 미확정"이고, 맨 끝의 검토·승인 표(PM·QA·CM·ENG)는 아직 비어 있습니다. 내용이 다르면 원본이 우선합니다.  
+> 원본 상태는 "개정 검토본 / 공식 승인 미확정"이고, 맨 끝의 검토·승인 표는 QA만 기입됐고(검토 완료, 2026-12-03) PM·CM·ENG는 아직 비어 있습니다. 내용이 다르면 원본이 우선합니다.  
 > 구현 착수 전에 쓴 이전 판(v0.2)은 v1.0.0 태그에 남아 있습니다: [원본 hwp](https://github.com/KYU-SW/AI-Addict/blob/v1.0.0/Deliverable/07%20요구사항%20심사서.hwp) · [그때의 요약본](https://github.com/KYU-SW/AI-Addict/blob/v1.0.0/docs/deliverables/07-requirements-review.md)
 
 ## 1. 심사 목적과 방법

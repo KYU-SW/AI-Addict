@@ -513,7 +513,7 @@ python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르
 <a id="deliverables"></a>
 ## 📑 단계별 산출물
 
-원본은 `Deliverable/`의 hwp 파일입니다. 지금 파일은 **v1.0.0 기준 개정 검토본(2026-12-03)** 이고, 각 문서 끝의 검토·승인 표(PM·QA·CM·ENG)는 아직 비어 있습니다(공식 승인 미확정). 구현 착수 전에 쓴 이전 판(v0.2)은 [v1.0.0 태그의 `Deliverable/`](https://github.com/KYU-SW/AI-Addict/tree/v1.0.0/Deliverable)에 남아 있습니다.
+원본은 `Deliverable/`의 hwp 파일입니다. 지금 파일은 **v1.0.0 기준 개정 검토본(2026-12-03)** 이고, 각 문서 끝의 검토·승인 표는 QA만 기입됐고(검토 완료, 2026-12-03) PM·CM·ENG는 아직 비어 있습니다(공식 승인 미확정). 구현 착수 전에 쓴 이전 판(v0.2)은 [v1.0.0 태그의 `Deliverable/`](https://github.com/KYU-SW/AI-Addict/tree/v1.0.0/Deliverable)에 남아 있습니다.
 요약본은 원본을 줄여 옮기고, 끝에 **저장소와 대조한 결과**(수치·판정이 결과 파일과 같은지, 이전 판과 달라진 점)를 적었습니다.
 
 | 단계 | 문서 | 한 줄 요약 | 요약본 | 원본 |
