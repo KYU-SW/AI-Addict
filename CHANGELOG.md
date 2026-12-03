@@ -3,6 +3,11 @@
 `git log`를 날짜·주제별로 묶었습니다. 버전 태그는 v1.0.0이 첫 번째입니다 (그 전 기록은 날짜로 구분).
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따릅니다.
 
+## [Unreleased]
+
+### 삭제
+- 산출물 원본 hwp 10종(`Deliverable/`)을 저장소에서 내림. 요약본(`docs/deliverables/`)은 유지하고 README·요약본의 hwp 링크와 `CODEOWNERS` 항목을 정리. 원본은 git 기록(커밋 `305ccb2`)에 남아 있음
+
 ## [v1.0.0] — 2026-12-02
 
 시연 기준선. 1~3단계 정비(PR #15, #17, #18)와 릴리스 준비를 포함합니다. 릴리스 노트: [`docs/release-v1.0.0.md`](docs/release-v1.0.0.md).

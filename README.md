@@ -511,20 +511,20 @@ python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르
 <a id="deliverables"></a>
 ## 📑 단계별 산출물
 
-원본은 `Deliverable/`의 hwp 파일(v0.2, 구현 착수 전 작성)이고, 요약본은 원본 내용을 줄여 옮긴 뒤 **현재 구현과 다른 점**을 따로 적었습니다.
+요약본은 구현 착수 전에 쓴 산출물 원본(hwp, v0.2)을 줄여 옮기고 **현재 구현과 다른 점**을 따로 적은 것입니다. 원본 hwp는 저장소에서 내렸고 git 기록(커밋 `305ccb2`)에 남아 있습니다.
 
-| 단계 | 문서 | 한 줄 요약 | 요약본 | 원본 |
-|---|---|---|---|---|
-| 기획 | 01 프로젝트 제안서 | VitalDB로 가상 수술방 4개를 만들고 확인할 방과 근거를 보여 주는 목표·범위·가설 | [요약](docs/deliverables/01-proposal.md) | [hwp](Deliverable/01%20프로젝트%20제안서.hwp) |
-| 기획 | 02 개발 계획서 | 4주 일정, 작업 W01~W06, 중간 검토 3회, 역할 인계 경로 | [요약](docs/deliverables/02-development-plan.md) | [hwp](Deliverable/02%20개발%20계획서.hwp) |
-| 관리 | 03 위험관리 계획서 | 위험 R01~R10과 대응, 이슈 처리 흐름 | [요약](docs/deliverables/03-risk-management.md) | [hwp](Deliverable/03%20위험관리%20계획서.hwp) |
-| 관리 | 04 품질관리 계획서 | 수용 시험 T01~T09, 종료 기준, 경계값 시험 설계 | [요약](docs/deliverables/04-quality-management.md) | [hwp](Deliverable/04%20품질관리%20계획서.hwp) |
-| 관리 | 05 형상관리 계획서 | 형상 항목, 변경 심사 절차, 기준선, 회귀 범위 | [요약](docs/deliverables/05-configuration-management.md) | [hwp](Deliverable/05%20형상관리%20계획서.hwp) |
-| 요구 | 06 요구사항 분석서 | FR01~FR07, NFR01~NFR02, 사용 사례 UC01~UC04 | [요약](docs/deliverables/06-requirements-analysis.md) | [hwp](Deliverable/06%20요구사항%20분석서.hwp) |
-| 요구 | 07 요구사항 심사서 | RV01~RV06 예비 판정과 심사 절차·회의 기록 양식 | [요약](docs/deliverables/07-requirements-review.md) | [hwp](Deliverable/07%20요구사항%20심사서.hwp) |
-| 설계 | 08 기본설계서 | 구성요소·데이터 흐름·실패 격리 | [요약](docs/deliverables/08-basic-design.md) | [hwp](Deliverable/08%20기본설계서.hwp) |
-| 설계 | 09 상세 설계서 | 인터페이스 계약, 상태 전이, 순위 정책, 로그 계약 | [요약](docs/deliverables/09-detailed-design.md) | [hwp](Deliverable/09%20상세%20설계서.hwp) |
-| 구현 | 10 구현서 | 재생기 실행 절차, 운영 점검 순서, 장애 진단 | [요약](docs/deliverables/10-implementation.md) | [hwp](Deliverable/10%20구현서.hwp) |
+| 단계 | 문서 | 한 줄 요약 | 요약본 |
+|---|---|---|---|
+| 기획 | 01 프로젝트 제안서 | VitalDB로 가상 수술방 4개를 만들고 확인할 방과 근거를 보여 주는 목표·범위·가설 | [요약](docs/deliverables/01-proposal.md) |
+| 기획 | 02 개발 계획서 | 4주 일정, 작업 W01~W06, 중간 검토 3회, 역할 인계 경로 | [요약](docs/deliverables/02-development-plan.md) |
+| 관리 | 03 위험관리 계획서 | 위험 R01~R10과 대응, 이슈 처리 흐름 | [요약](docs/deliverables/03-risk-management.md) |
+| 관리 | 04 품질관리 계획서 | 수용 시험 T01~T09, 종료 기준, 경계값 시험 설계 | [요약](docs/deliverables/04-quality-management.md) |
+| 관리 | 05 형상관리 계획서 | 형상 항목, 변경 심사 절차, 기준선, 회귀 범위 | [요약](docs/deliverables/05-configuration-management.md) |
+| 요구 | 06 요구사항 분석서 | FR01~FR07, NFR01~NFR02, 사용 사례 UC01~UC04 | [요약](docs/deliverables/06-requirements-analysis.md) |
+| 요구 | 07 요구사항 심사서 | RV01~RV06 예비 판정과 심사 절차·회의 기록 양식 | [요약](docs/deliverables/07-requirements-review.md) |
+| 설계 | 08 기본설계서 | 구성요소·데이터 흐름·실패 격리 | [요약](docs/deliverables/08-basic-design.md) |
+| 설계 | 09 상세 설계서 | 인터페이스 계약, 상태 전이, 순위 정책, 로그 계약 | [요약](docs/deliverables/09-detailed-design.md) |
+| 구현 | 10 구현서 | 재생기 실행 절차, 운영 점검 순서, 장애 진단 | [요약](docs/deliverables/10-implementation.md) |
 
 요구사항 → 구현 → 테스트 연결: [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md)
 
@@ -581,7 +581,6 @@ AI-Addict/
 │   ├── images/             # README 화면 캡처
 │   ├── meetings/           # 회의록 (양식 TEMPLATE.md)
 │   └── release-v1.0.0.md   # v1.0.0 릴리스 노트
-├── Deliverable/            # 단계별 산출물 원본 (hwp)
 ├── test_*.py               # 기존 검증 스크립트 5종 (python test_xxx.py)
 ├── tests/                  # pytest 테스트 (스크립트 5종 + 단위 테스트)
 ├── .github/                # CI·keepalive 워크플로, PR·이슈 양식, CODEOWNERS
