@@ -26,4 +26,4 @@ assignees: ''
 <!-- 스크린샷, 콘솔 로그, test_demo_clips.py 출력 등 -->
 
 ## 관련 항목
-<!-- 요구사항(FR·NFR), 위험(R01~R10), 시험(T01~T09), DECISIONS 번호 -->
+<!-- 요구사항(FR·NFR), 위험(R01~R08), 시험(T01~T09), DECISIONS 번호 -->
