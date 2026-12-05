@@ -1,7 +1,7 @@
 # 07 요구사항 심사서 — 요약본
 
 > 이 문서는 **요약본**이며 원본은 hwp 파일입니다: [`Deliverable/07 요구사항 심사서.hwp`](../../Deliverable/07%20요구사항%20심사서.hwp) (v1.0.0 기준 개정 검토본, 2026-12-03).  
-> 원본 상태는 "개정 검토본 / 공식 승인 미확정"이고, 맨 끝의 검토·승인 표는 QA만 기입됐고(검토 완료, 2026-12-03) PM·CM·ENG는 아직 비어 있습니다. 내용이 다르면 원본이 우선합니다.  
+> 원본 첫 장의 상태 칸은 "개정 검토본 / 공식 승인 미확정"이고, 맨 끝의 검토·승인 표는 PM·QA·CM·ENG 모두 "검토 완료"로 기입됐습니다(QA 2026-12-03, PM·CM·ENG 2026-12-05). 내용이 다르면 원본이 우선합니다.  
 > 구현 착수 전에 쓴 이전 판(v0.2)은 v1.0.0 태그에 남아 있습니다: [원본 hwp](https://github.com/KYU-SW/AI-Addict/blob/v1.0.0/Deliverable/07%20요구사항%20심사서.hwp) · [그때의 요약본](https://github.com/KYU-SW/AI-Addict/blob/v1.0.0/docs/deliverables/07-requirements-review.md)
 
 ## 1. 심사 목적과 방법
@@ -26,5 +26,5 @@
 
 - 판정 결과는 [`docs/TRACEABILITY.md`](../TRACEABILITY.md)와 같습니다.
 - 이전 판(v0.2)의 RV01\~RV06 예비 판정(승인/조건부/보류)은 이번 판에서 충족/부분/미구현 판정으로 바뀌었습니다.
-- 심사 회의 기록과 서명은 저장소에 없습니다 (원본도 그렇게 밝힘). 회의를 하면 [`docs/meetings/TEMPLATE.md`](../meetings/TEMPLATE.md) 양식으로 남깁니다.
+- 심사 회의 기록은 저장소에 없습니다 (원본도 그렇게 밝힘). 문서 끝의 검토·승인 표는 2026-12-05에 네 역할 모두 "검토 완료"로 채워졌지만, 이는 담당자별 검토 확인이지 심사 회의록이 아닙니다. 회의를 하면 [`docs/meetings/TEMPLATE.md`](../meetings/TEMPLATE.md) 양식으로 남깁니다.
 - 원본 끝의 근거 자료: README, `docs/TRACEABILITY.md`, `docs/release-v1.0.0.md`, `results/benchmark.md`, `results/holdout.md`, `CONTRIBUTING.md`, `docs/DECISIONS.md` (모두 저장소에 있음). 원본은 "시험 수치는 기존 기록이며 새로 실행한 결과가 아니다"라고 적었습니다.
