@@ -138,6 +138,7 @@ pytest && ruff check . && python evaluation/run_demo_benchmark.py --check   # �
 | | | | 문서·산출물 경로의 기본 리뷰어 (CODEOWNERS) | [`.github/CODEOWNERS`](.github/CODEOWNERS) |
 | 김민혁 | [rlaalsgur187](https://github.com/rlaalsgur187) | PM | AI 도구(Claude Code)로 작업을 지시하고 검토한 PR 7건 — 정합성 정리, 테스트·CI·정량 평가, README·협업 문서, 릴리스 준비, 홀드아웃 독립성, 산출물 요약본, 경보 기준 출처 (아래 표) | [#15](https://github.com/KYU-SW/AI-Addict/pull/15) · [#17](https://github.com/KYU-SW/AI-Addict/pull/17) · [#18](https://github.com/KYU-SW/AI-Addict/pull/18) · [#19](https://github.com/KYU-SW/AI-Addict/pull/19) · [#22](https://github.com/KYU-SW/AI-Addict/pull/22) · [#25](https://github.com/KYU-SW/AI-Addict/pull/25) · [#27](https://github.com/KYU-SW/AI-Addict/pull/27) |
 | | | | PM 활동 기록 (날짜·결과물) | [`docs/activities.md`](docs/activities.md) |
+| | | | 기말 발표 시연 영상 제작 (2분 12초) | [v1.0.0 릴리스 첨부](https://github.com/KYU-SW/AI-Addict/releases/download/v1.0.0/AI-Addict_Demo_Video_2026-12-10.mp4) |
 
 <a id="ai-prs"></a>
 ### AI 도구(Claude Code)로 작성한 PR
