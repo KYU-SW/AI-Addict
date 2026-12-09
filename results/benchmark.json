@@ -337,6 +337,170 @@
         "reduction_vs_raw_pct": 76.9
       }
     },
+    "limitation_variants": {
+      "④-d (V1)": {
+        "alarms_total": 14,
+        "red_alarms": 2,
+        "sensor_check_notices": 1,
+        "level_changes": 5,
+        "level_changes_by_room_param": {
+          "OR-3 map": 4,
+          "OR-4 bis": 1
+        },
+        "alert_events": 19,
+        "by_room_param": {
+          "OR-1": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-2": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 0,
+            "map_cum": 0
+          },
+          "OR-3": {
+            "map": 1,
+            "spo2": 0,
+            "hr": 3,
+            "bis": 1,
+            "etco2": 1,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-4": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 3,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          }
+        },
+        "yellow_resets": 30,
+        "detection_s": {
+          "OR-3": 326.0,
+          "OR-4": 586.0
+        }
+      },
+      "④-e (V2)": {
+        "alarms_total": 11,
+        "red_alarms": 2,
+        "sensor_check_notices": 1,
+        "level_changes": 5,
+        "level_changes_by_room_param": {
+          "OR-3 map": 4,
+          "OR-4 bis": 1
+        },
+        "alert_events": 16,
+        "by_room_param": {
+          "OR-1": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-2": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 0,
+            "map_cum": 0
+          },
+          "OR-3": {
+            "map": 1,
+            "spo2": 0,
+            "hr": 3,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-4": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 2,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          }
+        },
+        "yellow_resets": 54,
+        "detection_s": {
+          "OR-3": 326.0,
+          "OR-4": 586.0
+        }
+      },
+      "④-f (V1+V2)": {
+        "alarms_total": 14,
+        "red_alarms": 2,
+        "sensor_check_notices": 1,
+        "level_changes": 5,
+        "level_changes_by_room_param": {
+          "OR-3 map": 4,
+          "OR-4 bis": 1
+        },
+        "alert_events": 19,
+        "by_room_param": {
+          "OR-1": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-2": {
+            "map": 0,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 0,
+            "etco2": 0,
+            "bt": 0,
+            "map_cum": 0
+          },
+          "OR-3": {
+            "map": 1,
+            "spo2": 0,
+            "hr": 3,
+            "bis": 1,
+            "etco2": 1,
+            "bt": 1,
+            "map_cum": 0
+          },
+          "OR-4": {
+            "map": 2,
+            "spo2": 0,
+            "hr": 0,
+            "bis": 3,
+            "etco2": 0,
+            "bt": 1,
+            "map_cum": 0
+          }
+        },
+        "yellow_resets": 30,
+        "detection_s": {
+          "OR-3": 326.0,
+          "OR-4": 586.0
+        }
+      }
+    },
     "key_events": [
       {
         "event": "OR-3 저혈압",
@@ -636,14 +800,14 @@
     }
   },
   "environment": {
-    "python": "3.13.18",
-    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
-    "measured_at": "2026-12-01 17:44:08",
-    "load_s": 0.07,
-    "vitals_conversion_ms_per_tick": 0.359,
-    "agent_ms_per_tick_mean": 0.256,
-    "agent_ms_per_tick_p95": 0.387,
-    "agent_ms_per_tick_max": 4.873,
-    "peak_memory_mb": 151.0
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "measured_at": "2026-12-09 18:19:09",
+    "load_s": 0.11,
+    "vitals_conversion_ms_per_tick": 0.258,
+    "agent_ms_per_tick_mean": 0.207,
+    "agent_ms_per_tick_p95": 0.338,
+    "agent_ms_per_tick_max": 2.469,
+    "peak_memory_mb": null
   }
 }
