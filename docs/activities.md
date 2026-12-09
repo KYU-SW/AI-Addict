@@ -14,5 +14,6 @@
 | 2026-12-03 | 경보 기준 표 근거마다 참고문헌 연결·서지 보완 (Claude Code로 작업 지시·검토) | [PR #27](https://github.com/KYU-SW/AI-Addict/pull/27) |
 | 2026-12-09 | 기말 발표(2026-12-10)용 시연 영상 제작 — 2분 12초, 실제 VitalDB 4개 방 재생·OR-3 저혈압 1위·OR-2 센서 판정·투약 제안·종합 통계 | [v1.0.0 릴리스 첨부 (mp4)](https://github.com/KYU-SW/AI-Addict/releases/download/v1.0.0/AI-Addict_Demo_Video_2026-12-10.mp4) |
 | 2026-12-09 | 교수님 AI 채점(2026-12-08, 기준 커밋 `bfea955`) 지적 분석과 대응 — 팀원별 기여 표, 배경 국내 수치·라벨 한계·경보 부담, 시험 재현 보고서 | [지적 대응표](review-response-2026-12-08.md) |
+| 2026-12-10 | **(예정)** 기말 발표 — 발표자 김민혁. 발표가 끝나면 '(예정)'을 지움 | [발표 자료 (pptx)](https://github.com/KYU-SW/AI-Addict/releases/download/v1.0.0/AI-Addict_Final_Presentation_2026-12-10.pptx) · [시연 영상 (mp4)](https://github.com/KYU-SW/AI-Addict/releases/download/v1.0.0/AI-Addict_Demo_Video_2026-12-10.mp4) |
 
 PR별 실제 커밋 목록은 README의 [AI 도구(Claude Code)로 작성한 PR](../README.md#ai-prs) 표에 있습니다.
