@@ -1,3 +1,5 @@
+<a id="top"></a>
+
 # 💉 AI-Addict: 다중 수술방 마취 안전감시 플랫폼
 
 [![tests](https://github.com/KYU-SW/AI-Addict/actions/workflows/tests.yml/badge.svg)](https://github.com/KYU-SW/AI-Addict/actions/workflows/tests.yml)
@@ -22,7 +24,7 @@
 
 | | |
 |---|---|
-| **문제** | 전문의 한 명이 여러 방을 동시에 맡으면 모든 모니터를 볼 수 없고, 수술 중 경보의 대부분은 임상적으로 무관해(Schmid 2017: 71.84%) 진짜 경보를 놓치기 쉽습니다. |
+| **문제** | 전문의 한 명이 여러 방을 동시에 맡으면 모든 모니터를 볼 수 없고, 수술 중 경보의 대부분은 임상적으로 무관해(Schmid 2017: 71.84%) 진짜 경보를 놓치기 쉽습니다. 국내 마취통증의학과 전문의 1인당 월평균 마취시간은 153.4시간입니다(심평원 3차 평가, 2023년 1\~3월 진료분). |
 | **해결** | 방마다 둔 감시 에이전트가 지속시간 규칙·잡음 필터·BIS 센서 감별로 가짜 경보를 거르고, 중앙 감독 에이전트가 4개 방을 위험 단계가 역전되지 않는 점수로 정렬합니다. 걸러낸 이유는 사건마다 남깁니다. |
 | **결과 ①** | 시연 4건(16분)에서 경보 **65회 → 11회 (83.1% 감소)** — 같은 임계값만 쓴 원시 기준 대비 |
 | **결과 ②** | 시연에 쓰지 않은 사건 10건(저혈압 4·BIS 이탈 6)을 **모두 탐지**, 지연 중앙값 저혈압 21초·BIS 58초 |
@@ -30,19 +32,36 @@
 
 수치 출처: [`results/benchmark.md`](results/benchmark.md), [`results/holdout.md`](results/holdout.md) (아래 [성능 평가 결과](#performance)).
 
+> 📝 2026-12-08 교수님 AI 채점 지적과 대응: [`docs/review-response-2026-12-08.md`](docs/review-response-2026-12-08.md)
+
+<a id="quickstart"></a>
+## ⚡ 빠른 시작
+
+Python 3.13 기준입니다 ([`.python-version`](.python-version)).
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt   # 설치 (전체 + 테스트 도구)
+python main.py                                             # 실행 → http://localhost:8000
+pytest && ruff check . && python evaluation/run_demo_benchmark.py --check   # 테스트·린트·벤치마크 재현
+```
+
+- 시연 사이트: https://ai-addict-xdso.onrender.com (보기 전용)
+- 자세한 실행·배포 방법: [실행 방법](#run)
+
 ## 목차
-1. [이 프로젝트가 왜 필요한가](#why)
-2. [팀원 및 역할](#team)
+0. [빠른 시작](#quickstart)
+1. [이 프로젝트가 왜 필요한가](#why) (국내 현황 · 해외 연구 근거)
+2. [팀원 및 역할](#team) · [팀원별 기여](#contributions-by-member) · [AI 도구로 작성한 PR](#ai-prs)
 3. [주요 기능](#features) · [시연 시나리오](#scenario)
-4. [성능 평가 결과](#performance)
+4. [성능 평가 결과](#performance) · [라벨과 경보 조건의 차이](#label-limits) · [현장 경보 부담](#alarm-burden)
 5. [핵심 기여](#contributions)
 6. [설계](#design) · [왜 규칙 기반 에이전트인가](#why-rules)
 7. [판단 기준](#criteria)
 8. [기존 연구·유사 프로젝트와의 차이](#related)
-9. [안전·보안 설계](#safety) · [한계 및 향후 과제](#limitations)
+9. [안전·보안 설계](#safety) · [한계 및 향후 과제](#limitations) · [Roadmap](#roadmap)
 10. [실행 방법](#run) (테스트·정량 평가·배포)
 11. [단계별 산출물](#deliverables) · [협업 방식](#collaboration) · [AI 도구 활용](#ai-tools)
-12. [기술 스택](#stack) · [프로젝트 구조](#structure) · [참고문헌](#references) · [데이터 출처 및 라이선스](#license)
+12. [기술 스택](#stack) · [프로젝트 구조](#structure) · [Acknowledgments](#acknowledgments) · [참고문헌](#references) · [데이터 출처 및 라이선스](#license)
 
 ---
 
@@ -50,17 +69,24 @@
 ## 📌 이 프로젝트가 왜 필요한가
 
 ### 1. 마취 전문의 한 명이 여러 수술방을 동시에 책임지는 현실
-- 국내 마취통증의학과 전문의 5,453명 중 종합병원급 이상에서 일하는 인원은 1,867명(34%)뿐입니다 (보건복지부, 2024.8).
-- 2024년 전공의 이탈 이후 수술방 40\~50%가 닫혔고, 가장 큰 이유로 마취과 인력 부족이 꼽혔습니다 (중앙일보 2024.8, 복지부 설명자료 인용).
-- 인력이 부족한 병원에서는 전문의 1명이 여러 수술방을 맡는 경우가 보도되고 있습니다 (메디게이트뉴스, 2023). 빈도에 대한 공식 통계는 없습니다.
+
+#### 국내 현황
+- **업무량:** 심평원 3차 마취 적정성 평가(2023년 1\~3월 진료분, 마취료 30건 이상 청구한 상급종합병원·종합병원·병원)에서 마취통증의학과 **전문의 1인당 월평균 마취시간은 153.4시간**이었습니다. 종별로 상급종합병원 178.6시간, 종합병원 127.4시간, 전문병원 203.5시간이고, 2차 평가(2021년) 149.8시간보다 3.6시간 늘었습니다. 기관별로는 8.4\~531.2시간으로 차이가 큽니다 [[21]](#references).
+  - 이 값은 전문의 1명이 한 달에 맡은 **마취 시간의 합**입니다. 같은 시각에 몇 개 방을 맡았는지는 이 평가에 없습니다.
+- **여러 병원을 오가는 근무:** 2개 이상 의료기관에서 동시에 근무한 마취통증의학과 전문의는 **369명**(2026년 3월 말)이고, 2023년 299명 → 2024년 331명 → 2025년 366명으로 늘었습니다. 2025년 말 기준 1명이 14곳에서 근무한 사례도 있었습니다 (YTN 2026-06-09 보도, 자료 제공: 서미화 의원실) [[22]](#references).
+  - 이것은 **여러 병원을 오가는 근무**에 대한 수치이며, **한 병원 안에서 여러 수술방을 동시에 맡는 것**과는 다릅니다. 후자의 빈도에 대한 공식 통계는 없습니다.
+- 국내 마취통증의학과 전문의 5,453명 중 종합병원급 이상에서 일하는 인원은 1,867명(34%)뿐입니다 (보건복지부, 2024.8) [[13]](#references).
+- 2024년 전공의 이탈 이후 수술방 40\~50%가 닫혔고, 가장 큰 이유로 마취과 인력 부족이 꼽혔습니다 (중앙일보 2024.8, 복지부 설명자료 인용) [[19]](#references).
+- 인력이 부족한 병원에서는 '1인 1수술방' 원칙과 달리 전문의 1명이 여러 수술방을 맡는 경우가 보도되고 있습니다 (메디게이트뉴스, 2023.7) [[20]](#references). 빈도에 대한 공식 통계는 없습니다.
 
 > 국내 수치의 원문 확인 기록은 [`docs/DECISIONS.md`](docs/DECISIONS.md) D-13에 있습니다.
 
-### 2. 동시에 맡는 방이 늘수록 환자 위험이 커진다
-- 미국 23개 병원 수술 자료 분석에서, 마취 전문의가 **3\~4개 수술을 겹쳐 맡으면** 1\~2개를 맡을 때보다 합병증·사망률이 **5.06% → 5.75%로 증가**했습니다 (Burns et al., *JAMA Surgery* 2022).
+#### 해외 연구 근거 — 동시에 맡는 방이 늘수록 환자 위험이 커진다
+- 미국 23개 병원 수술 자료 분석에서, 마취 전문의가 **3\~4개 수술을 겹쳐 맡으면** 1\~2개를 맡을 때보다 합병증·사망률이 **5.06% → 5.75%로 증가**했습니다 (Burns et al., *JAMA Surgery* 2022 [[1]](#references)).
+- 이 수치는 미국 병원의 감독 체계에서 나온 값이라 국내 근무 형태에 그대로 옮길 수 없습니다. 국내 수치는 위 '국내 현황'을 봅니다.
 - 한 사람이 모든 방의 모니터를 동시에 볼 수 없으니, **어느 방부터 봐야 하는지**를 빨리 아는 것이 중요합니다.
 
-### 3. 경보가 너무 많으면 진짜 경보를 놓친다 (경보 피로)
+### 2. 경보가 너무 많으면 진짜 경보를 놓친다 (경보 피로)
 - 수술 중 기준값만으로 울린 경보 4,893건 중 **71.84%가 임상적으로 무관**했고, 대부분 기준을 살짝·잠깐 벗어난 경우였습니다. 지연 시간을 두자 경보가 진짜일 확률(양성예측도)이 **28.16% → 46.15%로** 올랐습니다 (Schmid et al., *J Clin Monit Comput* 2017).
 - 가짜 경보가 쌓이면 의료진이 경보에 둔감해지고, 진짜 경보에 늦게 반응하게 됩니다.
 
@@ -72,6 +98,8 @@
 > 투약 조정은 **제안만** 하며, 모든 의학적 판단과 처치는 전문의가 직접 승인·수행합니다.
 
 실제 수술방 대신 서울대학교병원 공개 데이터셋 **VitalDB**의 실제 수술 기록 4건을 재생해 **가상 수술방 4개**를 구성합니다.
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
 ---
 
@@ -128,6 +156,8 @@ PR은 GitHub에서 이민준(MANBI049) 계정으로 열고 병합했습니다(#1
 | [#25](https://github.com/KYU-SW/AI-Addict/pull/25) | 산출물 개정판(v1.0.0 기준) 요약본 14종, README 산출물 표·추적표 갱신 | Claude 3 | 김민혁 | MANBI049 / MANBI049 |
 | [#27](https://github.com/KYU-SW/AI-Addict/pull/27) | 경보 기준 표 근거마다 참고문헌 번호 연결·서지 보완, D-09 출처 재확인 기록 | Claude 2 | 김민혁 | MANBI049 / MANBI049 |
 
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
 ---
 
 <a id="features"></a>
@@ -166,6 +196,8 @@ PR은 GitHub에서 이민준(MANBI049) 계정으로 열고 병합했습니다(#1
 - OR-1은 다른 방에도 체온 주의만 있을 때(약 3:26\~4:46, 5:12\~5:26) 점수가 같아 방 번호 순으로 1위에 표시됩니다. 이때도 급한 경보가 있는 방보다 앞서지는 않습니다.
 - 시각은 `python test_demo_clips.py` 실행 결과(2026-11-30 코드 기준)입니다. OR-3 회복 후 OR-4가 1위로 바뀌는 시각은 12:05이고, OR-4는 BIS 목표 범위 이탈이 5분을 넘는 15:56에 빨강이 됩니다.
 - 상단 **시연 구간 바로가기** 버튼으로 각 장면 10초 전으로 이동할 수 있습니다. 구간 이동은 지속시간 타이머를 새로 시작하므로, 처음부터 재생한 시각과 몇 초 다를 수 있습니다. 상세 타임라인은 `docs/DECISIONS.md` D-07(변경 표) 참고.
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
 ---
 
@@ -211,6 +243,33 @@ python evaluation/run_holdout.py --offline       # 이미 받아 둔 eval_cache/
 - 라벨 외 경보: 시간당 **7.21건** (같은 구간 원시 기준 64.04건). 라벨은 케이스마다 사건 1개만 표시하므로 라벨 외 경보가 모두 가짜 경보는 아닙니다.
 - BIS 이탈 6건 중 2건(case 4040 3:23, 6254 3:04)은 다른 4건(0:47\~0:59)보다 크게 늦었습니다. 이 2건만 **사건 시작 뒤에 노랑 타이머가 초기화**됐습니다(각 3회). 4040은 BIS가 39·57·39초 동안 기준 밖에 있다가 1·6·6초 정상 범위로 돌아와 1분 타이머가 매번 처음부터 다시 시작됐고, 6254는 21·22·53초 이탈 뒤 4·15·16초 돌아왔습니다. 나머지 4건은 초기화가 모두 사건 시작 전이었습니다 (`results/holdout.json`의 `resets_before_alarm`, `t_rel_s` 양수 항목).
 
+<a id="label-limits"></a>
+#### 라벨과 경보 조건은 다르다
+홀드아웃의 사건 라벨(D-06)은 **케이스를 고르기 위한 엄격한 기준**이고, 시스템의 노랑 경보 조건과 다릅니다.
+
+| 사건 | D-06 라벨 | 시스템 노랑 조건 |
+|---|---|---|
+| 저혈압 | MAP 60 미만 5분 | MAP 65 미만 1분 |
+| BIS 이탈 | BIS 65 이상 3분 | 40\~60 밖 1분 |
+| 잡음 | SQI 50 미만 2분 | SQI 50 미만이면 센서 점검 |
+
+- 라벨 사건은 정의상 시스템 노랑 조건도 만족합니다(MAP 60 미만이면 65 미만이고, 5분이면 1분을 넘음. BIS 65 이상이면 40\~60 밖). 그래서 위 **탐지율(4/4·6/6)은 규칙이 의도대로 동작하는지 보는 확인이지 임상 민감도가 아닙니다.**
+- 의미 있는 지표는 **지연 시간**(라벨 시작 대비 경보 시각)과 **라벨 외 경보**(라벨 사건 밖에서 울린 경보)입니다.
+- 라벨은 케이스마다 사건 1개만 표시하므로 라벨 외 경보가 모두 오경보는 아닙니다. 라벨 외 경보 중 어느 것이 진짜 이상인지는 아래 독립 검증 없이는 알 수 없습니다.
+- 독립 검증(판독자 2명 블라인드 판독, 의료진 검토)은 하지 않았습니다. 절차는 [Roadmap](#roadmap)에 적었습니다.
+
+<a id="alarm-burden"></a>
+#### 현장 경보 부담 (전문의 1명 기준 환산)
+홀드아웃은 26개 수술의 40분 구간(사건 시작 15분 전 \~ 25분 후)을 각각 한 방으로 재생한 결과입니다 (총 17.33시간, `results/holdout.json`의 `total_hours`). 전문의 1명이 **4개 방을 동시에 맡고, 4개 방 모두 이 홀드아웃 구간과 같은 경보 빈도라고 가정**하면:
+
+| 기준 | 방당 시간당 | × 4개 방 | 전문의 1명 기준 |
+|---|---:|---:|---:|
+| 라벨 외 경보 (전체 시스템) | 7.21건 | 7.21 × 4 | **시간당 28.84건** (약 2.1분에 1건) |
+| 라벨 외 경보 (원시 기준, 같은 구간) | 64.04건 | 64.04 × 4 | **시간당 256.16건** (약 14초에 1건) |
+
+- 방당 값은 [`results/holdout.md`](results/holdout.md)의 값을 그대로 썼습니다 (125건 / 17.33시간 = 7.21). 4개 방을 실제로 동시에 재생해 잰 값이 아니라 **방당 평균을 4배 한 환산값**이며, 서로 다른 시각·환자의 구간을 더한 가정입니다.
+- 라벨 외 경보에는 실제 이상(체온·심박 등)에 대한 정당한 경보도 들어 있으므로, 이 값은 '오경보 부담'이 아니라 '전문의가 받는 경보 수'입니다. 임상 사건 라벨과 현장 경보 부담은 독립 검증이 필요합니다.
+
 ### 경보를 세는 기준
 | 용어 | 정의 | 시연 ③ 전체 시스템 | 홀드아웃 26건 |
 |---|---|---:|---:|
@@ -220,6 +279,8 @@ python evaluation/run_holdout.py --offline       # 이미 받아 둔 eval_cache/
 | 노랑 타이머 초기화 | 노랑 조건이 지속시간(1분)을 채우기 전에 값이 정상 범위로 돌아와 타이머가 처음부터 다시 시작된 횟수 | 54 (그중 OR-4 BIS 11회, 7회는 정상 범위에 10초 이하 머묾) | 탐지 전(사건 시작 60초 전 \~ 첫 경보) 26회, 그중 19회가 10초 이하 복귀 |
 
 PR #16에서 보고된 '전체 시스템 16회'는 위 ALERT 이벤트 수와 같은 값입니다. 홀드아웃의 단계 교체는 HR이 가장 많은데, HR 위험 기준(120 초과·40 미만)에는 지속시간이 없어 기준 근처에서 노랑↔빨강이 자주 바뀌기 때문입니다 (규칙은 그대로 두고 측정만 함). 정의: [`evaluation/common.py`](evaluation/common.py), 측정 테스트: [`tests/test_eval_counting.py`](tests/test_eval_counting.py).
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
 ---
 
@@ -231,6 +292,8 @@ PR #16에서 보고된 '전체 시스템 16회'는 위 ALERT 이벤트 수와 �
 | **1. BIS 센서 탈락 감별** | BIS 0을 바로 "뇌파 억제 응급"으로 보지 않고, SQI와 원시 뇌파 δ·α·β를 함께 봐서 센서 문제를 걸러냄 | [`agents/room_monitor.py`](agents/room_monitor.py) `process`(SQI 게이트), `_evaluate_threshold`(BIS 0 감별), [`core/models.py`](core/models.py) `_compute_eeg_bands_from_wave` | `tests/test_room_monitor_rules.py` `test_low_sqi_is_sensor_check_not_red`, `test_bis_zero_with_suppressed_eeg_is_real_red` | OR-2: BIS 0인 47초 동안 δ 중앙값 50.2%(21.9\~65.7%, 46/47초가 30% 이상) → 빨강 0회. 홀드아웃 잡음 15/16 |
 | **2. 설명 가능한 경보 억제** | 경보를 왜 안 냈는지(일시 이탈·동맥관 세척·순간 잡음·센서 불량)를 사건마다 값·지속시간·근거 문장으로 남기고 화면에서 보여 줌 | `agents/room_monitor.py` `_record_suppression`, [`main.py`](main.py) `/api/suppressions`, [`static/app.js`](static/app.js) `renderSuppressionList` | `test_short_excursion_is_suppressed_as_transient`, `test_short_high_map_is_classified_as_flush_without_red`, `test_impossible_map_value_is_rejected_as_artifact` | 시연 16분에 31건 기록. 세척 지연을 끄면 경보 11 → 15, 빨강 2 → 6 |
 | **3. 단계 비역전 다중 방 우선순위** | 빨강 100·노랑 20·센서 5 기본점수에 지표 위급도와 '위급도 비율을 곱한' 지속시간 보너스를 더해, 오래된 덜 급한 경보가 새 급한 경보를 앞지르지 못하게 함 | [`agents/supervisor.py`](agents/supervisor.py) `process`, `_alert_score_bonus`, [`config.py`](config.py) | `tests/test_supervisor_priority.py` `test_tier_scores_cannot_overlap`, `test_new_red_outranks_long_yellow`, `test_urgent_parameter_outranks_long_low_urgency_yellow` | OR-3 저혈압 중 1위 96.3%, OR-2 센서 문제 중 1위 0%, OR-3 회복 후 12:05 OR-4로 교체 (`test_demo_clips.py`) |
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
 ---
 
@@ -374,6 +437,8 @@ stateDiagram-v2
 
 AI가 들어갈 자리는 **보조 기능**뿐입니다: 저혈압 예측, 상황 요약 같은 확장 기능이며 경보 판정을 대신하지 않습니다 (D-10·D-15, [제안서](docs/deliverables/01-proposal.md)). 현재 구현에는 없습니다.
 
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
 ---
 
 <a id="criteria"></a>
@@ -431,6 +496,8 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 - MAP < 65가 30초 이상 → 레미펜타닐 −0.5 ng/mL 감량 고려 제안 (하한 2.0, 수액·승압제 병행은 의사 판단)
 - 같은 약물은 제안 후 60초 쿨다운. **응급(빨강) 진입 시 대기 중 제안 자동 취소**
 
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
 ---
 
 <a id="related"></a>
@@ -440,9 +507,9 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 | 기존 연구·시스템 | 내용 | AI-Addict와의 차이 |
 |------------------|------|-------------------|
 | **AlertWatch OR** (Tremper et al., *BMC Anesthesiol* 2018) | 여러 데이터를 모아 색·문자로 경보하는 FDA 승인 의사결정 지원 화면 | 환자 **한 명**의 화면 중심 → 우리는 **4개 방을 한 화면에서 위험도 순으로 정렬** |
-| **Anesthesiology Control Tower** (WashU, TECTONICS 시험 *Br J Anaesth* 2024) | 수술실 밖 의료진이 원격으로 여러 방을 감시. 71,927건 무작위 시험에서 30일 사망·합병증 개선은 확인되지 않음 | **사람이** 전체를 지켜보는 구조 → 우리는 **에이전트가 먼저 거르고 순위를 정리**해 사람의 부담을 줄임 |
+| **Anesthesiology Control Tower** (WashU, TECTONICS 시험 *Br J Anaesth* 2025 [[11]](#references)) | 수술실 밖 의료진이 원격으로 여러 방을 감시. 71,927건 무작위 시험에서 30일 사망·합병증 개선은 확인되지 않음 | **사람이** 전체를 지켜보는 구조 → 우리는 **에이전트가 먼저 거르고 순위를 정리**해 사람의 부담을 줄임 |
 | **Acumen HPI** (Edwards) | 동맥압 파형으로 저혈압을 예측하는 상용 소프트웨어 | 단일 환자·특정 장비 필요 → 우리는 다중 방 통합, **공개 데이터로 누구나 재현 가능** |
-| **서울아산병원 저혈압 예측 AI** (*IEEE TNNLS* 2023) | 판단 근거를 함께 제시하는 저혈압 예측 모델 | 단일 지표 예측 연구 → 우리는 **여러 지표·여러 방을 묶는 감독 흐름** |
+| **서울아산병원 저혈압 예측 AI** (*IEEE TNNLS* 2024, 2023 온라인 공개 [[12]](#references)) | 판단 근거를 함께 제시하는 저혈압 예측 모델 | 단일 지표 예측 연구 → 우리는 **여러 지표·여러 방을 묶는 감독 흐름** |
 | **적응형 경보 지연** (Schmid et al., *J Clin Monit Comput* 2017) | 기준 이탈 정도에 따라 경보를 지연해 무관한 경보를 줄임 | 단일 환자의 경보 수 감소 → 우리는 지연 규칙에 **센서 감별·우선순위**를 결합하고, **걸러낸 이유를 기록해 보여줌** |
 
 ### 유사 공개 프로젝트 (GitHub)
@@ -453,6 +520,8 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 | [Capno-Labs/capno-core](https://github.com/Capno-Labs/capno-core) | 마취 시뮬레이션 교육용 웹앱. 교수자가 슬라이더로 가상 환자 한 명의 바이탈을 실시간으로 조작하고, 학생은 모니터 화면을 보며 시나리오를 진행한 뒤 디브리핑 | 사람이 값을 조작하지 않고 **실제 수술 기록(VitalDB)을 재생**하며, **여러 방을 에이전트가 자동 감시해 우선순위**를 매김 |
 | [fechachris4/Reinforcement_learning_for_Anesthesia](https://github.com/fechachris4/Reinforcement_learning_for_Anesthesia) | 강화학습(SAC)과 PID로 프로포폴을 **자동 투약하는 폐루프** 제어 비교. 지표는 BIS 하나, 환자는 약동학 모델(Eleveld 2018)로 만든 가상 환자 | **자동 투약은 하지 않고** 제안만 한 뒤 사람이 승인. 6개 지표를 보고, 데이터는 **실제 수술 기록** |
 | [aryan9-6-5/VitalWatch](https://github.com/aryan9-6-5/VitalWatch) | **퇴원 후** 원격 모니터링. LLM 에이전트가 환자 입력에서 바이탈을 추출·설명하고, ML(XGBoost·LightGBM) 위험 점수가 높으면 의사 이메일·가족 알림·**구급차 호출 티켓을 자동 생성** | **수술 중** 1초 단위 실시간 감시. 경보·억제마다 **규칙 근거를 기록**하고, 자동 조치 없이 **사람이 최종 결정** |
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
 ---
 
@@ -480,6 +549,8 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 - 데이터는 서울대학교병원이 공개한 **비식별 데이터셋 VitalDB**입니다 (Lee et al., *Scientific Data* 2022).
 - 수술 전체 원본 기록(`cases/`)은 저장소에 넣지 않습니다. 저장소에는 시연용 16분 구간 4건(`demo/`, 약 4MB)만 있습니다.
 
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
 ---
 
 <a id="limitations"></a>
@@ -488,6 +559,7 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 | 한계 | 내용 | 향후 과제 |
 |---|---|---|
 | 검증 규모 | 시연 4건은 골라 넣은 사례이고, 홀드아웃도 26건(저혈압 4·BIS 6·잡음 16)뿐이라 탐지율을 일반화할 수 없습니다. 저산소증(SpO₂) 사건은 평가하지 못했습니다 | 더 많은 VitalDB 케이스로 사건 유형별 평가 |
+| 라벨 한계 | 홀드아웃 라벨(D-06)은 케이스 선정용 엄격한 기준이고 케이스마다 사건 1개만 표시합니다. 시스템 노랑 조건이 라벨보다 느슨해 탐지율은 규칙 동작 확인일 뿐 임상 민감도가 아니고, 라벨 외 경보가 모두 오경보인지도 알 수 없습니다 ([비교 표](#label-limits)) | 판독자 2명 블라인드 판독과 의료진 검토로 독립 라벨 만들기 ([Roadmap](#roadmap)) |
 | 홀드아웃 독립성 | 홀드아웃 사건은 시연 케이스를 고를 때 같은 후보 목록(`data/events_shortlist.csv`)에 있었고, 케이스 선정용 그래프(`data/scripts/4_plot_cases.py`, MAP 65·BIS 60 기준선만 표시, 지속시간은 재지 않음)를 눈으로 본 기록이 있습니다. 다만 **홀드아웃 평가는 2026-12-01에 처음 실행했고 그 뒤 판정 기준과 코드(`config.py`, `agents/`, `core/`)는 바뀌지 않았습니다** — 홀드아웃 결과를 보고 기준을 맞춘 적은 없습니다. 기준별 근거: MAP 상승 빨강 60초는 시연 OR-1·OR-3의 동맥관 세척(MAP 140\~237, 20\~50초)을 보고 정했습니다(커밋 `749eaad`, 홀드아웃 데이터를 받기 전). BIS 5분은 근거 기록이 없습니다(D-09에 '팀 결정'만 있음). MAP 130·HR 120/40·BIS 30·체온 38.0은 첫 구현(커밋 `f2b0581`)부터 있던 값으로 출처 기록이 없습니다 (팀 확인 2026-12-03) | 기준을 새로 정하면 그 뒤에 뽑은 케이스로 재평가 |
 | 재생 방식 | 실제 장비가 아니라 기록 재생입니다. 실시간 장비 연동, 네트워크 지연, 실제 경보 소리는 다루지 않습니다 | — (범위 밖) |
 | 기준의 근거 | MAP 상승 빨강(130·60초), HR·EtCO₂ 위험 기준, BIS 5분·30, 체온 38.0은 문헌이 아니라 팀 설정입니다 (D-09). 특히 BIS 5분은 검증된 경보 기준이 아니라 순위를 매기기 위한 값입니다. 문헌에서 5분은 낮은 BIS·EEG 억제 노출을 나누는 기준으로 쓰였고(Willingham 2014, Yoon 2020), BIS가 5분 구간 중앙값으로 60을 넘을 때 울리는 경보는 수술 중 각성 예측 민감도가 0.09였습니다(Shanks 2015). 이 문헌들은 기준을 정한 뒤 찾은 참고 자료입니다 | 문헌·전문의 검토 |
@@ -497,6 +569,30 @@ BIS 센서 불량 감별은 BIS 수치가 근전도·전기 간섭 등으로 잘
 | 저장 | 기록·통계는 서버 메모리에만 있어 재시작하면 사라지고, 이벤트 기록은 최근 5,000건만 남깁니다. 서버는 단일 프로세스입니다 | 파일·DB 저장 |
 | 파일 누락 | 실제 케이스를 하나라도 못 읽으면 그 방만이 아니라 4개 방 모두 가상 시나리오로 바뀝니다 | 방 단위 오류 표시 |
 | 화면 범위 | 대시보드 상세 화면에는 ECG·동맥압 원파형이 없습니다 (재생기 확인 화면 `replay/`에만 있음). 환자 위험도(ASA)는 점수에 넣지 않았습니다 | [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md)의 부분 충족 항목 |
+
+<a id="roadmap"></a>
+### 🗺 Roadmap
+위 표의 '향후 과제'를 체크리스트로 옮긴 것입니다. 완료 항목은 근거 파일을 함께 적었습니다.
+
+- [x] 시연 4건 벤치마크와 CI 재현 확인 ([`results/benchmark.md`](results/benchmark.md), [`.github/workflows/tests.yml`](.github/workflows/tests.yml))
+- [x] 시연에 쓰지 않은 사건 26건 홀드아웃 평가 ([`results/holdout.md`](results/holdout.md))
+- [ ] **독립 라벨 검증** — 임상 사건 라벨과 현장 경보 부담을 따로 확인
+  1. 홀드아웃 구간을 라벨·시스템 경보를 가린 원자료 추세 그림(MAP·BIS·SQI·HR)으로 만든다
+  2. 판독자 2명이 서로 결과를 모르는 상태로(블라인드) 구간마다 '조치가 필요한 이상'의 시작·끝을 표시한다
+  3. 두 판독이 다른 구간은 마취통증의학과 전문의가 검토해 확정하고, 판독자 간 일치도(Cohen's κ)를 함께 보고한다
+  4. 확정 라벨로 시스템 경보의 양성예측도, 놓친 사건, 지연 시간을 다시 계산한다
+  5. 의료진이 4개 방 우선순위 순서가 실제 판단과 맞는지 검토한다
+- [ ] 더 많은 VitalDB 케이스로 사건 유형별 평가 (저산소증 포함)
+- [ ] 기준을 새로 정하면 그 뒤에 뽑은 케이스로 재평가
+- [ ] 팀 설정 기준(MAP 상승 빨강, HR·EtCO₂ 위험, BIS 5분·30, 체온 38.0)의 문헌·전문의 검토
+- [ ] 전문의 대상 사용성 평가
+- [ ] 노랑 타이머의 짧은 복귀 허용 규칙 검토 (바꾸면 D-09 변경 기록과 재평가)
+- [ ] 구간 이동 시 처음부터 목표 시각까지 상태 재구성
+- [ ] 기록·통계의 파일·DB 저장
+- [ ] 케이스 파일 누락 시 방 단위 오류 표시
+- [ ] 상세 화면 원파형·환자 위험도(ASA) ([`docs/TRACEABILITY.md`](docs/TRACEABILITY.md)의 부분 충족 항목)
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
 ---
 
@@ -551,6 +647,8 @@ python data/scripts/6_download_cases.py      # cases/ 에 수술 전체 다운�
 python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르기
 ```
 
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
 ---
 
 <a id="deliverables"></a>
@@ -593,6 +691,8 @@ python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르
 - 경보 기준과 판단 규칙은 팀이 문헌을 근거로 정했고([`docs/DECISIONS.md`](docs/DECISIONS.md) D-09), 테스트와 실제 데이터 평가로 검증했습니다. AI 도구가 만든 수치·인용은 저장소의 실행 결과와 원문으로 확인한 것만 남겼습니다.
 - 시스템 자체의 판정에는 AI·머신러닝을 쓰지 않습니다 ([왜 규칙 기반 에이전트인가](#why-rules)).
 
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
 ---
 
 <a id="stack"></a>
@@ -630,6 +730,8 @@ AI-Addict/
 ├── docs/
 │   ├── DECISIONS.md        # 설계 결정 기록 (기준·근거·시연 구성)
 │   ├── TRACEABILITY.md     # 요구사항 → 구현 → 테스트 추적표
+│   ├── activities.md       # PM 활동 기록 (날짜·결과물)
+│   ├── review-response-2026-12-08.md # AI 채점 지적 대응표
 │   ├── deliverables/       # 단계별 산출물 요약본 14종
 │   ├── images/             # README 화면 캡처
 │   ├── meetings/           # 회의록 (양식 TEMPLATE.md)
@@ -648,7 +750,16 @@ AI-Addict/
 └── requirements-server.txt # 서버 구동용 최소
 ```
 
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
 ---
+
+<a id="acknowledgments"></a>
+## 🙏 Acknowledgments
+- [VitalDB](https://vitaldb.net) — 서울대학교병원이 공개한 수술 중 생체신호 데이터셋 (Lee HC 외, *Sci Data* 2022 [[14]](#references)). 시연·홀드아웃의 모든 수술 기록을 여기서 가져왔습니다.
+- [Best-README-Template](https://github.com/othneildrew/Best-README-Template) — 빠른 시작·Roadmap·맨 위로 링크·Acknowledgments 구성을 참고했습니다.
+- [Shields.io](https://shields.io) — README 배지.
+- [Claude Code](https://claude.com/claude-code) (Anthropic) — 일부 구현·테스트·문서 작업에 사용한 AI 코딩 도구 ([AI 도구 활용](#ai-tools)).
 
 <a id="references"></a>
 ## 📚 참고문헌
@@ -663,16 +774,22 @@ AI-Addict/
 8. Sullivan K, Lennard L. ACLS: Bradycardia and Tachycardia. OpenAnesthesia. https://www.openanesthesia.org/keywords/acls-bradycardia-and-tachycardia/ (2026-12-03 확인)
 9. Way M, Hill GE. Intraoperative End-Tidal Carbon Dioxide Concentrations: What Is the Target? *Anesthesiol Res Pract.* 2011;2011:271539. doi:10.1155/2011/271539
 10. Bruhn J, Bouillon TW, Shafer SL. Electromyographic activity falsely elevates the bispectral index. *Anesthesiology.* 2000;92(5):1485-1487. doi:10.1097/00000542-200005000-00042
-11. Anesthesiology Control Tower — TECTONICS trial (NCT03923699), *Br J Anaesth.* 2024.
-12. 서울아산병원 저혈압 예측 AI. *IEEE Transactions on Neural Networks and Learning Systems*, 2023.
-13. 국내 인력 현황: 보건복지부 (2024.8), 중앙일보 (2024.8), 메디게이트뉴스 (2023) — 확인 기록은 `docs/DECISIONS.md` D-13
+11. King CR, Fritz BA, Gregory SH, et al. Effect of telemedicine support for intraoperative anaesthesia care on postoperative outcomes: the TECTONICS randomised clinical trial. *Br J Anaesth.* 2025;134(3):671-680. doi:10.1016/j.bja.2024.11.017 (ClinicalTrials.gov NCT03923699)
+12. Hwang E, Park YS, Kim JY, Park SH, Kim J, Kim SH. Intraoperative Hypotension Prediction Based on Features Automatically Generated Within an Interpretable Deep Learning Model. *IEEE Trans Neural Netw Learn Syst.* 2024;35(10):13887-13901. doi:10.1109/TNNLS.2023.3273187 (2023-05 온라인 공개, 서울아산병원 마취통증의학과 공동 연구)
+13. 보건복지부 (2024.8) — 마취통증의학과 전문의 5,453명 중 종합병원급 이상 1,867명. 원문 제목·링크 미확보, 확인 기록은 `docs/DECISIONS.md` D-13
 14. Lee HC 외. VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients. *Sci Data.* 2022;9:279. doi:10.1038/s41597-022-01411-5
 15. Willingham M, Ben Abdallah A, Gradwohl S, et al. Association between intraoperative electroencephalographic suppression and postoperative mortality. *Br J Anaesth.* 2014;113(6):1001-1008.
 16. Yoon S, Yoo S, Hur M, et al. The cumulative duration of bispectral index less than 40 concurrent with hypotension is associated with 90-day postoperative mortality: a retrospective study. *BMC Anesthesiol.* 2020;20. doi:10.1186/s12871-020-01122-7
 17. Shanks AM, Avidan MS, Kheterpal S, et al. Alerting thresholds for the prevention of intraoperative awareness with explicit recall: a secondary analysis of the Michigan Awareness Control Study. *Eur J Anaesthesiol.* 2015;32(5):346-353. doi:10.1097/EJA.0000000000000123
 18. Punjasawadwong Y, Phongchiewboon A, Bunchungmongkol N. Bispectral index for improving anaesthetic delivery and postoperative recovery. *Cochrane Database Syst Rev.* 2014;(6):CD003843. doi:10.1002/14651858.CD003843.pub3
+19. 중앙일보 (2024.8) — 전공의 이탈 후 수술방 40\~50% 폐쇄, 가장 큰 이유가 마취과 인력 부족이라는 보도 (복지부 설명자료 인용). 원문 제목·링크 미확보, 확인 기록은 `docs/DECISIONS.md` D-13
+20. 박민식. 서울아산병원 마취과 의사, 올 들어 5명 사직 왜? 메디게이트뉴스. 2023-07-06. https://medigatenews.com/news/1889622314 (2026-12-09 확인)
+21. 건강보험심사평가원 평가운영실 중소병원평가부. 2023년(3차) 마취 적정성 평가결과. 2024.7. 15쪽 [지표1] 마취통증의학과 전문의 1인당 월평균 마취시간, [표 15]. https://www.hira.or.kr/cms/open/04/04/12/2024_14.pdf (2026-12-09 확인)
+22. 송수현. [자막뉴스] 14곳 근무한 마취의도 있었다...'프리랜서 마취의' 실태 살펴봤더니. YTN. 2026-06-09 (자료 제공: 더불어민주당 서미화 의원실). https://www.ytn.co.kr/_ln/0134_202606091415068484 (2026-12-09 확인)
 
 <a id="license"></a>
 ## 📊 데이터 출처 및 라이선스
 - VitalDB — 서울대학교병원 공개 수술 중 생체신호 데이터셋 (https://vitaldb.net). 데이터 이용 시 VitalDB 이용 약관을 따릅니다.
 - 라이선스: **코드는 MIT**([`LICENSE`](LICENSE)), **VitalDB 데이터(`demo/` 시연 구간 포함)는 VitalDB 이용 약관**을 따릅니다.
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>

@@ -12,5 +12,6 @@
 | 2026-12-03 | 홀드아웃 독립성 팀 확인 결과 반영, BIS 5분 근거 명시 (Claude Code로 작업 지시·검토) | [PR #22](https://github.com/KYU-SW/AI-Addict/pull/22) |
 | 2026-12-03 | 산출물 개정판 요약본 14종 정리 (Claude Code로 작업 지시·검토) | [PR #25](https://github.com/KYU-SW/AI-Addict/pull/25) |
 | 2026-12-03 | 경보 기준 표 근거마다 참고문헌 연결·서지 보완 (Claude Code로 작업 지시·검토) | [PR #27](https://github.com/KYU-SW/AI-Addict/pull/27) |
+| 2026-12-09 | 교수님 AI 채점(2026-12-08, 기준 커밋 `bfea955`) 지적 분석과 대응 — 팀원별 기여 표, 배경 국내 수치·라벨 한계·경보 부담, 시험 재현 보고서 | [지적 대응표](review-response-2026-12-08.md) |
 
 PR별 실제 커밋 목록은 README의 [AI 도구(Claude Code)로 작성한 PR](../README.md#ai-prs) 표에 있습니다.
