@@ -7,11 +7,11 @@
 
 | 항목 | 값 |
 |---|---|
-| 측정 커밋 | `1731468d3df6c0f84b48ebd58f540514c17f6029` (브랜치 `test/evidence`) |
+| 측정 커밋 | `004d1e3089a553a5d4b8e8840dfba9736e29f6c0` (브랜치 `cm/report-main-snapshot`) |
 | 작업 트리 | 커밋과 같음 (추적 파일 변경 없음) |
-| 측정 시각 | 2026-12-09 16:35:46 (KST +0900) |
-| OS | Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39 |
-| Python | 3.13.18 (CPython) |
+| 측정 시각 | 2026-12-09 17:54:41 (대한민국 표준시 +0900) |
+| OS | Windows-11-10.0.26200-SP0 |
+| Python | 3.13.7 (CPython) |
 
 | 패키지 | 버전 |
 |---|---|
@@ -31,30 +31,30 @@
 
 | 단계 | 명령 | 결과 | 시간 |
 |---|---|---|---:|
-| pytest (커버리지) | `python -m pytest --cov` | ✅ 통과 | 26.1초 |
-| ruff | `ruff check .` | ✅ 통과 | 1.4초 |
-| 벤치마크 재현 | `python evaluation/run_demo_benchmark.py --check` | ✅ 통과 | 2.0초 |
+| pytest (커버리지) | `python -m pytest --cov` | ✅ 통과 | 30.7초 |
+| ruff | `ruff check .` | ✅ 통과 | 0.3초 |
+| 벤치마크 재현 | `python evaluation/run_demo_benchmark.py --check` | ✅ 통과 | 2.5초 |
 
 ## pytest
 
-- 전체 78개: 통과 **78**, 실패 0, 오류 0, 건너뜀 0
+- 전체 82개: 통과 **82**, 실패 0, 오류 0, 건너뜀 0
 
 ```text
 Name                     Stmts   Miss Branch BrPart  Cover
 ----------------------------------------------------------
-agents/base.py              24      2      0      0    92%
-agents/medication.py       174     20     70     11    87%
-agents/recorder.py         118     10     38      7    89%
-agents/room_monitor.py     340     20    162     14    92%
-agents/supervisor.py       211     11     90     18    90%
-core/enums.py               33      0      0      0   100%
-core/event_bus.py           57     13     12      1    77%
-core/models.py             131      6     12      2    94%
+agents\base.py              24      2      0      0    92%
+agents\medication.py       174     20     70     11    87%
+agents\recorder.py         118     10     38      7    89%
+agents\room_monitor.py     340     20    162     14    92%
+agents\supervisor.py       211     11     90     18    90%
+core\enums.py               33      0      0      0   100%
+core\event_bus.py           57     13     12      1    77%
+core\models.py             131      6     12      2    94%
 ----------------------------------------------------------
 TOTAL                     1088     82    384     53    90%
 
 2 empty files skipped.
-======================== 78 passed, 1 warning in 23.18s ========================
+======================= 82 passed, 1 warning in 28.20s ========================
 ```
 
 ### 커버리지 (agents/·core/, 문장+분기, `pyproject.toml` 설정)
