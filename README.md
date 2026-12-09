@@ -46,6 +46,7 @@ pytest && ruff check . && python evaluation/run_demo_benchmark.py --check   # �
 ```
 
 - 시연 사이트: https://ai-addict-xdso.onrender.com (보기 전용)
+- 시험 재현 보고서 (측정 커밋·환경·통과 수·커버리지): [`results/test-report.md`](results/test-report.md)
 - 자세한 실행·배포 방법: [실행 방법](#run)
 
 ## 목차
@@ -139,6 +140,7 @@ pytest && ruff check . && python evaluation/run_demo_benchmark.py --check   # �
 | | | | 문서·산출물 경로의 기본 리뷰어 (CODEOWNERS) | [`.github/CODEOWNERS`](.github/CODEOWNERS) |
 | 김민혁 | [rlaalsgur187](https://github.com/rlaalsgur187) | PM | AI 도구(Claude Code)로 작업을 지시하고 검토한 PR 7건 — 정합성 정리, 테스트·CI·정량 평가, README·협업 문서, 릴리스 준비, 홀드아웃 독립성, 산출물 요약본, 경보 기준 출처 (아래 표) | [#15](https://github.com/KYU-SW/AI-Addict/pull/15) · [#17](https://github.com/KYU-SW/AI-Addict/pull/17) · [#18](https://github.com/KYU-SW/AI-Addict/pull/18) · [#19](https://github.com/KYU-SW/AI-Addict/pull/19) · [#22](https://github.com/KYU-SW/AI-Addict/pull/22) · [#25](https://github.com/KYU-SW/AI-Addict/pull/25) · [#27](https://github.com/KYU-SW/AI-Addict/pull/27) |
 | | | | PM 활동 기록 (날짜·결과물) | [`docs/activities.md`](docs/activities.md) |
+| | | | 기말 발표 시연 영상 제작 (2분 12초) | [v1.0.0 릴리스 첨부](https://github.com/KYU-SW/AI-Addict/releases/download/v1.0.0/AI-Addict_Demo_Video_2026-12-10.mp4) |
 
 <a id="ai-prs"></a>
 ### AI 도구(Claude Code)로 작성한 PR
@@ -628,6 +630,7 @@ python test_demo_clips.py     # 실제 VitalDB 16분 구간 → 경보 시각·1
 
 - GitHub Actions가 push·PR마다 `ruff` → `pytest`(커버리지) → 시연 벤치마크 재현 확인을 실행합니다 ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)).
 - 커버리지 실측: **agents/·core/ 90%** (문장+분기, 테스트 78개, 2026-12-01 `pytest --cov` 측정. 파일별 77\~100%).
+- 시험 재현 보고서: `python evaluation/make_test_report.py`가 위 세 명령(`pytest --cov`, `ruff check .`, 벤치마크 `--check`)을 실행해 측정 커밋·시각·OS·Python·패키지 버전·통과/실패 수·파일별 커버리지를 [`results/test-report.md`](results/test-report.md)에 남깁니다 (Python 3.13 실행 결과 커밋).
 - 단위 테스트가 확인하는 것: 경보 상태 전이, SpO₂ 2분·BIS 5분·MAP 55 미만 누적 10분 규칙, 동맥관 세척 지연, 잡음·센서 감별, 우선순위 단계 비역전, 응급 시 제안 자동 취소·뒤늦은 승인 차단, 보기 전용 모드(403), 정적 파일 경로 조작 차단, 화면의 연구·교육용 표지, 평가 지표 정의.
 - 요구사항별로 어떤 테스트가 확인하는지는 [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md).
 
@@ -725,7 +728,7 @@ AI-Addict/
 ├── demo/                   # 실제 시연 구간 (.npz, 약 4MB)
 ├── replay/                 # 원본 재생기·확인 화면
 ├── static/                 # 대시보드 (index.html, style.css, app.js)
-├── evaluation/             # 정량 평가 (시연 벤치마크, 홀드아웃)
+├── evaluation/             # 정량 평가 (시연 벤치마크, 홀드아웃, 시험 재현 보고서)
 ├── results/                # 평가 결과 (자동 생성)
 ├── docs/
 │   ├── DECISIONS.md        # 설계 결정 기록 (기준·근거·시연 구성)
