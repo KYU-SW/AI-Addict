@@ -11,6 +11,7 @@
 - 홀드아웃 절에 D-06 라벨과 시스템 노랑 조건 비교 표, 탐지율의 의미(규칙 동작 확인), 전문의 1명 기준 경보 부담 환산(4개 방 동시 운영 가정) 추가. 한계 표에 '라벨 한계' 행, Roadmap에 독립 검증 절차
 - README 구조: 30초 요약 아래 빠른 시작, 향후 과제 Roadmap 체크리스트, 섹션별 '맨 위로' 링크, Acknowledgments, 목차 갱신 (내용 삭제 없음). 채점 지적 대응표 `docs/review-response-2026-12-08.md` 추가
 - 시험 재현 보고서: `evaluation/make_test_report.py`(pytest·커버리지, ruff, 벤치마크 재현 확인 실행)와 Python 3.13 실행 결과 `results/test-report.md` 추가. README 빠른 시작·테스트 절에서 링크
+- 기말 발표 시연 영상(2분 12초)을 v1.0.0 릴리스에 첨부하고 README 팀원별 기여 표·`docs/activities.md`에서 링크
 
 ### 문서
 - README 한계 표의 '홀드아웃 독립성'을 팀 확인 결과로 갱신: 홀드아웃 평가(12/1) 이후 판정 기준 변경 없음, 기준별 근거 기록 유무 명시
