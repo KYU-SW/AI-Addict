@@ -1,7 +1,7 @@
 # 13 프로젝트 완료 및 인수 보고서 — 요약본
 
 > 이 문서는 **요약본**이며 원본은 hwp 파일입니다: [`Deliverable/13 프로젝트 완료 및 인수 보고서.hwp`](../../Deliverable/13%20프로젝트%20완료%20및%20인수%20보고서.hwp) (v1.0.0 기준 개정 검토본, 2026-12-03).  
-> 원본 상태는 "개정 검토본 / 공식 승인 미확정"이고, 맨 끝의 검토·승인 표는 QA만 기입됐고(검토 완료, 2026-12-03) PM·CM·ENG는 아직 비어 있습니다. 내용이 다르면 원본이 우선합니다.
+> 원본 첫 장의 상태 칸은 "개정 검토본 / 공식 승인 미확정"이고, 맨 끝의 검토·승인 표는 PM·QA·CM·ENG 모두 "검토 완료"로 기입됐습니다(QA 2026-12-03, PM·CM·ENG 2026-12-05). 내용이 다르면 원본이 우선합니다.
 
 ## 1. 완료 범위와 인계 대상
 
@@ -38,5 +38,6 @@
 
 - 인계 대상은 모두 저장소와 `v1.0.0` 태그에 있습니다. 릴리스 노트: [`docs/release-v1.0.0.md`](../release-v1.0.0.md).
 - CI 실행 기록은 GitHub Actions의 [tests 워크플로](https://github.com/KYU-SW/AI-Addict/actions/workflows/tests.yml)에서 볼 수 있습니다. 승인할 때 해당 실행 링크를 원본 표에 적으면 됩니다.
+- 원본 끝의 검토·승인 표는 2026-12-05에 PM·QA·CM·ENG 모두 "검토 완료"로 채워졌습니다. 다만 2절의 "인수 확인 서명은 작성하지 않았다"는 문장과 첫 장의 "공식 승인 미확정" 표기는 원본 그대로입니다.
 - 잔여 과제는 README 한계 표, [`docs/TRACEABILITY.md`](../TRACEABILITY.md)의 🟡 항목과 같습니다.
 - 원본 끝의 근거 자료: README, `docs/TRACEABILITY.md`, `docs/release-v1.0.0.md`, `results/benchmark.md`, `results/holdout.md`, `CONTRIBUTING.md`, `docs/DECISIONS.md` (모두 저장소에 있음). 원본은 "시험 수치는 기존 기록이며 새로 실행한 결과가 아니다"라고 적었습니다.

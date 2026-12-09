@@ -1,7 +1,7 @@
 # 05 형상관리 계획서 — 요약본
 
 > 이 문서는 **요약본**이며 원본은 hwp 파일입니다: [`Deliverable/05 형상관리 계획서.hwp`](../../Deliverable/05%20형상관리%20계획서.hwp) (v1.0.0 기준 개정 검토본, 2026-12-03).  
-> 원본 상태는 "개정 검토본 / 공식 승인 미확정"이고, 맨 끝의 검토·승인 표는 QA만 기입됐고(검토 완료, 2026-12-03) PM·CM·ENG는 아직 비어 있습니다. 내용이 다르면 원본이 우선합니다.  
+> 원본 첫 장의 상태 칸은 "개정 검토본 / 공식 승인 미확정"이고, 맨 끝의 검토·승인 표는 PM·QA·CM·ENG 모두 "검토 완료"로 기입됐습니다(QA 2026-12-03, PM·CM·ENG 2026-12-05). 내용이 다르면 원본이 우선합니다.  
 > 구현 착수 전에 쓴 이전 판(v0.2)은 v1.0.0 태그에 남아 있습니다: [원본 hwp](https://github.com/KYU-SW/AI-Addict/blob/v1.0.0/Deliverable/05%20형상관리%20계획서.hwp) · [그때의 요약본](https://github.com/KYU-SW/AI-Addict/blob/v1.0.0/docs/deliverables/05-configuration-management.md)
 
 ## 1. 형상 식별과 기준선
