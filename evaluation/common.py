@@ -159,7 +159,8 @@ class EpisodeTracker:
 
 def replay_agents(get_vitals: Callable[[int, int], Optional[VitalSigns]], room_ids: Sequence[int],
                   n_ticks: int, overrides: Optional[Dict[str, object]] = None,
-                  with_supervisor: bool = True, timed: bool = False) -> ReplayResult:
+                  with_supervisor: bool = True, timed: bool = False, *,
+                  monitor_factory: Callable[[int, EventBus], RoomMonitorAgent] = RoomMonitorAgent) -> ReplayResult:
     """실제 에이전트(감시·투약 제안·감독)에 생체신호를 1초씩 넣고 경보 사건·1위 방을 모은다."""
     import asyncio
 
@@ -168,7 +169,7 @@ def replay_agents(get_vitals: Callable[[int, int], Optional[VitalSigns]], room_i
 
     async def run() -> None:
         bus = EventBus()
-        mons = {r: RoomMonitorAgent(r, bus) for r in room_ids}
+        mons = {r: monitor_factory(r, bus) for r in room_ids}
         meds = {r: MedicationAgent(r, bus) for r in room_ids}
         sup = SupervisorAgent(bus, room_ids=list(room_ids)) if with_supervisor else None
 
