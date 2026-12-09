@@ -78,12 +78,53 @@
 
 | 이름 | 역할 | 담당 |
 |:----:|:----:|------|
-| [김민혁](https://github.com/rlaalsgur187) | PM | 일정·요구사항 관리, 팀 의사결정 조율 |
+| [김민혁](https://github.com/rlaalsgur187) | PM | 프로젝트 총괄, 일정·요구사항 관리, 저장소 분석과 오류 수정·품질 개선, 교수님 AI 채점 피드백 분석·반영, 발표, 시연 영상 제작, 시연 운영 |
 | [류광민](https://github.com/ssy9884-ux) | QA | 실제 VitalDB 데이터 연동·시연 구간 검증, 재생기 ↔ 에이전트 연결 |
 | [이준용](https://github.com/leejunyong06) | CM | 형상 관리(저장소·브랜치·산출물 버전), 단계별 산출물 문서 관리 |
 | [이민준](https://github.com/MANBI049) | ENG | 멀티 에이전트·경보 판단 로직 구현, 실시간 대시보드, 서버 배포 |
 
 > PM: Project Manager · QA: Quality Assurance · CM: Configuration Manager · ENG: Engineer / 이름을 누르면 GitHub로 이동합니다. 작업 절차는 [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+<a id="contributions-by-member"></a>
+### 팀원별 기여
+
+`git log`와 PR 기록으로 확인되는 것만 적었습니다. 근거를 누르면 해당 커밋·PR로 이동합니다.
+
+| 이름 | GitHub | 역할 | 한 일 | 근거 |
+|:---:|---|:---:|---|---|
+| 이민준 | [MANBI049](https://github.com/MANBI049) | ENG | 멀티 에이전트 감시 시스템 첫 구현 | [`f2b0581`](https://github.com/KYU-SW/AI-Addict/commit/f2b0581) |
+| | | | 우선순위 점수 역전 수정, 급변 잡음 필터, SQI·뇌파 센서 감별, 문헌 기반 투약 규칙 | [`18862f9`](https://github.com/KYU-SW/AI-Addict/commit/18862f9) |
+| | | | Render 배포 설정, 보기 전용 모드 | [`8da4f63`](https://github.com/KYU-SW/AI-Addict/commit/8da4f63) |
+| | | | 실제 데이터 검증 반영 (우선순위 점수 보정, 빨강→노랑 경보 연속 등) | [`1dc8258`](https://github.com/KYU-SW/AI-Addict/commit/1dc8258) |
+| | | | 경보 억제 내역 화면 (센서 잡음·일시 이탈 분류, 판단 근거 표시) | [`d45f919`](https://github.com/KYU-SW/AI-Addict/commit/d45f919) |
+| | | | 홀드아웃 평가 실측 (26건) | [`71d7c38`](https://github.com/KYU-SW/AI-Addict/commit/71d7c38) |
+| | | | v1.0.0 태그·릴리스 | [v1.0.0](https://github.com/KYU-SW/AI-Addict/releases/tag/v1.0.0) |
+| 류광민 | [ssy9884-ux](https://github.com/ssy9884-ux) | QA | 케이스 선정, 재생기, 확인 화면, 설계 기록 | [`8c11dbc`](https://github.com/KYU-SW/AI-Addict/commit/8c11dbc) |
+| | | | 재생기 ↔ 에이전트 연동 | [`6336757`](https://github.com/KYU-SW/AI-Addict/commit/6336757) |
+| | | | 수술방별 뇌파 δ·α·β 대역 패널 | [`c3a203e`](https://github.com/KYU-SW/AI-Addict/commit/c3a203e) |
+| | | | 실제 VitalDB 시연 구간(`demo/`), 512MB 서버 대응 | [`749eaad`](https://github.com/KYU-SW/AI-Addict/commit/749eaad) |
+| | | | 산출물 14종 QA 검토·승인 표 기입 | [PR #26](https://github.com/KYU-SW/AI-Addict/pull/26) |
+| 이준용 | [leejunyong06](https://github.com/leejunyong06) | CM | 저장소 생성 | [`932b460`](https://github.com/KYU-SW/AI-Addict/commit/932b460) |
+| | | | 단계별 산출물 hwp 등록, 개정판으로 교체 | [`0a589cd`](https://github.com/KYU-SW/AI-Addict/commit/0a589cd) · [`b62ba41`](https://github.com/KYU-SW/AI-Addict/commit/b62ba41) |
+| | | | 문서·산출물 경로의 기본 리뷰어 (CODEOWNERS) | [`.github/CODEOWNERS`](.github/CODEOWNERS) |
+| 김민혁 | [rlaalsgur187](https://github.com/rlaalsgur187) | PM | AI 도구(Claude Code)로 작업을 지시하고 검토한 PR 7건 — 정합성 정리, 테스트·CI·정량 평가, README·협업 문서, 릴리스 준비, 홀드아웃 독립성, 산출물 요약본, 경보 기준 출처 (아래 표) | [#15](https://github.com/KYU-SW/AI-Addict/pull/15) · [#17](https://github.com/KYU-SW/AI-Addict/pull/17) · [#18](https://github.com/KYU-SW/AI-Addict/pull/18) · [#19](https://github.com/KYU-SW/AI-Addict/pull/19) · [#22](https://github.com/KYU-SW/AI-Addict/pull/22) · [#25](https://github.com/KYU-SW/AI-Addict/pull/25) · [#27](https://github.com/KYU-SW/AI-Addict/pull/27) |
+| | | | PM 활동 기록 (날짜·결과물) | [`docs/activities.md`](docs/activities.md) |
+
+<a id="ai-prs"></a>
+### AI 도구(Claude Code)로 작성한 PR
+
+아래 PR의 커밋 중 작성자가 `Claude`로 표시된 47개는 김민혁이 Claude Code로 작업을 지시하고 검토한 것입니다. 내용은 PR마다 `git log <병합커밋>^1..<병합커밋>^2`로 실제 커밋을 보고 요약했습니다.
+PR은 GitHub에서 이민준(MANBI049) 계정으로 열고 병합했습니다(#15만 류광민 병합). 커밋 작성자 표시(`Claude`)와 PR 계정은 아래 표에 그대로 적었습니다.
+
+| PR | 내용 | 커밋 | 맡은 사람 | PR 개설 / 병합 계정 |
+|---|---|---|---|---|
+| [#15](https://github.com/KYU-SW/AI-Addict/pull/15) | 1단계 정합성: 투약 제안 라벨·TCI 농도 표시를 실제 동작에 맞춤, 이벤트 기록 5,000건 제한, config 근거 표기 정정, MIT 라이선스·`.gitignore`, 문서·테스트 문구 정정 | Claude 10 | 김민혁 | MANBI049 / ssy9884-ux |
+| [#17](https://github.com/KYU-SW/AI-Addict/pull/17) | 2단계 테스트·정량 평가: pytest·ruff 도입, 경보 규칙·우선순위·투약 안전·API 보안 단위 테스트, GitHub Actions CI, 시연 벤치마크·홀드아웃 평가 스크립트 | Claude 10 (+ 이민준 홀드아웃 실측 `71d7c38`) | 김민혁 | MANBI049 / MANBI049 |
+| [#18](https://github.com/KYU-SW/AI-Addict/pull/18) | 3단계 문서·협업: README 재구성(스크린샷·30초 요약·설계 다이어그램), 산출물 10종 요약본, 요구사항 추적표, CONTRIBUTING·PR/이슈 양식·CODEOWNERS·CHANGELOG, 화면의 연구·교육용 표지와 테스트, 단계 교체·타이머 초기화 측정 | Claude 16 (+ 이민준 홀드아웃 재실행 `274b332`) | 김민혁 | MANBI049 / MANBI049 |
+| [#19](https://github.com/KYU-SW/AI-Addict/pull/19) | v1.0.0 릴리스 노트, CI 액션 버전 갱신 | Claude 2 | 김민혁 | MANBI049 / MANBI049 |
+| [#22](https://github.com/KYU-SW/AI-Addict/pull/22) | 홀드아웃 독립성 팀 확인 결과·BIS 5분 근거 명시, 범위 표기(\~) 취소선 오류 수정 | Claude 4 | 김민혁 | MANBI049 / MANBI049 |
+| [#25](https://github.com/KYU-SW/AI-Addict/pull/25) | 산출물 개정판(v1.0.0 기준) 요약본 14종, README 산출물 표·추적표 갱신 | Claude 3 | 김민혁 | MANBI049 / MANBI049 |
+| [#27](https://github.com/KYU-SW/AI-Addict/pull/27) | 경보 기준 표 근거마다 참고문헌 번호 연결·서지 보완, D-09 출처 재확인 기록 | Claude 2 | 김민혁 | MANBI049 / MANBI049 |
 
 ---
 
@@ -544,6 +585,7 @@ python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르
 <a id="ai-tools"></a>
 ## 🤖 AI 도구 활용
 - 일부 구현·테스트·문서 작성에 AI 코딩 도구 **Claude**(Anthropic)를 사용했습니다. 해당 커밋에는 작성자(Claude) 또는 공동 작성자(`Co-Authored-By: Claude`)로 표시되어 있습니다 (수업에서 허용된 범위).
+- 작성자가 `Claude`로 표시된 커밋은 김민혁(PM)이 Claude Code로 작업을 지시하고 검토한 것입니다. PR별 내용은 [AI 도구(Claude Code)로 작성한 PR](#ai-prs) 표에 있습니다.
 - 경보 기준과 판단 규칙은 팀이 문헌을 근거로 정했고([`docs/DECISIONS.md`](docs/DECISIONS.md) D-09), 테스트와 실제 데이터 평가로 검증했습니다. AI 도구가 만든 수치·인용은 저장소의 실행 결과와 원문으로 확인한 것만 남겼습니다.
 - 시스템 자체의 판정에는 AI·머신러닝을 쓰지 않습니다 ([왜 규칙 기반 에이전트인가](#why-rules)).
 
