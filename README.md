@@ -13,6 +13,8 @@
 
 🌐 **시연 사이트:** https://ai-addict-xdso.onrender.com (보기 전용, 무료 서버라 첫 접속 시 30초\~1분 로딩)
 
+🎤 **기말 발표 자료 (PPT, 2026-12-10):** [v1.0.0 릴리스](https://github.com/KYU-SW/AI-Addict/releases/tag/v1.0.0)에 첨부 · [바로 받기 (.pptx, 27MB)](https://github.com/KYU-SW/AI-Addict/releases/download/v1.0.0/AI-Addict_Final_Presentation_2026-12-10.pptx) — 시연 영상(2분 12초)이 들어 있어 파일이 커서 저장소 대신 릴리스에 올렸습니다.
+
 ![중앙 화면: OR-3 저혈압 위험(빨강)이 1위, OR-2는 BIS 0을 센서 문제로 분류](docs/images/01-dashboard.png)
 <sub>중앙 화면 (시연 7:18). 왼쪽 '우선순위 감시'에서 OR-3 저혈압 위험(빨강)이 1위이고, BIS가 0으로 떨어진 OR-2는 의료 경보 대신 '센서 점검'으로 분류되어 맨 아래에 있습니다. 촬영 방법: [`docs/images/README.md`](docs/images/README.md)</sub>
 
@@ -534,6 +536,8 @@ python data/scripts/7_make_demo_clips.py     # demo/ 시연 구간 다시 자르
 | 인계 | 14 사용자 및 시연 운영 안내서 | 실행 방법, 시연 순서 OR-1 → OR-4, 문제 해결 | [요약](docs/deliverables/14-user-demo-guide.md) | [hwp](Deliverable/14%20사용자%20및%20시연%20운영%20안내서.hwp) |
 
 요구사항 → 구현 → 테스트 연결: [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md)
+
+기말 발표 자료 (PPT, 2026-12-10): [v1.0.0 릴리스 첨부파일](https://github.com/KYU-SW/AI-Addict/releases/download/v1.0.0/AI-Addict_Final_Presentation_2026-12-10.pptx) · [릴리스 페이지](https://github.com/KYU-SW/AI-Addict/releases/tag/v1.0.0)
 
 <a id="collaboration"></a>
 ## 🤝 협업 방식
