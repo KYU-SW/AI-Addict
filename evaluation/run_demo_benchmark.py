@@ -37,6 +37,8 @@ from evaluation.common import (  # noqa: E402
     mmss, peak_memory_mb, raw_baseline, red_in_window, replay_agents, resets_between,
 )
 
+from evaluation.variants import VARIANTS  # noqa: E402
+
 SHORT_RETURN_S = 10   # 정상 범위에 이 시간(초) 이하만 머물렀다가 다시 벗어난 타이머 초기화를 '짧은 복귀'로 셈
 
 ROOM_NAMES = {1: "OR-1", 2: "OR-2", 3: "OR-3", 4: "OR-4"}
@@ -208,6 +210,18 @@ def compute() -> dict:
             filtered.setdefault(rec["kind"], {ROOM_NAMES[x]: 0 for x in rooms})
             filtered[rec["kind"]][ROOM_NAMES[r]] += 1
 
+    variants = {}
+    for label, factory in VARIANTS.items():
+        result = replay_agents(get_vitals, rooms, n_ticks, monitor_factory=factory)
+        summary = summarize_arm(result.episodes, result.sensor_alerts, result.alert_events)
+        summary["yellow_resets"] = len(result.timer_resets)
+        summary["detection_s"] = {}
+        for _, room, parameter, kind in KEY_EVENTS:
+            if kind == "alarm":
+                episode = first_alarm_in_window(result.episodes, room, parameter, onsets[room])
+                summary["detection_s"][ROOM_NAMES[room]] = episode.start if episode else None
+        variants[label] = summary
+
     ticks = runs["full"].tick_seconds
     deterministic = {
         "data": {"source": "demo/*.npz (VitalDB 시연 구간)", "rooms": ROOM_NAMES, "ticks": n_ticks,
@@ -218,6 +232,7 @@ def compute() -> dict:
                                    f"짧은 복귀 = 정상 범위에 {SHORT_RETURN_S}초 이하만 머문 경우"),
         "detection_window_s": [-60, 300],
         "arms": arms,
+        "limitation_variants": variants,
         "key_events": key_events,
         "filtered_events_full": filtered,
         "medication_full": {"suggestions": runs["full"].suggestions, "cancelled_by_emergency": runs["full"].cancelled},
@@ -392,7 +407,19 @@ def main() -> int:
 
     out.mkdir(parents=True, exist_ok=True)
     (out / "benchmark.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (out / "benchmark.md").write_text(render_markdown(res), encoding="utf-8")
+    comparison = ["", "## 알려진 한계 비교 실험", "",
+                  "기본 설정은 바꾸지 않았다. 같은 시연 구간에서 평가용 변형을 비교했다.", "",
+                  "| 조건 | 경보 | 빨강 | 단계 교체 | 노랑 타이머 초기화 | OR-3 탐지 | OR-4 탐지 |",
+                  "|---|---:|---:|---:|---:|---:|---:|"]
+    for label, row in res["deterministic"]["limitation_variants"].items():
+        comparison.append(
+            f"| {label} | {row['alarms_total']} | {row['red_alarms']} | "
+            f"{row['level_changes']} | {row['yellow_resets']} | "
+            f"{mmss(row['detection_s']['OR-3'])} | {mmss(row['detection_s']['OR-4'])} |"
+        )
+    (out / "benchmark.md").write_text(
+        render_markdown(res).rstrip() + "\n" + "\n".join(comparison) + "\n", encoding="utf-8",
+    )
     a = res["deterministic"]["arms"]
     print(f"경보 수: 원시 {a['raw']['alarms_total']} → 지속시간만 {a['duration_only']['alarms_total']} "
           f"→ 전체 {a['full']['alarms_total']} (원시 대비 {a['full']['reduction_vs_raw_pct']}% 감소)")
