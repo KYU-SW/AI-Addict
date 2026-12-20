@@ -5,6 +5,9 @@
 
 ## [Unreleased]
 
+### 제거
+- 채점 기간 한정 keepalive 워크플로(`.github/workflows/keepalive.yml`) 삭제 — 채점 종료 (2026-12-20)
+
 ## [v1.0.1] — 2026-12-09
 
 ### 채점 피드백 대응 (2026-12-08 AI 채점, 기준 커밋 `bfea955`)

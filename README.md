@@ -742,7 +742,7 @@ AI-Addict/
 ├── Deliverable/            # 단계별 산출물 원본 (hwp)
 ├── test_*.py               # 기존 검증 스크립트 5종 (python test_xxx.py)
 ├── tests/                  # pytest 테스트 (스크립트 5종 + 단위 테스트)
-├── .github/                # CI·keepalive 워크플로, PR·이슈 양식, CODEOWNERS
+├── .github/                # CI 워크플로, PR·이슈 양식, CODEOWNERS
 ├── CONTRIBUTING.md         # 역할·브랜치·커밋·PR·테스트 규칙
 ├── CHANGELOG.md            # 변경 기록
 ├── pyproject.toml          # ruff·pytest·coverage 설정
